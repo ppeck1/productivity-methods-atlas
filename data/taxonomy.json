@@ -1,0 +1,42 @@
+{
+  "title": "Productivity Methods Atlas Taxonomy",
+  "version": "0.1.0",
+  "generated_from": "productivity_methods_interactive_atlas_expanded.html",
+  "primary_domains": [
+    "Adaptive",
+    "Behavior",
+    "Cognition",
+    "Constraint",
+    "Delivery",
+    "Execution",
+    "Feedback",
+    "Flow",
+    "Goaling",
+    "Governance",
+    "Knowledge",
+    "Physiology",
+    "Prioritization",
+    "Quality",
+    "Risk",
+    "Safety",
+    "Sensemaking",
+    "Strategy",
+    "Time"
+  ],
+  "diagnostic_lenses": [
+    "Constraint",
+    "Flow",
+    "Cognition",
+    "State",
+    "Knowledge",
+    "Authority",
+    "Feedback",
+    "Safety"
+  ],
+  "artifact_contract": {
+    "markdown": "canonical prose and expansion essays",
+    "json": "structured source of truth for cards, matrices, filters, sources, and ingestion records",
+    "html": "compiled interactive presentation export, not canonical doctrine",
+    "goalcards": "atomic structured knowledge-ingestable method/failure records with explicit capability metadata"
+  }
+}

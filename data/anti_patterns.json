@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Multitasking as productivity",
+    "severity": "High",
+    "looks": "Many tabs, many projects open, constant switching, feeling busy.",
+    "why": "Switching imposes cognitive cost and hides unfinished work.",
+    "replace": "Kanban WIP limits + deep/shallow batching + explicit interruption capture."
+  },
+  {
+    "name": "Hustle culture",
+    "severity": "High",
+    "looks": "More hours, less recovery, no constraint analysis, output through exhaustion.",
+    "why": "It treats human physiology as infinite capacity and converts temporary overdrive into chronic degradation.",
+    "replace": "TOC + workload realism + state-matching + recovery as a system requirement."
+  },
+  {
+    "name": "Inbox Zero as identity",
+    "severity": "Medium",
+    "looks": "Email cleanup becomes the day’s achievement.",
+    "why": "It optimizes input hygiene rather than valuable output.",
+    "replace": "Inbox triage windows + next-action extraction + delete/defer rules."
+  },
+  {
+    "name": "Pomodoro absolutism",
+    "severity": "Medium",
+    "looks": "Every task forced into 25-minute intervals.",
+    "why": "Good for initiation, poor for sustained deep work if it breaks flow.",
+    "replace": "Use short timers for activation; use longer protected blocks once engaged."
+  },
+  {
+    "name": "Aesthetic planning",
+    "severity": "Medium",
+    "looks": "Beautiful dashboards, notebooks, boards, templates, and color systems with little completed output.",
+    "why": "It rewards preparation signals rather than throughput.",
+    "replace": "One-board execution surface + weekly output review + archive unused views."
+  },
+  {
+    "name": "SMART goals without strategy",
+    "severity": "Medium",
+    "looks": "Clear measurable goals that do not matter.",
+    "why": "SMART improves wording, not target selection.",
+    "replace": "Constraint scan + outcome validation + SMART only after relevance is proven."
+  },
+  {
+    "name": "OKR vanity metrics",
+    "severity": "High",
+    "looks": "Metrics move, strategy does not; teams report green while value stagnates.",
+    "why": "Output or activity metrics replace outcome evidence.",
+    "replace": "Key results that would force a change in plan if off track."
+  },
+  {
+    "name": "Scrum theater",
+    "severity": "High",
+    "looks": "Standups, sprints, retros, and velocity with no real adaptation authority.",
+    "why": "Ceremony is preserved while empiricism is removed.",
+    "replace": "Scrum only where teams can inspect and adapt; otherwise Kanban/service-flow may fit better."
+  },
+  {
+    "name": "No-meeting day as blanket fix",
+    "severity": "Low",
+    "looks": "Meetings moved elsewhere; dependencies pile up; urgent pings increase.",
+    "why": "It treats meetings as the problem instead of coordination design.",
+    "replace": "Meeting taxonomy: decide, coordinate, inform, review; delete or redesign each class."
+  },
+  {
+    "name": "Quantified self without decisions",
+    "severity": "Medium",
+    "looks": "Tracking sleep, steps, mood, calories, focus, and time without changing behavior.",
+    "why": "Measurement that does not alter action becomes surveillance of the self.",
+    "replace": "For each metric, define a threshold, decision, and review cadence."
+  },
+  {
+    "name": "Daily standup as surveillance",
+    "severity": "High",
+    "looks": "Status reporting to a manager, little blocker removal.",
+    "why": "The coordination ritual becomes a control ritual.",
+    "replace": "Blocker-centered flow review: what is stuck, what decision is needed, who can remove it?"
+  },
+  {
+    "name": "Tool hopping",
+    "severity": "Medium",
+    "looks": "Switching apps whenever motivation drops.",
+    "why": "The friction is often project ambiguity or overload, not tool limitation.",
+    "replace": "Freeze toolchain for 30 days; improve policies before switching platforms."
+  },
+  {
+    "name": "Priority lists without capacity",
+    "severity": "High",
+    "looks": "Everything is ranked, but nothing is removed.",
+    "why": "Priority without deletion still overloads the system.",
+    "replace": "Priority + WIP cap + explicit kill/defer list."
+  },
+  {
+    "name": "Automation before process clarity",
+    "severity": "High",
+    "looks": "Scripts, agents, integrations, and dashboards built around unclear work.",
+    "why": "Automation accelerates both value and waste.",
+    "replace": "Value stream map first; automate only stable, understood, low-ambiguity transitions."
+  },
+  {
+    "name": "Personal discipline framing for structural failure",
+    "severity": "High",
+    "looks": "The individual is blamed for delays caused by workload, authority, staffing, or missing information.",
+    "why": "It hides the actual constraint and prevents system repair.",
+    "replace": "Map authority, demand, capacity, and handoffs before prescribing habits."
+  }
+]

@@ -1,0 +1,669 @@
+[
+  {
+    "name": "Theory of Constraints (TOC)",
+    "domain": "Constraint",
+    "evidence": "Strong conceptual / operational",
+    "risk": "Misidentifying the real constraint",
+    "best": "Complex systems where effort is high but total throughput stays low.",
+    "core": "Find the active limiting factor, exploit it, subordinate nonconstraints, then elevate only when necessary.",
+    "use": "Use before optimizing anything else. Ask: what one constraint would make the whole system move if relieved?",
+    "avoid": "Avoid turning every annoyance into a bottleneck. A constraint limits the system, not just a person’s preference.",
+    "outputs": [
+      "constraint statement",
+      "subordination rules",
+      "elevation plan",
+      "post-shift review"
+    ],
+    "tags": [
+      "bottleneck",
+      "throughput",
+      "subordination",
+      "drum-buffer-rope"
+    ]
+  },
+  {
+    "name": "Lean / Toyota Production System",
+    "domain": "Flow",
+    "evidence": "Strong in operations when not distorted",
+    "risk": "Cost-cutting theater disguised as improvement",
+    "best": "Repeatable work with waste, rework, defects, waiting, or excess handoff burden.",
+    "core": "Improve flow by reducing waste, stabilizing work, and making problems visible at the place where work happens.",
+    "use": "Pair with TOC. TOC says where to focus; Lean improves the work around that focus.",
+    "avoid": "Avoid using Lean to export burden downward. If the worker absorbs the improvement cost, it is not real improvement.",
+    "outputs": [
+      "standard work",
+      "visual management",
+      "kaizen loops",
+      "waste map"
+    ],
+    "tags": [
+      "muda",
+      "kaizen",
+      "jidoka",
+      "gemba",
+      "standard work"
+    ]
+  },
+  {
+    "name": "Kanban",
+    "domain": "Flow",
+    "evidence": "Strong as visual control + WIP discipline",
+    "risk": "Task-board decoration without WIP limits",
+    "best": "Personal or team work where too much parallel work hides blockers and inflates cycle time.",
+    "core": "Visualize workflow, limit work in progress, manage flow, and improve based on observed bottlenecks.",
+    "use": "Use when the main problem is uncontrolled concurrency, hidden stuck work, or repeated re-orientation.",
+    "avoid": "Avoid treating Kanban as a to-do list. Without WIP limits and explicit policies, it is just a wall of anxiety.",
+    "outputs": [
+      "workflow board",
+      "WIP caps",
+      "blocked lane",
+      "cycle-time signal"
+    ],
+    "tags": [
+      "WIP",
+      "flow",
+      "pull",
+      "blocked",
+      "cycle time"
+    ]
+  },
+  {
+    "name": "Getting Things Done (GTD)",
+    "domain": "Execution",
+    "evidence": "Practical method / modest formal evidence",
+    "risk": "Capture addiction; endless organizing",
+    "best": "High input volume, many loose commitments, frequent mental residue from unclosed loops.",
+    "core": "Capture everything that has attention, clarify meaning, organize reminders, review frequently, then engage.",
+    "use": "Use when the main issue is mental clutter and unreliable external memory.",
+    "avoid": "Avoid building a complex GTD machine when the true constraint is energy, authority, workload, or project ambiguity.",
+    "outputs": [
+      "trusted inbox",
+      "next-action lists",
+      "waiting-for list",
+      "weekly review"
+    ],
+    "tags": [
+      "capture",
+      "clarify",
+      "organize",
+      "reflect",
+      "engage"
+    ]
+  },
+  {
+    "name": "PARA / Second Brain",
+    "domain": "Knowledge",
+    "evidence": "Useful taxonomy / low formal evidence",
+    "risk": "Filing cabinet without synthesis",
+    "best": "Long-horizon projects where documents, notes, and references must remain retrievable.",
+    "core": "Organize information by Projects, Areas, Resources, and Archives so retrieval follows action context.",
+    "use": "Use as a low-friction storage taxonomy. Pair with decision records and synthesis notes.",
+    "avoid": "Avoid mistaking storage for thinking. PARA tells you where something lives, not what it means.",
+    "outputs": [
+      "project folders",
+      "area references",
+      "resource libraries",
+      "archives"
+    ],
+    "tags": [
+      "projects",
+      "areas",
+      "resources",
+      "archives",
+      "retrieval"
+    ]
+  },
+  {
+    "name": "Zettelkasten",
+    "domain": "Knowledge",
+    "evidence": "Strong as craft tradition / low experimental evidence",
+    "risk": "Over-linking without output",
+    "best": "Theory-building, writing, research, conceptual synthesis, intellectual compounding.",
+    "core": "Create atomic, durable notes and link them by conceptual adjacency so ideas become reusable over time.",
+    "use": "Use for ideas that must mature across months or years. Pair each note with provenance and claim status.",
+    "avoid": "Avoid making every fleeting thought permanent. The system should increase synthesis, not indexing burden.",
+    "outputs": [
+      "atomic notes",
+      "permanent notes",
+      "link trails",
+      "synthesis clusters"
+    ],
+    "tags": [
+      "atomicity",
+      "links",
+      "emergence",
+      "synthesis"
+    ]
+  },
+  {
+    "name": "Deep Work",
+    "domain": "Cognition",
+    "evidence": "Conceptually strong; depends on environment",
+    "risk": "Moralized focus advice ignoring constraints",
+    "best": "Writing, architecture, coding, synthesis, design, and other high-bandwidth work.",
+    "core": "Protect uninterrupted blocks for cognitively demanding work and reduce context-switching residue.",
+    "use": "Use when the work requires depth, not just completion. Put shallow work in bounded lanes.",
+    "avoid": "Avoid blaming yourself for lack of focus when interruptions are structurally imposed.",
+    "outputs": [
+      "focus blocks",
+      "shutdown ritual",
+      "interruption boundary",
+      "deep/shallow split"
+    ],
+    "tags": [
+      "attention",
+      "focus",
+      "context switching",
+      "residue"
+    ]
+  },
+  {
+    "name": "Cognitive Load Theory",
+    "domain": "Cognition",
+    "evidence": "Strong in learning/interface design",
+    "risk": "Oversimplifying necessary complexity",
+    "best": "Learning design, clinical documentation, UI design, handoffs, onboarding, checklists.",
+    "core": "Separate intrinsic load from avoidable extraneous load; scaffold useful processing rather than forcing memory burden.",
+    "use": "Use whenever a system requires the operator to remember, translate, reconcile, or infer too much.",
+    "avoid": "Avoid stripping context until the output becomes clean but clinically or operationally unsafe.",
+    "outputs": [
+      "load audit",
+      "chunked instruction",
+      "interface simplification",
+      "scaffolded workflow"
+    ],
+    "tags": [
+      "working memory",
+      "intrinsic",
+      "extraneous",
+      "germane",
+      "scaffolding"
+    ]
+  },
+  {
+    "name": "Pomodoro Technique",
+    "domain": "Time",
+    "evidence": "Useful heuristic / weak formal evidence",
+    "risk": "Fragmenting deep work into arbitrary intervals",
+    "best": "Task initiation, avoidance, low-energy admin, chores, study drills, short execution pushes.",
+    "core": "Work in short timed intervals with breaks to lower activation energy and prevent endless drift.",
+    "use": "Use when starting is the problem. Use longer blocks for true deep work once momentum is established.",
+    "avoid": "Avoid using 25 minutes as sacred. The interval is a lever, not doctrine.",
+    "outputs": [
+      "timed work sprint",
+      "short break",
+      "activation ritual",
+      "completion count"
+    ],
+    "tags": [
+      "timer",
+      "breaks",
+      "initiation",
+      "sprint"
+    ]
+  },
+  {
+    "name": "Time Blocking",
+    "domain": "Time",
+    "evidence": "Useful planning practice",
+    "risk": "Calendar fantasy; no buffer for reality",
+    "best": "Protecting work types, batching shallow work, reserving recovery, reducing daily re-planning.",
+    "core": "Assign work to calendar containers so attention and time are allocated before the day fragments.",
+    "use": "Use as a boundary tool. Add buffers, transition space, and recovery blocks.",
+    "avoid": "Avoid overpacking. A full calendar is not a viable system; it is a fragility diagram.",
+    "outputs": [
+      "calendar blocks",
+      "batch windows",
+      "buffer zones",
+      "shutdown point"
+    ],
+    "tags": [
+      "calendar",
+      "batching",
+      "buffer",
+      "schedule"
+    ]
+  },
+  {
+    "name": "Eisenhower Matrix",
+    "domain": "Prioritization",
+    "evidence": "Useful heuristic / context-dependent",
+    "risk": "Delegation fantasy; urgency/importance misclassification",
+    "best": "Sorting a crowded task list when urgency is crowding out strategic work.",
+    "core": "Classify work by urgency and importance, then do, schedule, delegate, or delete.",
+    "use": "Use to expose the urgency trap. For solo work, translate 'delegate' into automate, template, defer, reduce, or refuse.",
+    "avoid": "Avoid using it when all items are mandatory and authority to delete/delegate is absent.",
+    "outputs": [
+      "quadrant sort",
+      "delete list",
+      "scheduled strategic work",
+      "delegation/automation candidates"
+    ],
+    "tags": [
+      "urgent",
+      "important",
+      "delegate",
+      "delete"
+    ]
+  },
+  {
+    "name": "OKRs",
+    "domain": "Strategy",
+    "evidence": "Useful but implementation-sensitive",
+    "risk": "Vanity metrics; output targets pretending to be outcomes",
+    "best": "Aligning teams around a small number of measurable strategic outcomes.",
+    "core": "Define qualitative objectives and measurable key results that indicate movement toward the objective.",
+    "use": "Use when strategy must translate into observable results. Pair with explicit ownership and review cadence.",
+    "avoid": "Avoid using OKRs as performance surveillance or as a pile of tasks with numbers attached.",
+    "outputs": [
+      "objective",
+      "key results",
+      "confidence check",
+      "review rhythm"
+    ],
+    "tags": [
+      "alignment",
+      "outcomes",
+      "metrics",
+      "strategy"
+    ]
+  },
+  {
+    "name": "SMART Goals",
+    "domain": "Goaling",
+    "evidence": "Helpful clarity heuristic",
+    "risk": "Specific but strategically wrong goals",
+    "best": "Converting vague intentions into testable commitments.",
+    "core": "Make goals specific, measurable, achievable, relevant, and time-bound.",
+    "use": "Use after the target has been validated. SMART improves expression, not strategy.",
+    "avoid": "Avoid assuming measurable means meaningful. Bad measures become bad steering signals.",
+    "outputs": [
+      "clear goal statement",
+      "measure",
+      "deadline",
+      "relevance check"
+    ],
+    "tags": [
+      "specific",
+      "measurable",
+      "achievable",
+      "relevant",
+      "time-bound"
+    ]
+  },
+  {
+    "name": "Implementation Intentions",
+    "domain": "Behavior",
+    "evidence": "Strong behavioral-science support",
+    "risk": "Too brittle if context is unstable",
+    "best": "Turning desired behavior into if-then triggers.",
+    "core": "Pre-decide the cue and response: if situation X occurs, I will do behavior Y.",
+    "use": "Use for small, repeatable behaviors and recovery moves: if blocked, write the blocker; if tired, downgrade task.",
+    "avoid": "Avoid using it for complex projects that require diagnosis rather than automatic response.",
+    "outputs": [
+      "if-then rules",
+      "trigger map",
+      "fallback behavior",
+      "environment cue"
+    ],
+    "tags": [
+      "if-then",
+      "cue",
+      "habit",
+      "behavior"
+    ]
+  },
+  {
+    "name": "WOOP / Mental Contrasting",
+    "domain": "Behavior",
+    "evidence": "Moderate behavioral-science support",
+    "risk": "Wish framing without constraint action",
+    "best": "Motivation where obstacles need explicit naming before planning.",
+    "core": "Wish, Outcome, Obstacle, Plan: connect aspiration to likely internal/external barriers.",
+    "use": "Use when optimism needs grounding. It pairs well with implementation intentions.",
+    "avoid": "Avoid making it inspirational journaling only. The obstacle and plan are the load-bearing parts.",
+    "outputs": [
+      "wish",
+      "desired outcome",
+      "obstacle",
+      "if-then plan"
+    ],
+    "tags": [
+      "wish",
+      "obstacle",
+      "plan",
+      "motivation"
+    ]
+  },
+  {
+    "name": "PDCA / PDSA",
+    "domain": "Feedback",
+    "evidence": "Strong improvement-cycle logic",
+    "risk": "Cycles performed without measurement or learning",
+    "best": "Small process experiments, workflow refinements, pilot testing.",
+    "core": "Plan, Do, Check/Study, Act: make a change small enough to learn from, then institutionalize or revise.",
+    "use": "Use for iterative improvement. Define expected result before action.",
+    "avoid": "Avoid calling random trial-and-error PDCA. Without a prediction, there is little learning.",
+    "outputs": [
+      "hypothesis",
+      "small test",
+      "result comparison",
+      "next action"
+    ],
+    "tags": [
+      "experiment",
+      "cycle",
+      "learning",
+      "kaizen"
+    ]
+  },
+  {
+    "name": "DMAIC / Six Sigma",
+    "domain": "Quality",
+    "evidence": "Strong in measurable defect reduction",
+    "risk": "Heavyweight bureaucracy for non-repeatable work",
+    "best": "Stable processes with measurable defects and enough volume for data analysis.",
+    "core": "Define, Measure, Analyze, Improve, Control to reduce variation and defects.",
+    "use": "Use when defects are measurable and process stability matters.",
+    "avoid": "Avoid applying DMAIC to exploratory or creative work where variance is information.",
+    "outputs": [
+      "problem definition",
+      "baseline measure",
+      "root-cause analysis",
+      "control plan"
+    ],
+    "tags": [
+      "defects",
+      "variation",
+      "measure",
+      "control"
+    ]
+  },
+  {
+    "name": "Cynefin Framework",
+    "domain": "Sensemaking",
+    "evidence": "Useful complexity heuristic",
+    "risk": "Misclassifying domains to justify preferred action",
+    "best": "Choosing decision mode under clear, complicated, complex, chaotic, or confused conditions.",
+    "core": "Match response pattern to problem domain: best practice, expert analysis, experimentation, or immediate stabilization.",
+    "use": "Use before selecting a productivity method. Complex work needs probes, not overconfident plans.",
+    "avoid": "Avoid using it as jargon. Its value is in changing action mode.",
+    "outputs": [
+      "domain classification",
+      "action mode",
+      "probe/sense/respond plan",
+      "stabilization action"
+    ],
+    "tags": [
+      "complexity",
+      "sensemaking",
+      "probe",
+      "respond"
+    ]
+  },
+  {
+    "name": "OODA Loop",
+    "domain": "Adaptive",
+    "evidence": "Strong strategic heuristic",
+    "risk": "Fast action with poor orientation",
+    "best": "Changing environments, incident response, adversarial contexts, iterative product decisions.",
+    "core": "Observe, Orient, Decide, Act, then repeat with updated situational awareness.",
+    "use": "Use where tempo matters and new information changes the plan.",
+    "avoid": "Avoid optimizing speed while neglecting orientation quality.",
+    "outputs": [
+      "updated observation",
+      "orientation frame",
+      "decision",
+      "action"
+    ],
+    "tags": [
+      "observe",
+      "orient",
+      "decide",
+      "act",
+      "tempo"
+    ]
+  },
+  {
+    "name": "High Reliability Organization (HRO) Practices",
+    "domain": "Safety",
+    "evidence": "Strong in high-risk operations",
+    "risk": "Safety language without stop authority",
+    "best": "Healthcare, aviation, critical infrastructure, robotics, high-stakes decision support.",
+    "core": "Preserve weak signals, defer to expertise, resist simplification, and maintain sensitivity to operations.",
+    "use": "Use where failure is costly and ordinary drift can become catastrophic.",
+    "avoid": "Avoid training people to speak up while punishing them when they do.",
+    "outputs": [
+      "weak-signal capture",
+      "escalation norms",
+      "near-miss review",
+      "stop criteria"
+    ],
+    "tags": [
+      "weak signals",
+      "near miss",
+      "expertise",
+      "resilience"
+    ]
+  },
+  {
+    "name": "Crew Resource Management (CRM)",
+    "domain": "Safety",
+    "evidence": "Strong safety-communication tradition",
+    "risk": "Scripts ignored by hierarchy",
+    "best": "Teams under time pressure, hierarchy, uncertainty, and operational risk.",
+    "core": "Use structured communication to maintain shared situational awareness and reduce authority-gradient failure.",
+    "use": "Use in handoffs, reviews, clinical escalation, mission control, and high-risk build sessions.",
+    "avoid": "Avoid treating CRM as politeness. Its job is to move safety-critical information across power gradients.",
+    "outputs": [
+      "closed-loop communication",
+      "callouts",
+      "readbacks",
+      "escalation phrases"
+    ],
+    "tags": [
+      "handoff",
+      "closed loop",
+      "authority gradient",
+      "readback"
+    ]
+  },
+  {
+    "name": "Checklists / SOPs",
+    "domain": "Safety",
+    "evidence": "Strong for repeatable critical steps",
+    "risk": "Checklist theater; rote compliance without attention",
+    "best": "Known-risk processes where omission is more dangerous than variation.",
+    "core": "Externalize critical steps so memory failure does not become system failure.",
+    "use": "Use for startup/shutdown, release gates, ingestion gates, clinical handoffs, safety checks.",
+    "avoid": "Avoid checklists for work that requires diagnosis unless the checklist includes decision points.",
+    "outputs": [
+      "critical-step list",
+      "pause point",
+      "signoff",
+      "exception path"
+    ],
+    "tags": [
+      "SOP",
+      "memory aid",
+      "gate",
+      "verification"
+    ]
+  },
+  {
+    "name": "Pre-mortem",
+    "domain": "Risk",
+    "evidence": "Useful decision debiasing practice",
+    "risk": "Pessimism without mitigation",
+    "best": "Before launching a project, build, policy, or high-stakes plan.",
+    "core": "Assume the plan failed; list plausible reasons; add mitigations before execution.",
+    "use": "Use before committing to a plan with hidden assumptions.",
+    "avoid": "Avoid using it to stall action. The output must be mitigations and stop criteria.",
+    "outputs": [
+      "failure assumptions",
+      "risk register",
+      "mitigations",
+      "tripwires"
+    ],
+    "tags": [
+      "risk",
+      "failure",
+      "mitigation",
+      "tripwire"
+    ]
+  },
+  {
+    "name": "After Action Review (AAR)",
+    "domain": "Feedback",
+    "evidence": "Strong operational learning practice",
+    "risk": "Blame review disguised as learning",
+    "best": "After incidents, projects, releases, pilots, and intense work sessions.",
+    "core": "Compare expected vs actual events, identify causes, and capture transferable lessons.",
+    "use": "Use immediately after meaningful action while memory is still fresh.",
+    "avoid": "Avoid letting hierarchy decide the story before evidence is collected.",
+    "outputs": [
+      "expected result",
+      "actual result",
+      "gap analysis",
+      "next doctrine patch"
+    ],
+    "tags": [
+      "review",
+      "learning",
+      "doctrine",
+      "gap"
+    ]
+  },
+  {
+    "name": "RACI / DACI / RAPID",
+    "domain": "Governance",
+    "evidence": "Useful role-clarity tools",
+    "risk": "Role grid detached from actual authority",
+    "best": "Cross-functional projects where decisions stall because roles are ambiguous.",
+    "core": "Make responsibility, approval, consultation, decision, and execution roles explicit.",
+    "use": "Use when multiple people touch work and nobody knows who can decide.",
+    "avoid": "Avoid creating charts that do not match incentives, hierarchy, or real permission.",
+    "outputs": [
+      "decision rights",
+      "responsibility map",
+      "approval path",
+      "escalation rule"
+    ],
+    "tags": [
+      "roles",
+      "authority",
+      "approval",
+      "decision rights"
+    ]
+  },
+  {
+    "name": "Scrum",
+    "domain": "Delivery",
+    "evidence": "Useful when implemented with empiricism",
+    "risk": "Ceremony cargo cult; sprint theater",
+    "best": "Product teams delivering increments under uncertainty with enough autonomy to inspect and adapt.",
+    "core": "Use timeboxed sprints, roles, events, and artifacts to create transparency, inspection, and adaptation.",
+    "use": "Use when a team can actually change plans based on sprint evidence.",
+    "avoid": "Avoid Scrum where work is interrupt-driven, externally imposed, or measured by utilization rather than delivered value.",
+    "outputs": [
+      "sprint goal",
+      "increment",
+      "review",
+      "retrospective action"
+    ],
+    "tags": [
+      "sprint",
+      "increment",
+      "empiricism",
+      "adaptation"
+    ]
+  },
+  {
+    "name": "Hoshin Kanri",
+    "domain": "Strategy",
+    "evidence": "Strong strategic-alignment tradition",
+    "risk": "Top-down cascade without real catchball",
+    "best": "Connecting long-term direction to annual priorities and local execution.",
+    "core": "Translate strategic direction into aligned objectives through dialogue, deployment, and review.",
+    "use": "Use when strategy must survive translation across levels.",
+    "avoid": "Avoid using it as a management broadcast system. Catchball is the load-bearing mechanism.",
+    "outputs": [
+      "breakthrough objectives",
+      "annual priorities",
+      "catchball feedback",
+      "review cadence"
+    ],
+    "tags": [
+      "strategy",
+      "alignment",
+      "catchball",
+      "deployment"
+    ]
+  },
+  {
+    "name": "Value Stream Mapping",
+    "domain": "Flow",
+    "evidence": "Strong process-visibility tool",
+    "risk": "Pretty map without intervention",
+    "best": "Understanding end-to-end delay, handoffs, rework, and queues.",
+    "core": "Map value-adding and non-value-adding steps across the full stream from demand to delivery.",
+    "use": "Use before automation. It exposes where automation would merely speed up waste.",
+    "avoid": "Avoid mapping only the visible work. Include waiting, approvals, rework, and information loss.",
+    "outputs": [
+      "current-state map",
+      "future-state map",
+      "delay inventory",
+      "improvement backlog"
+    ],
+    "tags": [
+      "value stream",
+      "handoff",
+      "delay",
+      "current state"
+    ]
+  },
+  {
+    "name": "Viable System Model (VSM)",
+    "domain": "Governance",
+    "evidence": "Strong cybernetic model / abstract",
+    "risk": "Too abstract unless tied to concrete authority",
+    "best": "Checking whether an organization or software system has the regulatory functions needed to survive change.",
+    "core": "A viable system needs operations, coordination, control, intelligence, and policy, recursively.",
+    "use": "Use as a governance completeness check for projects, teams, and AI-assisted systems.",
+    "avoid": "Avoid presenting it before translating it into operational roles and feedback paths.",
+    "outputs": [
+      "recursive map",
+      "missing function list",
+      "coordination gaps",
+      "policy conflicts"
+    ],
+    "tags": [
+      "recursion",
+      "policy",
+      "intelligence",
+      "control"
+    ]
+  },
+  {
+    "name": "Physiological Regulation / State Matching",
+    "domain": "Physiology",
+    "evidence": "Strong general basis; implementation varies",
+    "risk": "Wellness theater; body-state used as blame",
+    "best": "High-cognition work, burnout prevention, recovery, sustainable creative output.",
+    "core": "Match task demand to nervous-system state, sleep, energy, pain, stress, and recovery capacity.",
+    "use": "Use as a pre-work gate: is this body-state compatible with the intended cognitive load?",
+    "avoid": "Avoid treating physiological limits as optional. They are operating constraints.",
+    "outputs": [
+      "state check",
+      "task downgrade",
+      "recovery rule",
+      "cooldown ritual"
+    ],
+    "tags": [
+      "sleep",
+      "arousal",
+      "recovery",
+      "load"
+    ]
+  }
+]

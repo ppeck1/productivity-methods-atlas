@@ -1,0 +1,58 @@
+[
+  {
+    "symptom": "I am doing a lot but not finishing.",
+    "diagnosis": "WIP overload or false bottleneck.",
+    "primary": "Kanban + TOC",
+    "secondary": "Deep Work, time blocking",
+    "first": "List all active work; cap Doing to 1–3 items; identify the true constraint."
+  },
+  {
+    "symptom": "I keep forgetting, re-deciding, or losing context.",
+    "diagnosis": "External memory failure.",
+    "primary": "GTD + PKM",
+    "secondary": "Decision records, checklists",
+    "first": "Create one capture inbox and one next-action review ritual."
+  },
+  {
+    "symptom": "The process keeps breaking in the same place.",
+    "diagnosis": "Structural flow or handoff defect.",
+    "primary": "Value Stream Mapping + Lean",
+    "secondary": "AAR, PDCA",
+    "first": "Map the work from demand to done, including waiting and rework."
+  },
+  {
+    "symptom": "I cannot tell what matters most.",
+    "diagnosis": "Goal/strategy ambiguity.",
+    "primary": "TOC + OKRs",
+    "secondary": "Eisenhower, Hoshin Kanri",
+    "first": "Define the desired outcome and the current limiting factor."
+  },
+  {
+    "symptom": "I know what to do but cannot start.",
+    "diagnosis": "Activation/friction/state mismatch.",
+    "primary": "Pomodoro + implementation intentions",
+    "secondary": "WOOP, physiology check",
+    "first": "Use a 10–25 minute start timer and predefine the first visible action."
+  },
+  {
+    "symptom": "The work is unsafe or authority is unclear.",
+    "diagnosis": "Governance gap.",
+    "primary": "HRO + CRM + RACI/DACI",
+    "secondary": "checklists, pre-mortem",
+    "first": "Define who can decide, who can stop, and what must be escalated."
+  },
+  {
+    "symptom": "The plan fails when reality changes.",
+    "diagnosis": "Adaptive-loop failure.",
+    "primary": "OODA + Cynefin + VSM",
+    "secondary": "PDCA, AAR",
+    "first": "Classify the domain; add observation and reorientation points."
+  },
+  {
+    "symptom": "I track everything but change nothing.",
+    "diagnosis": "Metric without decision rule.",
+    "primary": "Cybernetics + OKR hygiene",
+    "secondary": "state thresholds",
+    "first": "For each metric, define what action changes when it crosses a threshold."
+  }
+]

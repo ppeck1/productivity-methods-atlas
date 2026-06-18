@@ -1,0 +1,52 @@
+[
+  {
+    "method": "GTD",
+    "does_not_work_when": "The issue is excessive demand, not capture failure.",
+    "salvage": "Use GTD to expose commitments, then apply deletion/WIP/authority rules."
+  },
+  {
+    "method": "Pomodoro",
+    "does_not_work_when": "The task requires long immersion or the timer interrupts a flow state.",
+    "salvage": "Use it only for startup, chores, or low-energy work."
+  },
+  {
+    "method": "Time blocking",
+    "does_not_work_when": "The calendar ignores childcare, fatigue, interruptions, or transition costs.",
+    "salvage": "Add buffers, fallback blocks, and explicit downgrade options."
+  },
+  {
+    "method": "OKRs",
+    "does_not_work_when": "Key results are vanity metrics or team performance weapons.",
+    "salvage": "Make each KR decision-relevant and reviewable."
+  },
+  {
+    "method": "Scrum",
+    "does_not_work_when": "The team lacks autonomy or work is mostly interrupt-driven service work.",
+    "salvage": "Use Kanban/service delivery with explicit policies."
+  },
+  {
+    "method": "SMART goals",
+    "does_not_work_when": "The target is wrong, harmful, or locally optimized.",
+    "salvage": "Validate the outcome and constraint before making it SMART."
+  },
+  {
+    "method": "Eisenhower Matrix",
+    "does_not_work_when": "The user cannot delegate, delete, or refuse work.",
+    "salvage": "Translate delegate into automate/template/reduce/defer."
+  },
+  {
+    "method": "Lean",
+    "does_not_work_when": "Leadership uses it to demand speed while ignoring worker load.",
+    "salvage": "Require burden accounting and frontline feedback."
+  },
+  {
+    "method": "Zettelkasten",
+    "does_not_work_when": "It becomes infinite note-making with no synthesis deadline.",
+    "salvage": "Create synthesis outputs and prune low-value links."
+  },
+  {
+    "method": "Checklists",
+    "does_not_work_when": "The situation requires diagnosis and the checklist suppresses judgment.",
+    "salvage": "Use branching checklists with escalation criteria."
+  }
+]
