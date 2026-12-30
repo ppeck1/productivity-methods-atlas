@@ -18,6 +18,7 @@ mountCases(atlas, caseModules, methodLabels);
 document.getElementById("cases-nav").hidden = !atlas.cases.length;
 mountDiagnosticMap(atlas.lenses, methodLabels, atlas.cases);
 mountAtlasSearch(atlas);
+mountFieldGuide(atlas);
 mountAtlasShell();
 mountAtlasRoutes(catalogs);
 mountOperatingModel();

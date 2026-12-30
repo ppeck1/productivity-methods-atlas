@@ -1,12 +1,29 @@
 .case-playground {
+  --experiment-padding: clamp(1.14rem, 3.4cqi, 2.2rem);
+  --experiment-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.5cqi, 1.6rem);
   min-width: 0;
-  padding: clamp(1rem, 3vw, 1.6rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-soft);
   scroll-margin-top: .75rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.case-playground-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.case-playground-art {
+  flex: none;
+  width: 19%;
+  min-width: 8rem;
+  max-width: 12rem;
+  margin-right: 1.2rem;
+  color: var(--pine);
 }
 
 .case-playground h4,
@@ -16,17 +33,40 @@
 }
 
 .case-playground h4 {
-  font: 700 clamp(1.5rem, 2.7vw, 2.15rem)/1.05 var(--serif);
-  letter-spacing: -.03em;
+  margin: .58rem 0 .72rem;
+  font: 700 clamp(2rem, 5.8cqi, 3.85rem)/1.03 var(--serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
 }
 
-.case-playground h5 {
-  font-size: 1.1rem;
+.case-playground h5 { font-size: 1.1rem; }
+
+.case-playground .case-playground-eyebrow {
+  font: 750 .72rem/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ochre);
 }
 
 .case-playground-assumptions {
-  max-width: 73ch;
+  max-width: 57ch;
   color: var(--muted);
+  font-size: 1.04rem;
+  text-wrap: pretty;
+}
+
+.case-playground-pair,
+.value-stream-exercise {
+  border: 1px solid #cfc9b9;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.case-playground-pair {
+  display: grid;
+  grid-template-columns: var(--experiment-columns);
+  overflow: clip;
 }
 
 .case-playground-controls {
@@ -36,13 +76,164 @@
   gap: .75rem;
 }
 
-.case-playground-controls .field {
-  flex: 0 1 14rem;
+.case-playground-pair > :first-child,
+.case-playground-result {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: var(--experiment-padding);
 }
 
-.case-playground-reset {
-  min-height: 44px;
+.case-playground-pair .field { gap: .18rem; }
+.case-playground-pair .field label { font-size: .96rem; }
+.case-playground-pair .select { min-width: 0; }
+
+.case-playground-range, .case-playground-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .1rem .55rem;
 }
+
+.case-playground-range > span {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.case-playground-ends {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: -.25rem;
+}
+
+.case-playground-controls input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  accent-color: var(--pine);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.case-playground input::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--pine) var(--fill), #d7d8ca var(--fill));
+}
+
+.case-playground input::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--pine);
+  box-shadow: 0 0 0 1.5px var(--pine);
+  margin-top: -8.5px;
+}
+
+.case-playground input::-moz-range-track { height: 7px; border-radius: 4px; background: #d7d8ca; }
+.case-playground input::-moz-range-progress { height: 7px; border-radius: 4px; background: var(--pine); }
+.case-playground input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--pine);
+  box-shadow: 0 0 0 1.5px var(--pine);
+}
+
+.case-playground-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .52rem;
+  margin-top: .45rem;
+}
+
+.case-playground-presets button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .14rem .28rem;
+  min-height: 48px;
+  border: 1px solid #c7cabc;
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.2;
+  padding: .65rem .7rem;
+  font-size: .88rem;
+  font-weight: 680;
+  text-align: left;
+  cursor: pointer;
+}
+
+.case-playground-presets span {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .79rem;
+}
+
+@media (hover: hover) {
+  .case-playground-presets button:hover { background: #edf2e9; border-color: var(--pine); }
+  .case-playground summary:hover { color: #356f58; }
+}
+
+.case-playground-presets button[aria-pressed="true"] {
+  border-color: var(--pine);
+  background: var(--pine-mist);
+  box-shadow: 0 0 0 1px var(--pine) inset;
+}
+
+.case-playground-result {
+  background: var(--pine-dark);
+  color: var(--surface);
+}
+
+.case-playground-result .case-playground-eyebrow { color: #c1d6c6; }
+
+.case-playground-outcome {
+  margin: .25rem 0 .8rem;
+  color: var(--gold);
+  font: 700 clamp(2rem, 4.85cqi, 3.08rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.case-playground-note { font-size: .96rem; text-wrap: pretty; }
+.case-playground-note:empty { display: none; }
+
+.case-playground details { padding-top: 0; margin: 0; }
+.case-playground summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  min-height: 54px;
+  font-size: .93rem;
+  font-weight: 680;
+  list-style: none;
+}
+
+.case-playground summary::-webkit-details-marker { display: none; }
+.case-playground summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  margin: -4px 5px 0 0;
+}
+.case-playground details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
 
 .case-playground-comparison {
   display: grid;
@@ -162,22 +353,67 @@
   white-space: nowrap;
 }
 
-@media (max-width: 720px) {
-  .case-playground-comparison {
-    grid-template-columns: minmax(0, 1fr);
+@container (max-width: 54rem) {
+  .case-playground { --experiment-columns: repeat(2, minmax(0, 1fr)); }
+  .case-playground-art { margin: 0; }
+  .case-playground-presets button {
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding: .55rem;
   }
 }
 
-@media (max-width: 440px) {
-  .case-playground-controls .field {
-    flex-basis: 100%;
+@container (max-width: 42rem) {
+  .case-playground {
+    --experiment-columns: minmax(0, 1fr);
+    --experiment-padding: 1.1rem;
   }
+  .case-playground-art { display: none; }
+  .case-playground h4 { margin: .42rem 0 .54rem; font-size: clamp(1.85rem, 8.5cqi, 2.46rem); }
+  .case-playground-assumptions { font-size: .91rem; line-height: 1.42; }
+  .case-playground .case-playground-eyebrow { font-size: .67rem; letter-spacing: .09em; }
+  .case-playground-comparison { grid-template-columns: minmax(0, 1fr); }
+  .case-playground-presets { margin-top: .1rem; gap: .38rem; }
+  .case-playground-presets button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: .53rem;
+    font-size: .82rem;
+  }
+  .case-playground-presets span { font-size: .74rem; }
+  .case-playground-outcome { margin: .15rem 0 .65rem; font-size: 2rem; }
+  .case-playground-note { font-size: .9rem; }
+}
+
+@container (max-width: 25.6rem) {
+  .case-playground { --experiment-padding: .92rem; }
+  .case-playground-presets button {
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding: .38rem .58rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .case-playground-controls input[type="range"] { appearance: auto; }
+  .case-playground-presets button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .case-playground-presets button:focus-visible { outline: 3px dashed Highlight; }
+  .case-playground-result { border: 1px solid CanvasText; }
 }
 
 @media print {
-  .case-playground-controls {
-    display: none;
-  }
+  .case-playground { --experiment-padding: .8rem; gap: .65rem; }
+  .case-playground-art,
+  .case-playground-controls,
+  .case-playground-pair > .case-playground-controls { display: none; }
+  .case-playground h4 { font-size: 1.6rem; }
+  .case-playground-pair { display: block; box-shadow: none; break-inside: avoid; }
+  .case-playground-result { print-color-adjust: exact; }
+  .case-playground-outcome { font-size: 1.8rem; }
 
   .case-playground-run {
     break-inside: avoid;

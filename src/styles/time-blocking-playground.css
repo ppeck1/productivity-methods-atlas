@@ -5,10 +5,6 @@
   --time-arrival-fill: var(--ink);
 }
 
-.time-blocking-controls .field:last-of-type {
-  flex-basis: 19rem;
-}
-
 .time-blocking-comparison {
   display: grid;
   min-width: 0;
@@ -168,10 +164,6 @@
   overflow-wrap: anywhere;
 }
 
-.time-blocking-delays {
-  margin-top: -.35rem;
-}
-
 .time-blocking-delays table {
   min-width: 0;
   margin-top: .6rem;
@@ -195,10 +187,6 @@
 }
 
 @media (max-width: 440px) {
-  .time-blocking-controls .field:last-of-type {
-    flex-basis: 100%;
-  }
-
   .time-blocking-metrics {
     column-gap: .3rem;
   }

@@ -55,7 +55,14 @@ function mountEvidence() {
   const results = document.getElementById('boh-results');
   const question = document.getElementById('boh-question');
   const mode = document.getElementById('boh-mode');
+  const back = document.getElementById('boh-return');
   let ready = false;
+  let pending;
+  function setSearching(busy) {
+    button.disabled = busy || !ready;
+    question.disabled = busy;
+    mode.disabled = busy;
+  }
   function clearPrevious() {
     if (!ready) return;
     results.replaceChildren();
@@ -63,6 +70,20 @@ function mountEvidence() {
   }
   question.addEventListener('input', clearPrevious);
   mode.addEventListener('change', clearPrevious);
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('[data-evidence-title]');
+    if (!ready || !link || event.defaultPrevented || event.button !== 0 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // Editing the new question is a separate action from submitting it.
+    pending?.abort();
+    pending = undefined;
+    setSearching(false);
+    question.value = link.dataset.evidenceTitle;
+    clearPrevious();
+    back.href = '#' + link.closest('[data-reference-detail]').id;
+    back.textContent = '← Back to ' + link.dataset.evidenceTitle;
+    back.hidden = false;
+  });
   function text(tag, value, parent, className = '') {
     const element = document.createElement(tag);
     element.textContent = String(value ?? '');
@@ -145,26 +166,31 @@ function mountEvidence() {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!ready || button.disabled || !question.value.trim()) return;
-    button.disabled = true;
-    question.disabled = true;
-    mode.disabled = true;
+    const request = new AbortController();
+    pending = request;
+    const timeout = setTimeout(() => request.abort(), 45000);
+    setSearching(true);
     results.replaceChildren();
     status.textContent = 'Finding cited evidence…';
     try {
       const response = await fetch('/boh/evidence', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({query: question.value.trim(), mode: mode.value}),
-        signal: AbortSignal.timeout(45000)
+        signal: request.signal
       });
       if (!response.ok) throw new Error('unavailable');
-      render(await response.json());
+      const delivery = await response.json();
+      if (pending === request) render(delivery);
     } catch (_) {
+      if (pending !== request) return;
       results.replaceChildren();
       status.textContent = 'Evidence is unavailable. Check the local BOH connection and try again.';
     } finally {
-      button.disabled = !ready;
-      question.disabled = false;
-      mode.disabled = false;
+      clearTimeout(timeout);
+      if (pending === request) {
+        pending = undefined;
+        setSearching(false);
+      }
     }
   });
   fetch('/boh/status', {signal: AbortSignal.timeout(5000)}).then(response => {
@@ -178,6 +204,7 @@ function mountEvidence() {
     status.textContent = 'Ready to find evidence.';
     section.hidden = false;
     nav.hidden = false;
+    for (const link of document.querySelectorAll('[data-evidence-title]')) link.hidden = false;
     if (location.hash === '#boh-evidence') requestAnimationFrame(() => section.scrollIntoView());
   }).catch(() => {
     // The standalone Atlas stays usable if the optional bridge is unavailable.

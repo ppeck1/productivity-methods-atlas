@@ -49,6 +49,13 @@ function renderCatalogReference(article, {id, record, reference, cases}, methodL
   title.id = `${id}-title`;
   const tags = isMethod ? [record.domain, referenceEvidenceTypes[reference.evidence.type]] : [`${record.severity} severity`];
   header.append(back, cardTags(tags), title, element("p", isMethod ? record.core : record.looks));
+  // A connected local bridge can become ready after a bookmarked reference renders.
+  const evidence = catalogReferenceLink(isMethod ? "Find evidence for this method" : "Find evidence for this pattern", "boh-evidence");
+  evidence.className = "reference-evidence-link";
+  evidence.id = `evidence-for-${id}`;
+  evidence.dataset.evidenceTitle = record.name;
+  evidence.hidden = document.getElementById("boh-evidence").hidden;
+  header.append(evidence);
   const workedCases = element("nav", undefined, "catalog-reference-cases");
   const casesHeading = element("h3", "Worked cases");
   casesHeading.id = `${id}-cases`;

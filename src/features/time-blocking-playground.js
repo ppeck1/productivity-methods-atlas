@@ -141,15 +141,9 @@ function renderTimeBlockingDetails(rows, immediate, batched) {
 
 function mountTimeBlockingPlayground(slot, record, simulate) {
   const {fixture, preset, controls} = record;
-  slot.classList.add("case-playground", "time-blocking-playground");
-  const heading = element("h4", "Compare reply schedules");
-  heading.id = `${record.id}-playground-heading`;
-  slot.setAttribute("aria-labelledby", heading.id);
-  const assumptions = element("p", [
-    `Both runs use the same ${fixture.minutes}-minute block and ${fixture.arrivals.length} simulated requests.`,
-    `Each reply takes ${timeBlockingMinutes(fixture.replyMinutes)}.`,
-    "An immediate reply incurs one refocus period. A batch window handles the requests waiting when it opens, then incurs one refocus period.",
-  ].join(" "), "case-playground-assumptions");
+  slot.classList.add("time-blocking-playground");
+  const intro = playgroundIntro(slot, record, "Time blocking · Simulated inbox", "Can you protect focus and reply on time?",
+    `You have ${fixture.minutes} minutes to write and ${fixture.arrivals.length} messages to answer. Each reply takes ${fixture.replyMinutes} minutes. Try to answer every message within 30 minutes.`);
 
   const fields = element("div", undefined, "case-playground-controls time-blocking-controls");
   const refocusOptions = [];
@@ -163,23 +157,36 @@ function mountTimeBlockingPlayground(slot, record, simulate) {
     schedule.id, `${schedule.label} · min ${schedule.starts.join(", ")}`,
   ]);
   const schedule = createTimeBlockingControl(record.id, "scheduleId", "Batch reply windows", windowOptions, preset.scheduleId);
-  const reset = element("button", "Reset scenario", "btn case-playground-reset time-blocking-reset");
-  reset.type = "button";
-  fields.append(refocus.field, schedule.field, reset);
+  const presets = playgroundPresets([refocus.select, schedule.select], [
+    ["Reset", fixture.schedules.find(row => row.id === preset.scheduleId).label, preset.resumptionMinutes, preset.scheduleId],
+    ...fixture.schedules.filter(row => row.id !== preset.scheduleId).map(row =>
+      [row.label, `${preset.resumptionMinutes} min refocus`, preset.resumptionMinutes, row.id]),
+    ["Fast refocus", `${controls.resumptionMinutes.min} min`, controls.resumptionMinutes.min, preset.scheduleId],
+  ], reset => render(reset ? "Scenario reset." : "Scenario updated."));
+  presets.reset.classList.add("time-blocking-reset");
+  fields.append(refocus.field, schedule.field, presets.group);
+  const summary = playgroundResult("Batching compared with immediate replies");
 
   const immediateView = createTimeBlockingPolicy("immediate", "Reply right away");
   const batchedView = createTimeBlockingPolicy("batched", "Batch replies");
   const comparison = createTimeBlockingComparison(fixture, immediateView, batchedView);
-  const delayNote = element("p", "Reply delay runs from request arrival to completed reply. The delay summaries count replies finished during the block.", "mini");
+  const delayNote = element("p", "You refocus after each immediate reply or once after each batch. A batch includes messages waiting when its window opens. Delays run from arrival to a completed reply within this block.", "mini");
   const {details, rows} = createTimeBlockingDetails();
   const status = element("p", undefined, "case-playground-status");
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
-  slot.append(heading, assumptions, fields, comparison, delayNote, details, status);
+  slot.append(intro, playgroundPair(fields, summary.panel), comparison, delayNote, details, status);
 
   function render(announcement) {
     const selected = {resumptionMinutes: Number(refocus.select.value), scheduleId: schedule.select.value};
     const {immediate, batched} = simulate(fixture, selected);
+    presets.sync();
+    const difference = batched.focusMinutes - immediate.focusMinutes;
+    summary.outcome.textContent = difference === 0 ? "Same focus time" :
+      `${Math.abs(difference)} min ${difference > 0 ? "more" : "less"} focus`;
+    const onTime = batched.responses.filter(({delay}) => delay !== null && delay <= 30).length;
+    const longest = batched.maxResponseDelay === null ? "" : ` The longest took ${batched.maxResponseDelay} minutes.`;
+    summary.note.textContent = `${onTime} of ${fixture.arrivals.length} batched replies met the 30-minute target.` + longest;
     renderTimeBlockingPolicy(immediateView, immediate, fixture.minutes);
     renderTimeBlockingPolicy(batchedView, batched, fixture.minutes);
     renderTimeBlockingDetails(rows, immediate, batched);
@@ -190,17 +197,12 @@ function mountTimeBlockingPlayground(slot, record, simulate) {
           ? `${focus} with no completed replies`
           : `${focus} and a median reply delay of ${timeBlockingMinutes(result.medianResponseDelay)}`;
       };
-      status.textContent = `${announcement} Replying right away gives ${describe(immediate)}. Batching gives ${describe(batched)}.`;
+      status.textContent = `${announcement} Replying right away gives ${describe(immediate)}. Batching gives ${describe(batched)}. ${summary.note.textContent}`;
     }
   }
 
   for (const control of [refocus.select, schedule.select]) {
     control.addEventListener("change", () => render("Scenario updated."));
   }
-  reset.addEventListener("click", () => {
-    refocus.select.value = String(preset.resumptionMinutes);
-    schedule.select.value = preset.scheduleId;
-    render("Scenario reset.");
-  });
   render();
 }

@@ -5,32 +5,6 @@
   --pdsa-solid: var(--pine);
 }
 
-.pdsa-controls .field {
-  flex-basis: 19rem;
-}
-
-.pdsa-control-label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .2rem .6rem;
-}
-
-.pdsa-day-count {
-  color: var(--muted);
-  font-size: .82rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.pdsa-controls input[type="range"] {
-  width: 100%;
-  min-height: 44px;
-  margin: 0;
-  accent-color: var(--pine);
-  cursor: pointer;
-}
-
 .pdsa-figure {
   display: grid;
   min-width: 0;
@@ -173,10 +147,6 @@
   font-weight: 700;
 }
 
-.pdsa-observations {
-  margin-top: -.35rem;
-}
-
 .pdsa-observations table {
   min-width: 0;
   margin-top: .6rem;
@@ -197,10 +167,6 @@
 }
 
 @media (max-width: 440px) {
-  .pdsa-controls .field {
-    flex-basis: 100%;
-  }
-
   .pdsa-observations table {
     font-size: .8rem;
   }

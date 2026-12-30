@@ -44,15 +44,15 @@ function appendPriorityResult(list, {select, task}) {
 
 function mountEisenhowerSmartPlayground(slot, record) {
   const {capacityMinutes, tasks, goals, expectedGoal, baseline, trial} = record.fixture;
-  slot.classList.add("case-playground", "priority-playground");
-  const heading = element("h4", "What fits in two hours?");
-  heading.id = `${record.id}-playground-heading`;
-  slot.setAttribute("aria-labelledby", heading.id);
-  const intro = element("p", "Plan the coordinator’s work today, then choose how to tell whether the signup problem was fixed. The listed minutes are estimates for this exercise. Wednesday’s developer time is separate.", "case-playground-assumptions");
+  slot.classList.add("priority-playground");
+  const intro = playgroundIntro(slot, record, "Eisenhower & SMART · Fictional volunteer center", "What fits in two hours?",
+    "Help people finish signup on their phones. Decide what the coordinator should do today and how to measure success on Friday. Wednesday’s developer time is separate.");
 
   const form = element("form", undefined, "priority-form");
   const taskSection = element("fieldset", undefined, "priority-fieldset");
-  const budget = element("div", undefined, "priority-budget");
+  const budget = element("div", undefined, "priority-budget case-playground-result");
+  const remaining = element("p", undefined, "case-playground-outcome");
+  remaining.setAttribute("aria-hidden", "true");
   const budgetText = element("p");
   budgetText.dataset.priorityBudget = "";
   budgetText.setAttribute("role", "status");
@@ -60,7 +60,7 @@ function mountEisenhowerSmartPlayground(slot, record) {
   bar.setAttribute("aria-hidden", "true");
   const fill = element("span");
   bar.append(fill);
-  budget.append(budgetText, bar);
+  budget.append(remaining, budgetText, bar);
   const taskGrid = element("div", undefined, "priority-task-grid");
   const fields = tasks.map(task => priorityTaskField(record.id, task));
   taskGrid.append(...fields.map(({field}) => field));
@@ -103,7 +103,7 @@ function mountEisenhowerSmartPlayground(slot, record) {
   const observed = element("p", undefined, "callout priority-observed");
   observed.append(element("strong", "Fictional trial "), `${baseline.completed} of ${baseline.total} people completed signup unaided at baseline. ${trial.completed} of ${trial.total} did so after the form fix.`);
   result.append(resultTitle, budgetComparison, plan, metricFeedback, observed);
-  slot.append(heading, intro, form, result);
+  slot.append(intro, form, result);
 
   const caseMinutes = tasks.reduce((minutes, task) => minutes + (task.expected === "do" ? task.todayMinutes : 0), 0);
   function renderBudget() {
@@ -111,7 +111,11 @@ function mountEisenhowerSmartPlayground(slot, record) {
     const difference = capacityMinutes - planned;
     const explanation = difference < 0 ? `${Math.abs(difference)} minutes over budget.` : `${difference} minutes left.`;
     const message = `${planned} of ${capacityMinutes} minutes planned for today. ${explanation}`;
-    if (budgetText.textContent !== message) budgetText.textContent = message;
+    if (budgetText.textContent !== message) {
+      remaining.textContent = difference < 0 ? `${-difference} min over` : `${difference} min left`;
+      const detail = element("span", ` ${explanation}`, "case-playground-status");
+      budgetText.replaceChildren(`${planned} of ${capacityMinutes} minutes planned for today.`, detail);
+    }
     budgetComparison.textContent = `Your plan uses ${planned} minutes today. ${explanation} The case uses ${caseMinutes} minutes.`;
     budget.classList.toggle("priority-budget-over", difference < 0);
     fill.style.width = `${Math.min(planned / capacityMinutes, 1) * 100}%`;

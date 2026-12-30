@@ -32,6 +32,12 @@ is opened. The standalone catalog also runs directly from the generated HTML fil
 
 ## Evidence behavior
 
+- Open a method or failure pattern and choose **Find evidence for this method**
+  or **Find evidence for this pattern**. The Atlas fills in the plain title and
+  keeps the current evidence mode. Check the library name and choose **Find
+  evidence** to submit. Use the back link to return to that reference.
+  Opening another reference's evidence clears the old results and cancels
+  the prior browser request. No question or source text travels in a share URL.
 - Explore project notes includes eligible advisory drafts. Reviewed evidence
   only uses BOH strict-answer mode, which withholds the current unreviewed notes.
 - The panel preserves citations, authority/lifecycle labels, indexed coverage,

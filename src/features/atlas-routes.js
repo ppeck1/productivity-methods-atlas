@@ -80,7 +80,10 @@ function mountAtlasRoutes({showReference}) {
     const isStart = !page || page !== active || destination === active;
     const focus = isStart ? active.querySelector("h1, h2") : destination;
     if (focus && !focus.matches("a, button, input, select, textarea, [tabindex]")) focus.tabIndex = -1;
-    focus?.focus({preventScroll: true});
+    // Keep the tab order at the shared exercise on a fresh page load.
+    const focusOptions = {preventScroll: true};
+    if (!click && !traversed && focus?.tabIndex === -1) focusOptions.focusVisible = false;
+    focus?.focus(focusOptions);
     if (isStart) {
       window.scrollTo({top: 0, behavior: "instant"});
     } else {

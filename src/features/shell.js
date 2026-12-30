@@ -6,17 +6,13 @@ function mountAtlasShell() {
   const toggle = document.getElementById("atlas-menu-toggle");
   const close = document.getElementById("atlas-menu-close");
   const scrim = document.getElementById("atlas-menu-scrim");
-  const context = document.getElementById("atlas-toolbar-context");
-  const links = [...sidebar.querySelectorAll(".atlas-side-link")];
-  const mobile = window.matchMedia("(max-width: 860px)");
-  let desktopCollapsed = false;
+  const links = document.querySelectorAll(".atlas-side-link, .toolbar-nav a");
   let drawerOpen = false;
 
   function showCurrent(section) {
     for (const link of links) {
       if (link.hash === `#${section}`) {
         link.setAttribute("aria-current", "location");
-        context.textContent = link.textContent.trim();
       } else {
         link.removeAttribute("aria-current");
       }
@@ -24,14 +20,12 @@ function mountAtlasShell() {
   }
 
   function syncMenu() {
-    const showingDrawer = mobile.matches && drawerOpen;
-    layout.dataset.railCollapsed = desktopCollapsed;
-    layout.dataset.drawerOpen = showingDrawer;
-    toggle.setAttribute("aria-expanded", String(mobile.matches ? showingDrawer : !desktopCollapsed));
-    scrim.hidden = !showingDrawer;
-    content.inert = showingDrawer;
-    document.documentElement.classList.toggle("atlas-drawer-open", showingDrawer);
-    if (showingDrawer) {
+    layout.dataset.drawerOpen = drawerOpen;
+    toggle.setAttribute("aria-expanded", String(drawerOpen));
+    scrim.hidden = !drawerOpen;
+    content.inert = drawerOpen;
+    document.documentElement.classList.toggle("atlas-drawer-open", drawerOpen);
+    if (drawerOpen) {
       sidebar.setAttribute("role", "dialog");
       sidebar.setAttribute("aria-modal", "true");
     } else {
@@ -41,23 +35,15 @@ function mountAtlasShell() {
   }
 
   function closeNavigation(returnFocus = true) {
-    if (mobile.matches) drawerOpen = false;
-    else desktopCollapsed = true;
+    drawerOpen = false;
     syncMenu();
     if (returnFocus) toggle.focus();
   }
 
   toggle.addEventListener("click", () => {
-    if (mobile.matches) {
-      drawerOpen = true;
-      syncMenu();
-      close.focus();
-      return;
-    }
-
-    desktopCollapsed = !desktopCollapsed;
+    drawerOpen = true;
     syncMenu();
-    if (!desktopCollapsed) (sidebar.querySelector('[aria-current="location"]') || close).focus();
+    close.focus();
   });
 
   close.addEventListener("click", () => closeNavigation());
@@ -89,14 +75,6 @@ function mountAtlasShell() {
       first.focus();
     }
   });
-
-  mobile.addEventListener("change", () => {
-    const sidebarHeldFocus = sidebar.contains(document.activeElement);
-    drawerOpen = false;
-    syncMenu();
-    if (sidebarHeldFocus && (mobile.matches || desktopCollapsed)) toggle.focus();
-  });
-
   document.addEventListener("atlas:route", event => {
     showCurrent(event.detail.section);
     if (drawerOpen) closeNavigation();

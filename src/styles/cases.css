@@ -13,54 +13,106 @@
   flex-wrap: wrap;
   align-items: end;
   gap: .35rem 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
 }
 
+.case-library-heading h2 { font-size: clamp(2.15rem, 4vw, 3.4rem); letter-spacing: -.05em; }
 .case-library-tools .field { flex: 0 1 14rem; min-width: 0; }
 .case-library-tools .select { width: 100%; }
 .case-library-tools .result-count { margin: 0; padding-block: .35rem; }
 .case-filter-empty { margin: 0 0 1rem; }
 .case-filter-empty .btn { margin-top: .65rem; }
 
+.case-preview {
+  --preview-track: #dcccae;
+  --preview-mint: var(--pine);
+  --preview-gold: var(--ochre);
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  color: var(--pine-dark);
+  background: #f5ead2;
+  font: 650 12px var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-preview[data-format="playground"] {
+  --preview-track: #345849;
+  --preview-mint: #b6e2c8;
+  --preview-gold: var(--gold);
+  color: var(--surface);
+  background: var(--pine-dark);
+}
+
+.case-preview[data-format="visual"] {
+  --preview-track: #c0d6c4;
+  --preview-gold: var(--rust);
+  background: var(--pine-mist);
+}
+
+@media (forced-colors: active) {
+  .case-preview { forced-color-adjust: none; }
+}
+
 .case-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.case-actions .btn { min-height: 44px; }
 
 .case-article {
+  container-type: inline-size;
   min-width: 0;
+  gap: clamp(1.55rem, 3vw, 2.65rem);
   scroll-margin-top: .5rem;
-  padding: clamp(1rem, 3.8vw, 3rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .case-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem 1.75rem;
   padding-bottom: clamp(1rem, 2vw, 1.5rem);
   border-bottom: 1px solid var(--line);
 }
 
-.case-intro {
-  min-width: 0;
-  flex: 1 1 27rem;
+.case-header .case-preview {
+  align-self: center;
+  max-height: 9.5rem;
+}
+
+@media screen {
+  @container (min-width: 44rem) {
+    .case-header:has(.case-preview) {
+      grid-template-columns: minmax(0, 1.75fr) minmax(17.75rem, 1fr);
+    }
+
+    .case-header .case-preview {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
 }
 
 .case-header h3 {
-  max-width: 22ch;
+  max-width: 26ch;
   color: var(--pine-dark);
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 4vw, 3rem);
+  font-size: clamp(1.85rem, 5.2cqi, 3.1rem);
   line-height: 1.05;
-  letter-spacing: -.035em;
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
 
 .case-header p {
   max-width: 58ch;
   margin-top: .55rem;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 .case-methods,
@@ -119,9 +171,15 @@
   max-width: 74ch;
 }
 
+.case-context [data-case-decision] {
+  padding: .85rem 1rem;
+  border-radius: .65rem;
+  background: var(--surface-soft);
+}
+
 .case-steps {
   display: grid;
-  gap: .35rem;
+  gap: .65rem;
   max-width: 74ch;
   margin: 0;
   padding-left: 1.35rem;
@@ -138,7 +196,14 @@
 
 .case-result {
   margin-top: 0;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: .75rem;
+  background: var(--pine-dark);
+  color: var(--surface);
 }
+
+.case-result strong { color: var(--gold); }
 
 .case-result strong,
 .case-context strong {
@@ -147,11 +212,11 @@
 }
 
 .case-artifact {
-  max-width: 50rem;
+  max-width: 58rem;
   padding: clamp(.85rem, 2.5vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--surface-soft);
+  background: var(--paper);
   scroll-margin-top: .75rem;
 }
 
@@ -164,7 +229,7 @@
   display: grid;
   grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
   gap: .2rem 1rem;
-  padding-block: .65rem;
+  padding-block: .8rem;
   border-top: 1px solid var(--line);
 }
 
@@ -304,9 +369,13 @@
 @media print {
   .case-article {
     padding: .75rem;
+    box-shadow: none;
   }
 
+  .case-result, .case-result strong { color: var(--ink); background: none; }
+
   .case-actions,
+  .case-preview,
   .case-footer {
     display: none;
   }

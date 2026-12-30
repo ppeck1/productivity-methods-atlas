@@ -39,6 +39,132 @@
 
 .case-visual-caption { padding-top: .65rem; border-top: 1px solid var(--line); }
 
+.visual-exercise {
+  display: grid;
+  min-width: 0;
+  border: 1px solid #cfc9b9;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 20px #493e230d;
+  font-size: .93rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.visual-exercise-controls,
+.visual-exercise-result {
+  display: grid;
+  align-content: center;
+  gap: .75rem;
+  min-width: 0;
+  padding: clamp(.85rem, 3.8cqi, 1.7rem);
+}
+
+.visual-exercise-controls h6 {
+  font: 700 1.32rem/1.15 var(--serif);
+  letter-spacing: -.02em;
+}
+
+.visual-exercise-controls > p { color: var(--muted); }
+.visual-exercise-fields { display: grid; gap: .85rem; margin: 0; min-width: 0; }
+.visual-exercise-fields label { font-size: .89rem; font-weight: 650; line-height: 1.45; }
+.visual-exercise-fields input,
+.visual-exercise-fields select { min-width: 0; font-size: 1rem; }
+.visual-exercise-fields [aria-invalid="true"] { border-color: var(--rust); }
+.visual-exercise-fields [aria-invalid="false"] { border-color: var(--pine); }
+.visual-exercise-feedback { font-size: .84rem; color: var(--pine); font-weight: 650; }
+.visual-exercise-fields [aria-invalid="true"] ~ .visual-exercise-feedback { color: var(--rust); }
+
+.visual-exercise-actions { display: flex; flex-wrap: wrap; gap: .48rem; }
+.visual-exercise-actions .btn,
+.visual-exercise-disclosure { min-height: 44px; min-width: 0; padding: .55rem .7rem; }
+@container (max-width: 22rem) {
+  .visual-exercise-actions { gap: .32rem; }
+  .visual-exercise-actions .btn { flex-grow: 1; padding-inline: .38rem; font-size: .8rem; }
+}
+.visual-exercise-actions .btn[aria-pressed="true"],
+.visual-exercise-actions .btn[aria-expanded="true"] {
+  border-color: var(--pine);
+  background: var(--pine-mist);
+  box-shadow: 0 0 0 1px var(--pine) inset;
+}
+
+.visual-exercise-row { display: flex; gap: .65rem; align-items: baseline; justify-content: space-between; font-weight: 700; }
+.visual-exercise-count { color: var(--pine); font: 700 1.85rem/1 var(--serif); }
+.visual-exercise-controls input[type="range"] {
+  margin: -.5rem 0;
+  width: 100%;
+  height: 44px;
+  min-width: 0;
+  accent-color: var(--pine);
+  cursor: pointer;
+}
+
+.visual-exercise-result {
+  gap: .6rem;
+  background: var(--pine-dark);
+  color: var(--surface);
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+}
+
+.visual-exercise-label {
+  color: #c1d6c6;
+  text-transform: uppercase;
+  font-size: .74rem;
+  letter-spacing: .09em;
+  font-weight: 700;
+}
+
+.visual-exercise-outcome {
+  color: #efce91;
+  font: 700 clamp(1.55rem, 5cqi, 2.6rem)/1.06 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.visual-exercise-meter { height: .8rem; border-radius: 4px; background: #ffffff24; overflow: hidden; }
+.visual-exercise-meter span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(130deg, #efce91 0 4px, #956b32 4px 6px);
+}
+
+.visual-exercise-disclosure {
+  justify-content: space-between;
+  gap: .75rem;
+  background: transparent;
+  text-align: left;
+}
+
+.visual-exercise-disclosure::after {
+  content: "";
+  flex: none;
+  width: .6rem;
+  height: .6rem;
+  margin-right: .3rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.visual-exercise-disclosure[aria-expanded="true"]::after { transform: rotate(225deg); }
+
+@media screen {
+  .visual-exercise-disclosure[aria-expanded="false"] + .case-visual-figure { display: none; }
+}
+
+@container (min-width: 39rem) {
+  .visual-exercise { grid-template-columns: 1.1fr 1fr; }
+  .visual-exercise-result { border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0; }
+}
+
+@media (forced-colors: active) {
+  .visual-exercise-actions .btn[aria-pressed="true"],
+  .visual-exercise-actions .btn[aria-expanded="true"] { outline: 2px solid Highlight; }
+  .visual-exercise-meter { border: 1px solid CanvasText; }
+  .visual-exercise-meter span { background: Highlight; }
+}
+
 .case-visual-loan-comparison,
 .case-visual-intake-routes {
   display: grid;
@@ -115,7 +241,7 @@
   font-weight: 650;
 }
 
-.case-visual-field-note {
+.case-visual-field-note:not([hidden]) {
   display: block;
   margin-top: .3rem;
   padding: .35rem .45rem;
@@ -270,6 +396,7 @@
 }
 
 @media print {
+  .visual-exercise, .visual-exercise-disclosure { display: none; }
   .case-visual-loan-guide,
   .case-visual-rate,
   .case-visual-evidence-note { break-inside: avoid; }

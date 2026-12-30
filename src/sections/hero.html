@@ -1,42 +1,83 @@
-        <section id="top" class="atlas-hero" aria-labelledby="atlas-title">
-          <div class="atlas-hero-main">
-            <h1 id="atlas-title">Productivity<br class="atlas-title-break"> Methods Atlas</h1>
-            <p class="atlas-hero-intro">Find what’s getting in the way of your work, then choose a method that fits.</p>
-            <div class="atlas-hero-actions">
-              <a class="btn btn-primary" href="#map">Explore the map <span aria-hidden="true">→</span></a>
-              <a class="btn btn-outline" href="#cases">Browse worked cases</a>
-            </div>
-          </div>
-          <section class="atlas-featured" aria-labelledby="atlas-featured-heading">
-            <h2 id="atlas-featured-heading">Featured cases</h2>
-            <ol role="list">
-              <li>
-                <a class="atlas-featured-link atlas-featured-lead" href="#playground-cynefin-ooda">
-                  <strong>Cynefin + OODA</strong>
-                  <span class="atlas-featured-summary">Choose an invitation and see how people read it.</span>
-                  <span class="atlas-featured-arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
-              <li>
-                <a class="atlas-featured-link" href="#visual-cognitive-load-redesign">
-                  <strong>Cognitive Load Theory</strong>
-                  <span class="atlas-featured-summary">See how moving instructions changes a form.</span>
-                  <span class="atlas-featured-arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
-              <li>
-                <a class="atlas-featured-link" href="#playground-value-stream-lean">
-                  <strong>Value Stream Mapping</strong>
-                  <span class="atlas-featured-summary">Adjust the review wait and compare turnaround.</span>
-                  <span class="atlas-featured-arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
-            </ol>
-            <a class="atlas-featured-guide" href="#chooser">See all symptoms <span aria-hidden="true">→</span></a>
-          </section>
-          <dl class="atlas-hero-stats" aria-label="Atlas coverage">
-            <div><dt>Methods</dt><dd>{{METHOD_COUNT}}</dd></div>
-            <div><dt>Failure patterns</dt><dd>{{ANTI_COUNT}}</dd></div>
-            <div><dt>Diagnostic lenses</dt><dd>8</dd></div>
-          </dl>
-        </section>
+<section id="top" class="atlas-hero" aria-labelledby="atlas-title">
+  <div class="guide-intro">
+    <div>
+      <p class="guide-kicker">Interactive field guide</p>
+      <h1 id="atlas-title">What’s slowing<br>your work?</h1>
+      <p class="guide-lede">Start with a problem you recognize. Try a different approach and see what changes.</p>
+    </div>
+    <svg class="guide-desk" viewBox="0 0 312 175" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="172" cy="78" r="72" fill="#f3d9a7" stroke="none"/>
+      <path d="M12 153h286m-212 8h114m9 0h31m-186 0h15"/>
+      <path d="M60 132h149v20H60a10 10 0 0 1 0-20Z" fill="#b3d0b9"/>
+      <path d="M67 132a11 11 0 0 0 0 20m9-10h61m36-10v20m6-20v20"/>
+      <path d="M39 112h155a10 10 0 0 1 0 20H39Z" fill="#fffaf0"/>
+      <path d="M39 112h17v20H39Zm20 6h128m-125 7h111m8 0h7"/>
+      <g transform="rotate(-8 153 81)">
+        <rect x="112" y="17" width="76" height="100" rx="5" fill="#fffaf0"/>
+        <path d="M122 17v100m12-81h39m-39 8h24m-24 13h39m-39 8h39m-39 8h25"/>
+        <path d="m160 17 12 0v18l-6-4-6 4Z" fill="#b3d0b9"/>
+      </g>
+      <circle cx="83" cy="76" r="36" fill="#b3d0b9"/>
+      <path d="M82 39v-7m-6-1h13m-32 19-5-7m-5 3 10-7m51 10 6-8m-5-3 10 7"/>
+      <circle cx="83" cy="76" r="29" fill="#fffaf0"/>
+      <path d="M83 52v3m0 42v3m-24-24h3m42 0h3M70 64l13 12 10-16"/>
+      <circle cx="83" cy="76" r="2.4" fill="currentColor"/>
+      <path d="m220 117-14-55m19 55 13-76m-8 76 21-46"/>
+      <g fill="#86af91">
+        <path d="M213 91q-25-5-23-28 21 3 23 28Zm9 7q-13-9-5-28 12 12 5 28Zm13-36q-11-17 7-40 12 20-7 40Zm-3 22q1-24 24-32-3 23-24 32Zm5 20q12-20 33-17-6 18-33 17Z"/>
+      </g>
+      <path d="M204 115h49l-7 37h-35Z" fill="#fffaf0"/>
+      <rect x="200" y="108" width="57" height="9" rx="2" fill="#b3d0b9"/>
+      <path d="M211 124h36m-30 6 2 14m5-14 1 14M44 23v10m-5-5h10m220 23v12m-6-6h12" stroke-width="1.7"/>
+    </svg>
+  </div>
+  <section class="atlas-featured" aria-labelledby="atlas-featured-heading">
+    <div class="guide-picks">
+      <h2 id="atlas-featured-heading">Choose a situation</h2>
+      <div class="guide-options" role="group" aria-labelledby="atlas-featured-heading">
+        <button type="button" aria-pressed="true" aria-controls="guide-wait">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 3h18M5 25h18M7 3c0 9 6 8 6 11s-6 2-6 11M21 3c0 9-6 8-6 11s6 2 6 11M9 8h10M10 22l4-4 4 4Z"/></svg>
+          <span>Reviews keep piling up</span>
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="guide-form">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="5" width="18" height="20" rx="2"/><rect x="10" y="2" width="8" height="5" rx="2" fill="var(--surface)"/><path d="m9 13 2 2 4-5m1 4h3M9 20h10"/></svg>
+          <span>People miss the same field</span>
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="guide-invite">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="17" rx="2"/><path d="m3 7 11 9L25 7M3 22l8-8m14 8-8-8"/></svg>
+          <span>My message gets misread</span>
+        </button>
+      </div>
+      <a href="#map" class="guide-other">Find a different problem <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="guide-results" aria-live="polite">
+      <article id="guide-wait">
+        <p class="guide-kicker">Value stream mapping · Museum</p>
+        <h3>Can the label arrive sooner?</h3>
+        <p>A museum needs a label printed. Change the review wait while keeping the work itself fixed.</p>
+        <div class="guide-comparison" id="guide-comparison"></div>
+        <a href="#playground-value-stream-lean">Try the review queue <span aria-hidden="true">→</span></a>
+      </article>
+      <article id="guide-form" hidden>
+        <p class="guide-kicker">Cognitive load theory · Arts center</p>
+        <h3>Where should the instructions go?</h3>
+        <p>Log a loan for a light stand. Try the two fields with a separate rule sheet, then put the rules beside the fields.</p>
+        <div class="guide-form-sketch" aria-hidden="true"><span>Return date</span><span>Confirmation code</span></div>
+        <a href="#visual-cognitive-load-redesign">Try the loan form <span aria-hidden="true">→</span></a>
+      </article>
+      <article id="guide-invite" hidden>
+        <p class="guide-kicker">Cynefin + OODA · Library</p>
+        <h3>Which invitation would you send?</h3>
+        <p>Invite neighbors to a repair demonstration. Check how they understood your offer before choosing what to change.</p>
+        <div class="guide-invite-sketch"><span>Watch a repair</span><span>Bring a question</span></div>
+        <a href="#playground-cynefin-ooda">Choose an invitation <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+  <nav class="guide-index" aria-label="Browse the Atlas">
+    <a href="#cases"><b>{{CASE_COUNT}}</b> Worked cases</a>
+    <a href="#methods"><b>{{METHOD_COUNT}}</b> Methods</a>
+    <a href="#failures"><b>{{ANTI_COUNT}}</b> Failure patterns</a>
+    <a href="#map"><b>{{LENS_COUNT}}</b> Diagnostic lenses</a>
+  </nav>
+</section>

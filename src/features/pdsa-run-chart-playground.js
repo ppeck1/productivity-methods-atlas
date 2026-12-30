@@ -144,14 +144,11 @@ function pdsaCreateReadout(scenario, index) {
 
 function mountPdsaRunChartPlayground(slot, record, simulate) {
   const {fixture, preset, controls} = record;
-  slot.classList.add("case-playground", "pdsa-playground");
-  const heading = element("h4", "Compare rework over time");
-  heading.id = `${record.id}-playground-heading`;
-  slot.setAttribute("aria-labelledby", heading.id);
-  const assumptions = element("p", "Both patterns use the same baseline. Reveal follow-up days to compare what happens after the checklist begins. All counts are simulated.", "case-playground-assumptions");
+  slot.classList.add("pdsa-playground");
+  const intro = playgroundIntro(slot, record, "PDSA · Simulated checklist trial", "Does the drop in rework last?",
+    "Start with one day after the checklist was introduced. Reveal more days to see when the two patterns tell different stories.");
 
   const fields = element("div", undefined, "case-playground-controls pdsa-controls");
-  const field = element("div", undefined, "field");
   const control = element("input");
   control.type = "range";
   control.id = `${record.id}-follow-up-days`;
@@ -160,16 +157,17 @@ function mountPdsaRunChartPlayground(slot, record, simulate) {
   control.min = min;
   control.max = max;
   control.value = preset.followUpDays;
-  const caption = element("label", label);
-  caption.htmlFor = control.id;
   const dayCount = element("span", undefined, "pdsa-day-count");
-  dayCount.setAttribute("aria-hidden", "true");
-  const controlLabel = element("div", undefined, "pdsa-control-label");
-  controlLabel.append(caption, dayCount);
-  field.append(controlLabel, control);
-  const reset = element("button", "Reset view", "btn case-playground-reset pdsa-reset");
-  reset.type = "button";
-  fields.append(field, reset);
+  const complete = simulate(fixture, {followUpDays: max});
+  const shift = complete.scenarios.find(row => row.shift)?.shift;
+  const shiftDay = shift ? shift.endDay - complete.interventionDay + 1 : null;
+  const choices = [["Reset", preset.followUpDays], ["First day", min]];
+  if (shiftDay && shiftDay > min + 1) choices.push(["Day before", shiftDay - 1], ["First shift", shiftDay]);
+  const presets = playgroundPresets([control], choices.map(([name, day]) => [name, `Day ${day}`, day]),
+    reset => render(reset ? "View reset." : "Follow-up updated."), "Reset view");
+  presets.reset.classList.add("pdsa-reset");
+  fields.append(playgroundRange(control, label, dayCount), presets.group);
+  const summary = playgroundResult("Evidence of a shift");
 
   const figure = element("figure", undefined, "pdsa-figure");
   const legend = element("ul", undefined, "pdsa-legend");
@@ -193,7 +191,7 @@ function mountPdsaRunChartPlayground(slot, record, simulate) {
   const status = element("p", undefined, "case-playground-status");
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
-  slot.append(heading, assumptions, fields, figure, comparison, explanation, details, status);
+  slot.append(intro, playgroundPair(fields, summary.panel), figure, comparison, explanation, details, status);
 
   const observations = [...fixture.baseline, ...fixture.scenarios.flatMap(scenario => scenario.observations)];
   const highest = Math.max(...observations.map(point => point.reworked / point.reviewed * 100));
@@ -212,6 +210,13 @@ function mountPdsaRunChartPlayground(slot, record, simulate) {
   function render(announcement) {
     const followUpDays = Number(control.value);
     result = simulate(fixture, {followUpDays});
+    presets.sync();
+    const signals = result.scenarios.filter(row => row.shift);
+    const longest = Math.max(...result.scenarios.map(row => row.longestBelow));
+    summary.outcome.textContent = signals.length ? `${signals.length} of ${result.scenarios.length} patterns` : "No shift yet";
+    summary.note.textContent = signals.length
+      ? signals.map(row => `${row.label}. ${pdsaShiftText(row, result.interventionDay)}`).join(" ")
+      : `The longest run below the baseline median has ${playgroundQuantity(longest, "point")}. A shift takes ${fixture.shiftLength}.`;
     dayCount.textContent = `${followUpDays} of ${max}`;
     const daysText = `${followUpDays} follow-up ${followUpDays === 1 ? "day" : "days"}`;
     control.setAttribute("aria-valuetext", `${daysText} shown`);
@@ -234,11 +239,8 @@ function mountPdsaRunChartPlayground(slot, record, simulate) {
     }
   }
 
-  control.addEventListener("input", () => render("Follow-up updated."));
-  reset.addEventListener("click", () => {
-    control.value = preset.followUpDays;
-    render("View reset.");
-  });
+  control.addEventListener("input", () => render());
+  control.addEventListener("change", () => render("Follow-up updated."));
   render();
   new ResizeObserver(redraw).observe(chart);
 }

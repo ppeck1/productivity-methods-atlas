@@ -99,7 +99,7 @@ function caseLibraryFormats(record) {
   return formats;
 }
 
-function caseLibraryLink(record, target, methodLabels) {
+function caseLibraryCard(record, target, methodLabels, snapshot) {
   const previews = {
     "kanban-flow": "Workflow board and simulation",
     "time-blocking": "Interactive timeline",
@@ -110,13 +110,12 @@ function caseLibraryLink(record, target, methodLabels) {
     "cynefin-ooda": "Invitation test and decision exercise",
     "eisenhower-smart": "Priority and goal-setting exercise",
   };
-  const link = element("a", undefined, "case-library-link");
+  const card = element("article", undefined, "case-library-card");
+  const link = element("a", "Read case", "case-library-link");
   const heading = element("h3", record.title);
   const methods = element("p", record.methodIds.map(id => methodLabels[id]).join(" · "), "case-library-methods");
   const summary = element("p", record.summary);
   const formats = caseLibraryFormats(record);
-  const actionLabel = {playground: "Open playground case", visual: "Open visual case"};
-  const action = element("span", actionLabel[formats[0]] ?? "Read the case", "case-library-action");
   const labels = {
     playground: previews[record.model] ?? "Interactive playground",
     visual: "Annotated visual",
@@ -129,12 +128,19 @@ function caseLibraryLink(record, target, methodLabels) {
   methods.id = `${heading.id}-methods`;
   summary.id = `${heading.id}-summary`;
   description.id = `${heading.id}-format`;
-  action.id = `${heading.id}-action`;
+  card.setAttribute("aria-labelledby", heading.id);
   link.href = `#${target}`;
-  link.setAttribute("aria-labelledby", heading.id);
-  link.setAttribute("aria-describedby", [methods.id, summary.id, description.id, action.id].join(" "));
-  link.append(methods, heading, summary, description, action);
-  return link;
+  link.setAttribute("aria-label", `Read case · ${record.title}`);
+  link.setAttribute("aria-describedby", [summary.id, methods.id, description.id].join(" "));
+  const actions = element("div", undefined, "case-library-actions");
+  const jump = element("a", undefined, "case-library-jump");
+  jump.id = `${link.id}-jump`;
+  actions.append(link);
+  if (formats.length) actions.append(jump);
+  const diagram = casePreview(record, snapshot, link.id);
+  if (diagram) card.append(diagram);
+  card.append(description, heading, summary, methods, actions);
+  return {record, card, jump, formats};
 }
 
 function mountCaseTopics(methodGroups, cards) {
@@ -151,12 +157,21 @@ function mountCaseTopics(methodGroups, cards) {
 
   function update() {
     const methods = topics.get(filter.value);
+    const actions = {playground: "Try playground", visual: "Explore visual", record: "View record"};
     let visible = 0;
-    for (const [record, link] of cards) {
+    for (const {record, card, jump, formats} of cards) {
       const matchesTopic = !methods || record.methodIds.some(id => methods.has(id));
-      const matchesFormat = !format.value || caseLibraryFormats(record).includes(format.value);
-      link.hidden = !matchesTopic || !matchesFormat;
-      if (!link.hidden) visible += 1;
+      const matchesFormat = !format.value || formats.includes(format.value);
+      card.hidden = !matchesTopic || !matchesFormat;
+      if (card.hidden) continue;
+      visible += 1;
+      // A filtered result should take the reader straight to the format they chose.
+      const destination = format.value || formats[0];
+      if (destination) {
+        jump.href = `#${destination}-${record.id}`;
+        jump.textContent = actions[destination];
+        jump.setAttribute("aria-label", `${actions[destination]} · ${record.title}`);
+      }
     }
     count.textContent = `${visible} of ${cards.length} worked cases`;
     empty.hidden = visible > 0;
@@ -198,9 +213,14 @@ function mountCases(atlas, modules, methodLabels) {
     heading.id = `${article.id}-title`;
     heading.textContent = record.title;
     article.setAttribute("aria-labelledby", heading.id);
-    const link = caseLibraryLink(record, article.id, methodLabels);
-    index.append(link);
-    cards.push([record, link]);
+    const module = modules[record.model];
+    const baseline = record.baseline ? module?.simulate(record.fixture, record.baseline) : undefined;
+    const snapshot = record.board && baseline?.days.find(day => day.day === record.board.day);
+    const preview = caseLibraryCard(record, article.id, methodLabels, snapshot);
+    index.append(preview.card);
+    cards.push(preview);
+    const diagram = casePreview(record, snapshot, article.id);
+    if (diagram) article.querySelector(".case-header").append(diagram);
 
     article.querySelector("[data-case-summary]").textContent = record.summary;
     article.querySelector("[data-case-setting]").textContent = record.example.setting;
@@ -220,12 +240,9 @@ function mountCases(atlas, modules, methodLabels) {
       article.querySelector("[data-case-failure-references]").remove();
     }
 
-    const module = modules[record.model];
     renderCaseVisual(article, record, Boolean(module));
     renderCaseArtifact(article, record, Boolean(module || record.visual));
-    const baseline = record.baseline ? module?.simulate(record.fixture, record.baseline) : undefined;
-    if (record.board && baseline) {
-      const snapshot = baseline.days.find(day => day.day === record.board.day);
+    if (snapshot) {
       renderCaseBoard(article, record, snapshot);
     } else {
       article.querySelector("[data-case-board]").remove();

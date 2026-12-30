@@ -47,11 +47,9 @@ function cynefinProbe(label, key, requests, conversations) {
 
 function mountCynefinOodaPlayground(slot, record) {
   const {conversationsPerInvitation, watchRequests, questionRequests, questionDropOffQuestions} = record.fixture;
-  slot.classList.add("case-playground", "cynefin-playground");
-  const heading = element("h4", "Choose an invitation, then reconsider it");
-  heading.id = `${record.id}-playground-heading`;
-  slot.setAttribute("aria-labelledby", heading.id);
-  const context = element("p", "This exercise uses fictional desk observations. The library can verify the room, date, and seating with a checklist. Which invitation will interest visitors is still an open question.", "case-playground-assumptions");
+  slot.classList.add("cynefin-playground");
+  const intro = playgroundIntro(slot, record, "Cynefin & OODA · Fictional library", "Which invitation would you try?",
+    `Two branches are promoting a repair demonstration. Pick a card, then compare what happened in ${conversationsPerInvitation} conversations per card.`);
 
   const invitationOptions = [
     {value: "watch", label: "Watch a repair", description: "Lead with the chance to see a repair demonstrated."},
@@ -69,9 +67,22 @@ function mountCynefinOodaPlayground(slot, record) {
   };
 
   const invite = cynefinExerciseStage(record.id, "invite", "Pick your starting point");
-  const first = cynefinChoiceForm(`${record.id}-invitation`, "Which invitation would you try first?", invitationOptions, "Reveal the tallies");
+  const first = cynefinChoiceForm(`${record.id}-invitation`, "Choose one invitation", invitationOptions, "Reveal the tallies");
   for (const input of first.fields.querySelectorAll("input")) input.dataset.cynefinInvitation = input.value;
-  invite.section.append(first.form);
+  const preview = playgroundResult("Invitation preview");
+  preview.panel.setAttribute("role", "status");
+  preview.panel.setAttribute("aria-atomic", "true");
+  function showCard() {
+    const selected = first.fields.querySelector("input:checked");
+    const choice = invitationOptions.find(option => option.value === selected?.value);
+    preview.outcome.textContent = choice?.label ?? "Repair day at the library";
+    preview.note.textContent = !choice ? "Choose the message you think will prompt more people to ask for details." :
+      choice.value === "watch" ? "See a volunteer demonstrate a repair, step by step." :
+        "Have questions about a broken object? Bring them to our volunteers on repair day.";
+  }
+  showCard();
+  first.form.addEventListener("change", showCard);
+  invite.section.append(playgroundPair(first.form, preview.panel));
 
   const counts = cynefinExerciseStage(record.id, "counts", "Observe the responses");
   const opening = element("p");
@@ -94,9 +105,10 @@ function mountCynefinOodaPlayground(slot, record) {
   const decision = cynefinExerciseStage(record.id, "decision", "Compare your decision with the team’s");
   const choiceLabel = element("p", undefined, "cynefin-choice-result");
   const rationale = element("p");
-  const team = element("div", undefined, "cynefin-team-outcome");
+  const team = element("div", undefined, "cynefin-team-outcome case-playground-result");
   team.append(
-    element("p", "The team revised the card for another probe", "cynefin-choice-result"),
+    element("p", "The team’s decision", "case-playground-eyebrow"),
+    element("p", "Revise and retest", "case-playground-outcome"),
     element("p", "Staff kept the question-led invitation and clarified the format. The next probe tracks requests for details and whether people still expect to leave an item. Stop early if someone leaves one for repair. Withdraw the card if the revised wording still suggests a repair service."),
   );
   decision.section.dataset.cynefinOutcome = "";
@@ -108,7 +120,7 @@ function mountCynefinOodaPlayground(slot, record) {
   const laterStages = [counts, note, decision];
   for (const stage of laterStages) stage.section.hidden = true;
   reset.hidden = true;
-  slot.append(heading, context, invite.section, counts.section, note.section, decision.section, reset);
+  slot.append(intro, invite.section, counts.section, note.section, decision.section, reset);
 
   function reveal(stage) {
     stage.section.hidden = false;
@@ -137,7 +149,7 @@ function mountCynefinOodaPlayground(slot, record) {
     const selected = next.fields.querySelector("input:checked");
     if (!selected) return;
     const choice = nextOptions.find(option => option.value === selected.value);
-    choiceLabel.textContent = `Your choice: ${choice.label}`;
+    choiceLabel.textContent = `You chose “${choice.label}.”`;
     rationale.textContent = followUp[choice.value];
     decision.section.dataset.cynefinOutcome = choice.value;
     next.fields.disabled = true;
@@ -153,6 +165,7 @@ function mountCynefinOodaPlayground(slot, record) {
       form.submit.hidden = false;
     }
     decision.section.dataset.cynefinOutcome = "";
+    showCard();
     readNote.hidden = false;
     reset.hidden = true;
     invite.heading.focus();

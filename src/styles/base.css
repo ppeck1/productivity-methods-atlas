@@ -3,10 +3,12 @@
   --paper: #f7f3e9;
   --surface: #fffcf6;
   --surface-soft: #f0ebdf;
-  --ink: #222c26;
-  --muted: #4c5b52;
+  --ink: #19362e;
+  --muted: #506056;
   --line: #d9d4c7;
-  --pine: #24453a;
+  --pine: #244e40;
+  --gold: #efce91;
+  --shadow: 0 10px 26px #493e2310;
   --pine-dark: #19362e;
   --pine-mist: #e0ebe0;
   --ochre: #76501e;
@@ -14,9 +16,9 @@
   --focus: #965327;
   --serif: Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --page-width: 1300px;
+  --page-width: 72rem;
   --gutter: clamp(16px, 4vw, 52px);
-  --radius: 16px;
+  --radius: 18px;
 }
 
 *, *::before, *::after {
@@ -25,6 +27,12 @@
 
 [hidden] {
   display: none;
+}
+
+/* A component's layout must never expose a collapsed answer or a local-only action.
+   Print styles deliberately expand some of the reference material. */
+@media screen {
+  [hidden] { display: none !important; }
 }
 
 html {
@@ -37,6 +45,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 
 button, input, select, textarea {

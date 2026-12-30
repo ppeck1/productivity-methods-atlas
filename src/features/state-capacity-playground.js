@@ -54,15 +54,11 @@ function stateCapacityRenderCard(view, plan, fixture, available) {
 function mountStateCapacityPlayground(slot, record, simulate) {
   const {fixture, controls, preset} = record;
   const settings = controls.focusMinutes;
-  slot.classList.add("case-playground", "state-capacity-playground");
-  const heading = element("h4", "Fit the plan to the work block");
-  heading.id = `${record.id}-capacity-heading`;
-  slot.setAttribute("aria-labelledby", heading.id);
-  const assumptions = element("p", `Both plans use a ${fixture.workMinutes}-minute block. The full brief needs ${fixture.fullMinutes} minutes of demanding work and the smaller decision summary needs ${fixture.briefMinutes}. Routine work can use up to ${fixture.routineMinutes} of the remaining minutes.`, "case-playground-assumptions");
+  slot.classList.add("state-capacity-playground");
+  const intro = playgroundIntro(slot, record, "Capacity planning · Fictional afternoon", "What can you finish by check-in?",
+    `In a ${fixture.workMinutes}-minute block, the full brief needs ${fixture.fullMinutes} minutes of focus. The team will accept a ${fixture.briefMinutes}-minute summary. Set your available focus time.`);
 
   const toolbar = element("div", undefined, "case-playground-controls state-capacity-controls");
-  const field = element("div", undefined, "field");
-  const caption = element("div", undefined, "state-capacity-control-label");
   const focus = element("input");
   focus.type = "range";
   focus.id = `${record.id}-available-focus`;
@@ -72,33 +68,39 @@ function mountStateCapacityPlayground(slot, record, simulate) {
   focus.step = settings.step;
   focus.value = preset.focusMinutes;
   focus.dataset.stateFocus = "";
-  const label = element("label", settings.label);
-  label.htmlFor = focus.id;
   const amount = element("span", undefined, "state-capacity-current");
-  amount.setAttribute("aria-hidden", "true");
-  caption.append(label, amount);
-  field.append(caption, focus);
-  const reset = element("button", "Reset scenario", "btn case-playground-reset");
-  reset.type = "button";
-  reset.dataset.stateReset = "";
-  toolbar.append(field, reset);
+  const presets = playgroundPresets([focus], [
+    ["Reset", preset.focusMinutes], ["Short block", fixture.briefMinutes - settings.step],
+    ["Summary", fixture.briefMinutes], ["Full brief", fixture.fullMinutes],
+  ].filter(([, minutes]) => minutes >= settings.min && minutes <= settings.max && (minutes - settings.min) % settings.step === 0)
+    .map(([label, minutes]) => [label, `${minutes} min`, minutes]),
+    reset => render(reset ? "Scenario reset." : "Scenario updated."));
+  presets.reset.dataset.stateReset = "";
+  toolbar.append(playgroundRange(focus, settings.label, amount), presets.group);
+  const summary = playgroundResult("What fits in the adjusted plan");
 
-  const original = stateCapacityCard("Keep the original plan", "original");
-  const adjusted = stateCapacityCard("Adjust the plan", "adjusted");
+  const originalView = stateCapacityCard("Keep the original plan", "original");
+  const adjustedView = stateCapacityCard("Adjust the plan", "adjusted");
   const comparison = element("div", undefined, "case-playground-comparison");
-  comparison.append(original.card, adjusted.card);
+  comparison.append(originalView.card, adjustedView.card);
   const status = element("p", undefined, "case-playground-status");
   status.dataset.stateStatus = "";
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
-  slot.append(heading, assumptions, toolbar, comparison, status);
+  slot.append(intro, playgroundPair(toolbar, summary.panel), comparison, status);
 
   function render(announcement) {
     const result = simulate(fixture, {focusMinutes: Number(focus.value)});
+    presets.sync();
     amount.textContent = `${result.focusMinutes} min`;
     focus.setAttribute("aria-valuetext", `${result.focusMinutes} minutes`);
-    stateCapacityRenderCard(original, result.original, fixture, result.focusMinutes);
-    stateCapacityRenderCard(adjusted, result.adjusted, fixture, result.focusMinutes);
+    const {adjusted} = result;
+    const queued = fixture.routineMinutes - adjusted.routineDone;
+    summary.outcome.textContent = {full: "Full brief", summary: "Decision summary", deferred: "Defer the brief"}[adjusted.deliverable];
+    summary.note.textContent = `${adjusted.routineDone} of ${fixture.routineMinutes} routine minutes fit. ` +
+      (queued ? `${queued} minutes of routine work carry over.` : `${adjusted.unallocated} minutes stay open.`);
+    stateCapacityRenderCard(originalView, result.original, fixture, result.focusMinutes);
+    stateCapacityRenderCard(adjustedView, result.adjusted, fixture, result.focusMinutes);
     if (announcement) {
       const describe = plan => `${stateCapacityDeliverables[plan.deliverable]}, ${plan.routineDone} minutes of routine work handled.`;
       status.textContent = `${announcement} ${result.focusMinutes} minutes available. Original plan. ${describe(result.original)} Adjusted plan. ${describe(result.adjusted)}`;
@@ -107,9 +109,5 @@ function mountStateCapacityPlayground(slot, record, simulate) {
 
   focus.addEventListener("input", () => render());
   focus.addEventListener("change", () => render("Scenario updated."));
-  reset.addEventListener("click", () => {
-    focus.value = preset.focusMinutes;
-    render("Scenario reset.");
-  });
   render();
 }

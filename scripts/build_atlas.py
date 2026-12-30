@@ -42,7 +42,7 @@ STYLES = (
     "authority-routing-playground.css", "value-stream-playground.css", "cynefin-ooda-playground.css",
     "eisenhower-smart-playground.css", "annotated-case-visuals.css", "shell.css",
     "atlas-navigation.css", "diagnostic-map.css", "atlas-search.css", "reference-catalog.css",
-    "reference-views.css", "print.css",
+    "reference-views.css", "field-guide.css", "print.css",
 )
 FEATURES = (
     "dom.js", "catalog-data.js", "catalog-references.js", "catalog.js", "decision-tables.js",
@@ -50,7 +50,8 @@ FEATURES = (
     "time-blocking-playground.js", "pdsa-run-chart-model.js", "pdsa-run-chart-playground.js",
     "state-capacity-model.js", "state-capacity-playground.js", "authority-routing-model.js",
     "authority-routing-playground.js", "value-stream-model.js", "value-stream-playground.js",
-    "cynefin-ooda-playground.js", "eisenhower-smart-playground.js", "annotated-case-visuals.js", "cases.js",
+    "cynefin-ooda-playground.js", "eisenhower-smart-playground.js", "annotated-case-visuals.js",
+    "case-previews.js", "cases.js", "field-guide.js",
     "atlas-routes.js", "shell.js", "diagnostic-map.js", "atlas-search.js", "reference-views.js",
 )
 TOKEN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
@@ -101,6 +102,8 @@ def render_atlas(root: Path = ROOT) -> str:
     counts = {
         "METHOD_COUNT": str(len(data["methods"])),
         "ANTI_COUNT": str(len(data["antiPatterns"])),
+        "CASE_COUNT": str(len(data["cases"])),
+        "LENS_COUNT": str(len(data["lenses"])),
     }
     sections = {
         f"SECTION_{name.upper().replace('-', '_')}": fill(

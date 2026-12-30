@@ -1,39 +1,14 @@
-.authority-controls .field {
-  flex: 1 1 14rem;
-  max-width: 21rem;
-}
-
-.authority-outcome {
-  display: grid;
-  gap: .4rem;
-  border-inline-start: 4px solid var(--pine);
-}
-
-.authority-outcome[data-authority-status="hold"] {
-  border-inline-start-color: var(--ochre);
-}
-
-.authority-destination {
-  color: var(--pine-dark);
-  font-family: var(--serif);
-  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.authority-reason {
-  max-width: 68ch;
-  color: var(--muted);
-  font-size: .94rem;
-}
+.authority-outcome[data-authority-status="hold"] .authority-destination { color: #ffc3a9; }
 
 .authority-roles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: .7rem 1.2rem;
-  margin: .55rem 0 0;
-  padding-top: .7rem;
-  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 1rem var(--experiment-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
 }
 
 .authority-roles dt {
@@ -42,5 +17,5 @@
 }
 
 @media print {
-  .authority-outcome { break-inside: avoid; }
+  .authority-roles { break-inside: avoid; }
 }

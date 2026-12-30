@@ -2,15 +2,15 @@
 
 [Open the Atlas](https://ppeck.me/demo/productivity-methods-atlas/) · [Try the review queue](https://ppeck.me/demo/productivity-methods-atlas/#playground-value-stream-lean) · [Read the project case study](https://ppeck.me/projects/productivity-methods-atlas/)
 
-Choose a method based on what is getting in the way of the work. The Atlas connects 30 methods and 15 failure patterns to 21 worked cases, including eight interactive exercises. The examples use fictional data. A simulation illustrates how a choice changes a result under its stated assumptions.
+Choose a method based on what is getting in the way of the work. The Atlas connects 30 methods and 15 failure patterns to 21 worked cases, including eight interactive playgrounds and three guided practice activities. The examples use fictional data. A simulation illustrates how a choice changes a result under its stated assumptions.
 
 For a quick demonstration, change the review wait in the [museum label exercise](https://ppeck.me/demo/productivity-methods-atlas/#playground-value-stream-lean). Both workflows keep 40 minutes of hands-on work. The waiting time accounts for the difference in turnaround.
 
 ## Open the Atlas
 
-Open [`dist/productivity_methods_interactive_atlas_expanded.html`](dist/productivity_methods_interactive_atlas_expanded.html) in a browser. The left menu opens one section at a time. Search from any section to find methods, worked cases, failure patterns, or symptoms. The diagnostic map starts with familiar problems and links directly to relevant methods and cases. The Atlas works directly from the file, with no installation or network connection.
+Open [`dist/productivity_methods_interactive_atlas_expanded.html`](dist/productivity_methods_interactive_atlas_expanded.html) in a browser. Choose a situation on the overview to see its exercise. The top bar opens search and the full navigation menu. Search from any section to find methods, worked cases, failure patterns, or symptoms. The diagnostic map starts with familiar problems and links directly to relevant methods and cases. The Atlas works directly from the file, with no installation or network connection.
 
-Use the Worked cases search filter to go directly to examples and playgrounds. Open any method or failure pattern card for an illustrative scenario, practical steps, and a check on the outcome. The Failure Matrix links to the corresponding expanded method references. Source Notes collects background reading and citations for the worked cases.
+Use the Worked cases filter to find playgrounds, visual activities and sample records. Each case has a miniature diagram and a direct link matching the selected format. The practice activities let you check a loan entry, try a threshold for returned listings and connect three observations to a recommendation. Your answers stay in the open page. Open any method or failure pattern card for an illustrative scenario, practical steps, and a check on the outcome. The Failure Matrix links to the corresponding expanded method references. Source Notes collects background reading and citations for the worked cases.
 
 Every method and failure pattern reference links to a worked case. Filter the case library by topic or format. Where available, the case header links straight to a sample record, annotated visual, or playground. Use Back to return to the case, reference, or featured link you opened from. Method details explain the kind of evidence behind the reference and what it covers.
 
@@ -56,7 +56,7 @@ python -m unittest discover -s tests
 
 `--check` verifies that the release matches its source. The test suite checks canonical data, GoalCard parity, the standalone build, and the local evidence bridge with a synthetic upstream service.
 
-Run `node --test` with Node.js 22 or newer to verify search and the playground models. The standalone Atlas runs without Node.js.
+Run `node --test` with Node.js 22 or newer to verify search, case previews, evidence links, practice activities and playground models. The standalone Atlas runs without Node.js.
 
 ## Publishing
 

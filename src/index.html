@@ -46,14 +46,22 @@
     <div class="atlas-content" id="atlas-content">
       <header class="atlas-toolbar">
         <div class="atlas-toolbar-inner">
-          <button class="atlas-menu-toggle" id="atlas-menu-toggle" type="button" aria-expanded="true" aria-controls="atlas-sidebar" aria-label="Toggle navigation">
-            <span class="atlas-menu-glyph" aria-hidden="true"></span>
-            <span>Menu</span>
-          </button>
+          <a class="atlas-brand toolbar-brand" href="#top" aria-label="Productivity Methods Atlas home">
+            <span class="atlas-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>Productivity Methods Atlas</span>
+          </a>
+          <nav class="toolbar-nav" aria-label="Quick links">
+            <a href="#map">Map</a>
+            <a href="#cases">Cases</a>
+            <a href="#methods">Methods</a>
+          </nav>
           <div class="atlas-toolbar-search">
 {{SECTION_SEARCH}}
           </div>
-          <span class="atlas-toolbar-context" id="atlas-toolbar-context" aria-hidden="true">Overview</span>
+          <button class="atlas-menu-toggle" id="atlas-menu-toggle" type="button" aria-expanded="false" aria-controls="atlas-sidebar" aria-label="Toggle navigation">
+            <span class="atlas-menu-glyph" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
         </div>
       </header>
       <main id="main-content" class="page" tabindex="-1">

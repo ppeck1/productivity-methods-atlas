@@ -15,11 +15,9 @@ function authorityRoutingSelect(id, label, options) {
 
 function mountAuthorityRoutingPlayground(slot, record, simulate) {
   const {fixture, preset, controls} = record;
-  slot.classList.add("case-playground", "authority-playground");
-  const heading = element("h4", "Find the decision owner");
-  heading.id = `${record.id}-playground-heading`;
-  slot.setAttribute("aria-labelledby", heading.id);
-  const assumptions = element("p", "Choose a request and see who can decide for this fictional team.", "case-playground-assumptions");
+  slot.classList.add("authority-playground");
+  const intro = playgroundIntro(slot, record, "Decision roles · Fictional delivery team", "Who can approve the change?",
+    "Pick a request, then try it while the approver is away. Check who has authority to decide and when the project lead needs to ask for help.");
 
   const fields = element("div", undefined, "case-playground-controls authority-controls");
   const decision = authorityRoutingSelect(
@@ -34,17 +32,21 @@ function mountAuthorityRoutingPlayground(slot, record, simulate) {
   );
   availability.select.name = "approverAvailable";
   availability.select.dataset.authorityAvailability = "";
-  const reset = element("button", "Reset scenario", "btn case-playground-reset");
-  reset.type = "button";
-  reset.dataset.authorityReset = "";
-  fields.append(decision.field, availability.field, reset);
+  const presets = playgroundPresets([decision.select, availability.select], [
+    ["Reset", "Routine", preset.decisionType, preset.approverAvailable ? "available" : "unavailable"],
+    ["Lead away", "Routine", fixture.decisionTypes.find(type => type.backup)?.id, "unavailable"],
+    ["Sponsor away", "Scope", fixture.decisionTypes.find(type => type.approver && !type.backup)?.id, "unavailable"],
+    ["No approver", "Unassigned", fixture.decisionTypes.find(type => !type.approver)?.id, "unavailable"],
+  ].filter(([, , id]) => id), () => render(true));
+  presets.reset.dataset.authorityReset = "";
+  fields.append(decision.field, availability.field, presets.group);
 
-  const result = element("div", undefined, "case-playground-run authority-outcome");
+  const result = element("div", undefined, "case-playground-result authority-outcome");
   result.dataset.authorityOutcome = "";
-  const action = element("h5");
-  const destination = element("p", undefined, "authority-destination");
+  const action = element("h5", undefined, "case-playground-eyebrow");
+  const destination = element("p", undefined, "case-playground-outcome authority-destination");
   destination.dataset.authorityDestination = "";
-  const reason = element("p", undefined, "authority-reason");
+  const reason = element("p", undefined, "case-playground-note authority-reason");
   const roles = element("dl", undefined, "authority-roles");
   const roleValues = ["Driver", "Named approver", "Informed"].map(label => {
     const group = element("div");
@@ -53,11 +55,11 @@ function mountAuthorityRoutingPlayground(slot, record, simulate) {
     roles.append(group);
     return value;
   });
-  result.append(action, destination, reason, roles);
+  result.append(action, destination, reason);
   const announcement = element("p", undefined, "case-playground-status");
   announcement.setAttribute("role", "status");
   announcement.setAttribute("aria-atomic", "true");
-  slot.append(heading, assumptions, fields, result, announcement);
+  slot.append(intro, playgroundPair(fields, result), roles, announcement);
 
   function render(announce = false) {
     const outcome = simulate(fixture, {
@@ -65,6 +67,8 @@ function mountAuthorityRoutingPlayground(slot, record, simulate) {
       approverAvailable: availability.select.value === "available",
     });
     availability.select.disabled = outcome.namedApprover === null;
+    if (availability.select.disabled) availability.select.value = "unavailable";
+    presets.sync();
     result.dataset.authorityStatus = outcome.status;
 
     if (outcome.status === "primary") {
@@ -87,14 +91,9 @@ function mountAuthorityRoutingPlayground(slot, record, simulate) {
     }
   }
 
-  function restore(announce = false) {
-    decision.select.value = preset.decisionType;
-    availability.select.value = preset.approverAvailable ? "available" : "unavailable";
-    render(announce);
-  }
-
   decision.select.addEventListener("change", () => render(true));
   availability.select.addEventListener("change", () => render(true));
-  reset.addEventListener("click", () => restore(true));
-  restore();
+  decision.select.value = preset.decisionType;
+  availability.select.value = preset.approverAvailable ? "available" : "unavailable";
+  render();
 }
