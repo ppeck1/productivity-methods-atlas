@@ -7,6 +7,15 @@
   "severity": "Low",
   "looks_like": "Meetings moved elsewhere; dependencies pile up; urgent pings increase.",
   "replacement": "Meeting taxonomy: decide, coordinate, inform, review; delete or redesign each class.",
+  "domain": "Time",
+  "tags": [
+    "meetings",
+    "coordination",
+    "dependencies"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_no-meeting-day-as-blanket-fix"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Meeting taxonomy: decide, coordinate, inform, review; delete or redesign each cl
 ## Severity
 
 Low
+
+## Tags
+
+meetings, coordination, dependencies
 
 ## Record posture
 

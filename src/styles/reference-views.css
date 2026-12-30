@@ -1,0 +1,110 @@
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.reference-matrix-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.reference-matrix-tools .field {
+  flex: 0 1 20rem;
+}
+
+.reference-matrix-tools .result-count {
+  margin: 0 0 .52rem;
+}
+
+.reference-matrix-card {
+  padding: 1rem 1.15rem;
+}
+
+.reference-matrix-card h3,
+.reference-source-card h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.28;
+}
+
+.reference-matrix-notes {
+  display: grid;
+  gap: .6rem;
+  margin: .7rem 0 0;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+.reference-matrix-notes dt {
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.reference-matrix-notes dd {
+  margin: .1rem 0 0;
+}
+
+.reference-source-section + .reference-source-section {
+  margin-top: 2rem;
+}
+
+.reference-source-section > h3 {
+  margin: 0 0 .8rem;
+}
+
+.reference-source-card {
+  padding: 1rem 1.15rem;
+}
+
+.reference-links {
+  display: grid;
+  gap: .65rem;
+  margin: .65rem 0 0;
+  padding-left: 1.02rem;
+  font-size: .9rem;
+}
+
+.reference-links li::marker {
+  color: var(--ochre);
+}
+
+.reference-links p {
+  margin: .18rem 0 0;
+  font-size: .86rem;
+}
+
+.reference-table {
+  margin-top: 1rem;
+}
+
+.reference-table .tablewrap {
+  margin-top: .75rem;
+}
+
+.reference-model-link {
+  margin-top: .85rem;
+}
+
+.model-steps a {
+  display: inline-block;
+  margin-top: .4rem;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+@media print {
+  .reference-matrix-tools, .reference-table {
+    display: none !important;
+  }
+
+  .reference-matrix-card[hidden] {
+    display: block;
+  }
+}

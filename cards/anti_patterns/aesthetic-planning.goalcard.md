@@ -7,6 +7,15 @@
   "severity": "Medium",
   "looks_like": "Beautiful dashboards, notebooks, boards, templates, and color systems with little completed output.",
   "replacement": "One-board execution surface + weekly output review + archive unused views.",
+  "domain": "Execution",
+  "tags": [
+    "planning",
+    "dashboards",
+    "throughput"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_aesthetic-planning"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ One-board execution surface + weekly output review + archive unused views.
 ## Severity
 
 Medium
+
+## Tags
+
+planning, dashboards, throughput
 
 ## Record posture
 

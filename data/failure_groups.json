@@ -1,0 +1,52 @@
+[
+  {
+    "id": "attention-fragments",
+    "title": "Focus keeps breaking",
+    "description": "Switching tasks, checking the inbox, or following a timer interrupts the work.",
+    "entryIds": [
+      "gc_antipattern_multitasking-as-productivity",
+      "gc_antipattern_inbox-zero-as-identity",
+      "gc_antipattern_pomodoro-absolutism"
+    ]
+  },
+  {
+    "id": "work-piles-up",
+    "title": "Work piles up",
+    "description": "More hours, longer priority lists, or pressure to work harder leave the capacity problem in place.",
+    "entryIds": [
+      "gc_antipattern_hustle-culture",
+      "gc_antipattern_priority-lists-without-capacity",
+      "gc_antipattern_personal-discipline-framing-for-structural-failure"
+    ]
+  },
+  {
+    "id": "tools-take-over",
+    "title": "Tools take over",
+    "description": "Tuning a dashboard, switching apps, or adding automation draws time away from clarifying and finishing the work.",
+    "entryIds": [
+      "gc_antipattern_aesthetic-planning",
+      "gc_antipattern_tool-hopping",
+      "gc_antipattern_automation-before-process-clarity"
+    ]
+  },
+  {
+    "id": "goals-drift",
+    "title": "Goals drift from outcomes",
+    "description": "Targets and measurements accumulate while the work and decisions stay the same.",
+    "entryIds": [
+      "gc_antipattern_smart-goals-without-strategy",
+      "gc_antipattern_okr-vanity-metrics",
+      "gc_antipattern_quantified-self-without-decisions"
+    ]
+  },
+  {
+    "id": "coordination-stalls",
+    "title": "Coordination stalls",
+    "description": "Meetings and routines produce updates while blockers and handoffs remain unresolved.",
+    "entryIds": [
+      "gc_antipattern_scrum-theater",
+      "gc_antipattern_no-meeting-day-as-blanket-fix",
+      "gc_antipattern_daily-standup-as-surveillance"
+    ]
+  }
+]

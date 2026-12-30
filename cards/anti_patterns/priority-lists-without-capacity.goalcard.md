@@ -7,6 +7,16 @@
   "severity": "High",
   "looks_like": "Everything is ranked, but nothing is removed.",
   "replacement": "Priority + WIP cap + explicit kill/defer list.",
+  "domain": "Prioritization",
+  "tags": [
+    "workload",
+    "capacity",
+    "WIP",
+    "defer"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_priority-lists-without-capacity"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +59,10 @@ Priority + WIP cap + explicit kill/defer list.
 ## Severity
 
 High
+
+## Tags
+
+workload, capacity, WIP, defer
 
 ## Record posture
 

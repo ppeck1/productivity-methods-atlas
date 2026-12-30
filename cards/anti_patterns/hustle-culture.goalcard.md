@@ -7,6 +7,16 @@
   "severity": "High",
   "looks_like": "More hours, less recovery, no constraint analysis, output through exhaustion.",
   "replacement": "TOC + workload realism + state-matching + recovery as a system requirement.",
+  "domain": "Physiology",
+  "tags": [
+    "workload",
+    "recovery",
+    "overtime",
+    "capacity"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_hustle-culture"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +59,10 @@ TOC + workload realism + state-matching + recovery as a system requirement.
 ## Severity
 
 High
+
+## Tags
+
+workload, recovery, overtime, capacity
 
 ## Record posture
 

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "constraint",
+    "label": "Constraint",
+    "title": "Too much work",
+    "description": "Find the limit on what can get done. Look for the step that determines how much work the whole system can finish.",
+    "symptoms": [
+      "New requests arrive faster than you can finish them.",
+      "People stay busy, but the number of completed requests stays flat."
+    ],
+    "methodIds": [
+      "gc_method_theory-of-constraints-toc",
+      "gc_method_kanban",
+      "gc_method_eisenhower-matrix"
+    ],
+    "caseIds": ["kanban-constraints"]
+  },
+  {
+    "id": "flow",
+    "label": "Flow",
+    "title": "Work keeps waiting",
+    "description": "Follow one request from start to finish. Mark where it waits, changes hands, or comes back for rework.",
+    "symptoms": [
+      "Requests pile up at the same handoff or review step.",
+      "It takes a long time to finish even when the work itself is quick."
+    ],
+    "methodIds": [
+      "gc_method_kanban",
+      "gc_method_value-stream-mapping",
+      "gc_method_lean-toyota-production-system"
+    ],
+    "caseIds": ["kanban-constraints", "value-stream-lean"]
+  },
+  {
+    "id": "cognition",
+    "label": "Cognition",
+    "title": "Focus keeps breaking",
+    "description": "Protect time for demanding work and reduce the amount of context you have to rebuild after an interruption.",
+    "symptoms": [
+      "Messages or meetings split demanding work into short fragments.",
+      "After a break, getting back to the task takes almost as long as starting it."
+    ],
+    "methodIds": [
+      "gc_method_time-blocking",
+      "gc_method_deep-work",
+      "gc_method_cognitive-load-theory"
+    ],
+    "caseIds": ["time-blocking"]
+  },
+  {
+    "id": "state",
+    "label": "State",
+    "title": "Energy keeps dropping",
+    "description": "Match the kind of work to the energy you can sustain. Give demanding tasks a realistic time and a fallback.",
+    "symptoms": [
+      "The same task feels much harder at predictable times of day.",
+      "The plan unravels when fatigue or stress changes your capacity."
+    ],
+    "methodIds": [
+      "gc_method_physiological-regulation-state-matching",
+      "gc_method_time-blocking",
+      "gc_method_pomodoro-technique"
+    ],
+    "caseIds": ["state-capacity"]
+  },
+  {
+    "id": "knowledge",
+    "label": "Knowledge",
+    "title": "Context gets lost",
+    "description": "Capture commitments and decisions where the next person, including your future self, can find them.",
+    "symptoms": [
+      "The same background gets explained or researched again.",
+      "Notes accumulate, and the current decision or next action is hard to find."
+    ],
+    "methodIds": [
+      "gc_method_getting-things-done-gtd",
+      "gc_method_para-second-brain",
+      "gc_method_zettelkasten"
+    ],
+    "caseIds": ["knowledge-handoff"]
+  },
+  {
+    "id": "authority",
+    "label": "Authority",
+    "title": "Decisions stall",
+    "description": "Name the person who can make the decision, establish who needs to contribute, and identify where to escalate.",
+    "symptoms": [
+      "Several people can advise, and no one is clearly accountable for deciding.",
+      "Requests bounce between teams when ownership is unclear."
+    ],
+    "methodIds": [
+      "gc_method_raci-daci-rapid",
+      "gc_method_viable-system-model-vsm",
+      "gc_method_hoshin-kanri"
+    ],
+    "caseIds": ["authority-routing"]
+  },
+  {
+    "id": "feedback",
+    "label": "Feedback",
+    "title": "Changes are hard to judge",
+    "description": "Make a prediction, try a small change, and use observations over time to decide what to test next.",
+    "symptoms": [
+      "One good day gets treated as proof that the change worked.",
+      "The team collects measures and rarely uses them to revise the plan."
+    ],
+    "methodIds": [
+      "gc_method_pdca-pdsa",
+      "gc_method_after-action-review-aar",
+      "gc_method_ooda-loop"
+    ],
+    "caseIds": ["pdsa-rework"]
+  },
+  {
+    "id": "safety",
+    "label": "Safety",
+    "title": "Risks go unnoticed",
+    "description": "Make weak signals visible and agree on when someone should pause the work or escalate a concern.",
+    "symptoms": [
+      "Near misses are mentioned privately and never reach the team.",
+      "A critical step depends on someone remembering it under pressure."
+    ],
+    "methodIds": [
+      "gc_method_high-reliability-organization-hro-practices",
+      "gc_method_crew-resource-management-crm",
+      "gc_method_checklists-sops"
+    ],
+    "caseIds": ["safety-stop-check"]
+  }
+]

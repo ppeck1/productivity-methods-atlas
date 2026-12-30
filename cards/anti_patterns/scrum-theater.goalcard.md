@@ -7,6 +7,16 @@
   "severity": "High",
   "looks_like": "Standups, sprints, retros, and velocity with no real adaptation authority.",
   "replacement": "Scrum only where teams can inspect and adapt; otherwise Kanban/service-flow may fit better.",
+  "domain": "Delivery",
+  "tags": [
+    "Scrum",
+    "retrospectives",
+    "adaptation",
+    "decision rights"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_scrum-theater"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +59,10 @@ Scrum only where teams can inspect and adapt; otherwise Kanban/service-flow may 
 ## Severity
 
 High
+
+## Tags
+
+Scrum, retrospectives, adaptation, decision rights
 
 ## Record posture
 

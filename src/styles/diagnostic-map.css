@@ -1,0 +1,240 @@
+.diagnostic-map-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  margin-bottom: clamp(1rem, 2.5vw, 1.65rem);
+}
+
+.diagnostic-map-heading .section-heading {
+  margin-bottom: 0;
+}
+
+.diagnostic-map-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .25rem 0;
+  font-size: .88rem;
+  font-weight: 720;
+}
+
+.diagnostic-map-workspace {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(.85rem, 2.2vw, 1.5rem);
+  align-items: start;
+}
+
+.diagnostic-map-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.4rem, 1.2vw, .7rem);
+}
+
+.diagnostic-lens-tab {
+  display: flex;
+  min-width: 0;
+  min-height: clamp(4rem, 6.5vw, 5.15rem);
+  flex-direction: column;
+  justify-content: center;
+  gap: .2rem;
+  padding: clamp(.56rem, 1.4vw, .95rem);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  scroll-margin-block-start: 3.5rem;
+}
+
+.diagnostic-lens-tab:hover {
+  border-color: var(--pine);
+  background: var(--surface-soft);
+}
+
+.diagnostic-lens-label {
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 750;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.diagnostic-lens-title {
+  font-size: clamp(.8rem, 1.35vw, 1.04rem);
+  font-weight: 720;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-lens-tab[aria-selected="true"] {
+  border-color: var(--pine-dark);
+  background: var(--pine-dark);
+  color: var(--surface);
+  box-shadow: inset 4px 0 #bc985c;
+}
+
+.diagnostic-lens-tab[aria-selected="true"] .diagnostic-lens-label {
+  color: #c6dbcc;
+}
+
+.diagnostic-map-details {
+  min-width: 0;
+}
+
+.diagnostic-lens-panel {
+  display: grid;
+  align-content: start;
+  gap: .95rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.6vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 3px);
+  background: var(--surface);
+  box-shadow: 0 7px 20px #243b2820;
+  scroll-margin-block-start: .5rem;
+}
+
+.diagnostic-lens-panel[hidden] {
+  display: none;
+}
+
+.diagnostic-lens-intro {
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.diagnostic-lens-intro h3 {
+  margin: .23rem 0 .44rem;
+  color: var(--pine-dark);
+  font: 700 clamp(1.52rem, 3vw, 2.3rem)/1.04 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.diagnostic-lens-description {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.diagnostic-lens-group h4 {
+  margin: 0 0 .38rem;
+  font-size: .85rem;
+  line-height: 1.2;
+}
+
+.diagnostic-lens-cues,
+.diagnostic-lens-methods {
+  margin: 0;
+  font-size: .86rem;
+}
+
+.diagnostic-lens-cues {
+  display: grid;
+  gap: .23rem;
+  padding-left: 1.08rem;
+  color: var(--muted);
+}
+
+.diagnostic-lens-cues li::marker {
+  color: var(--ochre);
+}
+
+.diagnostic-lens-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.diagnostic-lens-methods li {
+  min-width: 0;
+}
+
+.diagnostic-lens-methods a {
+  display: inline-block;
+  padding: .3rem .52rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-soft);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-lens-methods a:hover {
+  border-color: var(--pine);
+}
+
+.diagnostic-lens-cases {
+  display: grid;
+  gap: .42rem;
+  margin: .78rem 0 .75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.diagnostic-lens-cases a {
+  display: grid;
+  min-height: 49px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .12rem .65rem;
+  align-items: center;
+  padding: .52rem .72rem;
+  border: 1px solid #bfd1c2;
+  border-radius: 7px;
+  background: var(--pine-mist);
+  color: var(--pine-dark);
+  text-decoration: none;
+}
+
+.diagnostic-lens-cases a:hover {
+  border-color: var(--pine);
+}
+
+.diagnostic-lens-cases a:hover .diagnostic-case-title {
+  text-decoration: underline;
+}
+
+.diagnostic-case-format {
+  color: var(--pine);
+  font-size: .72rem;
+  font-weight: 670;
+}
+
+.diagnostic-case-title {
+  grid-row: 2;
+  font-size: .92rem;
+  font-weight: 720;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-case-arrow {
+  grid-area: 1 / 2 / span 2;
+  color: var(--pine);
+  font-size: 1rem;
+}
+
+@media print {
+  .diagnostic-map-workspace {
+    display: block;
+  }
+
+  .diagnostic-map-tabs,
+  .diagnostic-map-guide {
+    display: none;
+  }
+
+  .diagnostic-lens-panel,
+  .diagnostic-lens-panel[hidden] {
+    display: grid;
+    margin-bottom: .6rem;
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

@@ -23,6 +23,9 @@
     "archives",
     "retrieval"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_para-second-brain"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

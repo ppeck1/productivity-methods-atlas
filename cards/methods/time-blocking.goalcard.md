@@ -22,6 +22,9 @@
     "buffer",
     "schedule"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_time-blocking"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

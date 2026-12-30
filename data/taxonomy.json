@@ -37,6 +37,6 @@
     "markdown": "canonical prose and expansion essays",
     "json": "structured source of truth for cards, matrices, filters, sources, and ingestion records",
     "html": "compiled interactive presentation export, not canonical doctrine",
-    "goalcards": "atomic structured knowledge-ingestable method/failure records with explicit capability metadata"
+    "goalcards": "atomic BOH-ingestable method/failure records with explicit capability metadata"
   }
 }

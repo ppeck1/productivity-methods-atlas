@@ -1,0 +1,149 @@
+.priority-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.priority-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.priority-fieldset legend {
+  margin: 0 0 .55rem;
+  padding: 0;
+  color: var(--pine-dark);
+  font-size: 1.06rem;
+  font-weight: 750;
+}
+
+.priority-budget {
+  margin-bottom: .75rem;
+  color: var(--pine);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.priority-budget-over { color: var(--rust); }
+
+.priority-budget-bar {
+  height: .5rem;
+  margin-top: .35rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.priority-budget-bar span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+
+.priority-task-grid,
+.priority-goal-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.priority-task {
+  gap: .35rem;
+  padding: .78rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.priority-task label {
+  color: var(--pine-dark);
+  font-size: 1rem;
+}
+
+.priority-task-context,
+.priority-plan p {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.priority-task-cost {
+  margin: auto 0 0;
+  padding-top: .25rem;
+  color: var(--pine);
+  font-size: .82rem;
+  font-weight: 720;
+}
+
+.priority-goal-choices label {
+  display: flex;
+  gap: .55rem;
+  align-items: start;
+  min-height: 44px;
+  padding: .6rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.priority-goal-choices input {
+  flex: 0 0 auto;
+  margin: .18rem 0 0;
+  accent-color: var(--pine);
+}
+
+.priority-goal-choices label:has(input:checked) {
+  border-color: var(--pine);
+  background: var(--pine-mist);
+}
+
+.priority-buttons .btn { min-height: 44px; }
+
+.priority-result:not([hidden]) {
+  display: grid;
+  gap: .65rem;
+}
+
+.priority-result h5 { scroll-margin-top: 5rem; }
+
+.priority-plan {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.priority-plan li {
+  padding-top: .52rem;
+  border-top: 1px solid var(--line);
+}
+
+.priority-plan strong,
+.priority-metric strong,
+.priority-observed strong { color: var(--pine-dark); }
+
+.priority-metric,
+.priority-observed { font-size: .9rem; }
+
+.priority-observed { margin-top: 0; }
+
+@media (max-width: 660px) {
+  .priority-task-grid,
+  .priority-goal-choices { grid-template-columns: minmax(0, 1fr); }
+
+  .priority-budget {
+    position: sticky;
+    z-index: 1;
+    top: var(--atlas-toolbar-height, 0px);
+    padding-block: .45rem;
+    background: var(--surface-soft);
+  }
+}
+
+@media print {
+  .priority-form,
+  .priority-playground:has(.priority-result[hidden]) { display: none; }
+}

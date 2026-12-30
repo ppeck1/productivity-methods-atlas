@@ -7,6 +7,15 @@
   "severity": "Medium",
   "looks_like": "Switching apps whenever motivation drops.",
   "replacement": "Freeze toolchain for 30 days; improve policies before switching platforms.",
+  "domain": "Execution",
+  "tags": [
+    "apps",
+    "tool switching",
+    "project clarity"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_tool-hopping"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Freeze toolchain for 30 days; improve policies before switching platforms.
 ## Severity
 
 Medium
+
+## Tags
+
+apps, tool switching, project clarity
 
 ## Record posture
 

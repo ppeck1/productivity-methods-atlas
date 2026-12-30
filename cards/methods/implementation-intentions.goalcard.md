@@ -22,6 +22,9 @@
     "habit",
     "behavior"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_implementation-intentions"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

@@ -10,13 +10,14 @@ The working correction is:
 
 Most productivity systems fail because they prescribe behavior before identifying whether the actual issue is constraint, flow, cognition, state, knowledge, authority, safety, or feedback.
 
-## Current atlas preservation
+## Current release
 
 The current version contains:
 
 - 30 method families
 - 15 failure patterns
 - 8 diagnostic/selection lenses
+- 21 worked cases including 8 interactive exercises
 - 1 constraint-first operating model
 - interactive visual map
 - searchable method catalog
@@ -26,7 +27,7 @@ The current version contains:
 - operating model tabs
 - source notes
 
-The full interactive HTML is preserved in `dist/` and `legacy/`.
+The full interactive HTML is in `dist/`. The June release is tagged `2026-06-18`.
 
 ## Expansion lanes
 

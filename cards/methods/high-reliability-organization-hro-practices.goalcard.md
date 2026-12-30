@@ -22,6 +22,9 @@
     "expertise",
     "resilience"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_high-reliability-organization-hro-practices"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

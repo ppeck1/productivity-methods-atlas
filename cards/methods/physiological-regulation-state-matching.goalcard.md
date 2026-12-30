@@ -22,6 +22,9 @@
     "recovery",
     "load"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_physiological-regulation-state-matching"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

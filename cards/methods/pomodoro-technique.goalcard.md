@@ -22,6 +22,9 @@
     "initiation",
     "sprint"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_pomodoro-technique"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

@@ -1,0 +1,26 @@
+<div class="atlas-global-search" id="atlas-global-search">
+  <form class="atlas-search-form" role="search" aria-label="Atlas search">
+    <label class="atlas-search-visually-hidden" for="atlas-search-input">Search the Atlas</label>
+    <span class="atlas-search-icon" aria-hidden="true"></span>
+    <input id="atlas-search-input" name="q" type="search" placeholder="Search by symptom or method…" autocomplete="off"
+      aria-controls="atlas-search-results" aria-describedby="atlas-search-help" aria-keyshortcuts="/">
+    <kbd class="atlas-search-shortcut" aria-hidden="true">/</kbd>
+    <button class="atlas-search-clear" id="atlas-search-clear" type="button" aria-label="Clear search" hidden>×</button>
+  </form>
+  <span class="atlas-search-visually-hidden" id="atlas-search-help">Search by symptom or method. Tab to the filters or press the down arrow to reach the results.</span>
+  <p class="atlas-search-visually-hidden" id="atlas-search-status" role="status"></p>
+  <section class="atlas-search-results" id="atlas-search-results" aria-label="Search results" hidden>
+    <div class="atlas-search-scopes" role="group" aria-label="Filter search results">
+      <button type="button" data-search-scope="all" aria-pressed="true">All results</button>
+      <button type="button" data-search-scope="cases" aria-pressed="false">Worked cases</button>
+    </div>
+    <p class="atlas-search-summary" id="atlas-search-summary"></p>
+    <ul class="atlas-search-list" id="atlas-search-list" role="list"></ul>
+    <p class="atlas-search-empty" id="atlas-search-empty" hidden>Try a shorter phrase or one of these examples.</p>
+    <div class="atlas-search-examples" id="atlas-search-examples" role="group" aria-label="Example searches" hidden>
+      <button type="button">afternoon slump</button>
+      <button type="button">who approves</button>
+    </div>
+    <button class="atlas-search-more" id="atlas-search-more" type="button" hidden></button>
+  </section>
+</div>

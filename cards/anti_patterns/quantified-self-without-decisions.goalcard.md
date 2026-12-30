@@ -7,6 +7,15 @@
   "severity": "Medium",
   "looks_like": "Tracking sleep, steps, mood, calories, focus, and time without changing behavior.",
   "replacement": "For each metric, define a threshold, decision, and review cadence.",
+  "domain": "Feedback",
+  "tags": [
+    "self-tracking",
+    "thresholds",
+    "decisions"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_quantified-self-without-decisions"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ For each metric, define a threshold, decision, and review cadence.
 ## Severity
 
 Medium
+
+## Tags
+
+self-tracking, thresholds, decisions
 
 ## Record posture
 

@@ -7,6 +7,15 @@
   "severity": "High",
   "looks_like": "Metrics move, strategy does not; teams report green while value stagnates.",
   "replacement": "Key results that would force a change in plan if off track.",
+  "domain": "Strategy",
+  "tags": [
+    "OKRs",
+    "vanity metrics",
+    "outcomes"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_okr-vanity-metrics"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Key results that would force a change in plan if off track.
 ## Severity
 
 High
+
+## Tags
+
+OKRs, vanity metrics, outcomes
 
 ## Record posture
 

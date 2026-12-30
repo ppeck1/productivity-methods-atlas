@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A field guide to choosing productivity methods by the problem you need to solve. Explore methods, failure patterns, and practical first steps.">
+  <title>Productivity Methods Atlas</title>
+  <style>
+{{ATLAS_CSS}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="atlas-layout" id="atlas-layout">
+    <div class="atlas-menu-scrim" id="atlas-menu-scrim" aria-hidden="true" hidden></div>
+    <aside class="atlas-sidebar" id="atlas-sidebar" aria-label="Atlas navigation">
+      <div class="atlas-sidebar-head">
+        <a class="atlas-brand" href="#top">
+          <span class="atlas-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Productivity<br>Methods Atlas</span>
+        </a>
+        <button class="atlas-menu-close" id="atlas-menu-close" type="button" aria-label="Close navigation" title="Close navigation">×</button>
+      </div>
+      <nav class="atlas-side-nav" aria-label="Atlas sections">
+        <a class="atlas-side-link" href="#top" aria-current="location">Overview</a>
+        <div class="atlas-side-group" role="group" aria-labelledby="atlas-nav-explore">
+          <p id="atlas-nav-explore">Explore</p>
+          <a class="atlas-side-link" href="#map">Diagnostic map</a>
+          <a class="atlas-side-link" href="#chooser">Decision guide</a>
+          <a class="atlas-side-link" href="#cases" id="cases-nav" hidden>Worked cases</a>
+        </div>
+        <div class="atlas-side-group" role="group" aria-labelledby="atlas-nav-reference">
+          <p id="atlas-nav-reference">Reference</p>
+          <a class="atlas-side-link" href="#methods">Method catalog</a>
+          <a class="atlas-side-link" href="#failures">Failure patterns</a>
+          <a class="atlas-side-link" href="#matrix">Failure matrix</a>
+          <a class="atlas-side-link" href="#operating-model">Operating model</a>
+          <a class="atlas-side-link" href="#sources">Sources</a>
+          <a class="atlas-side-link" id="boh-nav" href="#boh-evidence" hidden>Evidence</a>
+        </div>
+      </nav>
+      <div class="atlas-sidebar-footer">
+        <button class="btn atlas-print" id="print-atlas" type="button">Print / PDF</button>
+      </div>
+    </aside>
+    <div class="atlas-content" id="atlas-content">
+      <header class="atlas-toolbar">
+        <div class="atlas-toolbar-inner">
+          <button class="atlas-menu-toggle" id="atlas-menu-toggle" type="button" aria-expanded="true" aria-controls="atlas-sidebar" aria-label="Toggle navigation">
+            <span class="atlas-menu-glyph" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+          <div class="atlas-toolbar-search">
+{{SECTION_SEARCH}}
+          </div>
+          <span class="atlas-toolbar-context" id="atlas-toolbar-context" aria-hidden="true">Overview</span>
+        </div>
+      </header>
+      <main id="main-content" class="page" tabindex="-1">
+{{SECTION_HERO}}
+{{SECTION_MAP}}
+{{SECTION_CHOOSER}}
+{{SECTION_CASES}}
+{{SECTION_METHODS}}
+{{SECTION_FAILURES}}
+{{SECTION_MATRIX}}
+{{SECTION_OPERATING_MODEL}}
+{{SECTION_SOURCES}}
+{{SECTION_EVIDENCE}}
+      </main>
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <strong>Productivity Methods Atlas</strong>
+          <a href="#top">Overview <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script id="atlas-data" type="application/json">
+{{ATLAS_DATA}}
+  </script>
+  <script>
+{{ATLAS_JS}}
+  </script>
+</body>
+</html>

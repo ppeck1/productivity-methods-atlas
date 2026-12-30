@@ -22,6 +22,9 @@
     "authority gradient",
     "readback"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_crew-resource-management-crm"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

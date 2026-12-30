@@ -7,6 +7,16 @@
   "severity": "High",
   "looks_like": "Many tabs, many projects open, constant switching, feeling busy.",
   "replacement": "Kanban WIP limits + deep/shallow batching + explicit interruption capture.",
+  "domain": "Cognition",
+  "tags": [
+    "context switching",
+    "unfinished work",
+    "interruptions",
+    "WIP"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_multitasking-as-productivity"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +59,10 @@ Kanban WIP limits + deep/shallow batching + explicit interruption capture.
 ## Severity
 
 High
+
+## Tags
+
+context switching, unfinished work, interruptions, WIP
 
 ## Record posture
 

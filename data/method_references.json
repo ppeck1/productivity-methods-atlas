@@ -1,0 +1,508 @@
+{
+  "gc_method_theory-of-constraints-toc": {
+    "example": "A library’s requests spend two days waiting for photo approval and twenty minutes in every other stage. The coordinator reserves a daily approval slot and has designers prepare one review-ready packet for it. The queue shrinks, and the coordinator checks where requests now wait.",
+    "steps": [
+      "Count completions and record where ten recent requests actually waited.",
+      "Protect the limiting step from missing inputs, interruptions, and work it does not need to handle.",
+      "Change the rate at which earlier steps release work to match what the limiting step can finish."
+    ],
+    "check": "Track finished requests per week and the age of the oldest waiting request. Find the new limit if the queue moves.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "TOCICO explains how to identify the factor limiting the whole system and work through the focusing steps.",
+      "source": {
+        "label": "TOCICO · Introduction to the Theory of Constraints",
+        "url": "https://learningcenter.tocico.org/courses/Introduction-to-the-Theory-of-Constraints"
+      }
+    }
+  },
+  "gc_method_lean-toyota-production-system": {
+    "example": "A poster team watches an ordinary request and finds designers retyping dates from email to a proof sheet. The requester starts entering the date in the same job ticket the designer uses. On the next few requests the duplicate entry disappears and the proof still has a date to check.",
+    "steps": [
+      "Watch a person complete an ordinary item where the work happens and note each wait, duplicate entry, and retry.",
+      "Ask the people doing the work to pick one recurring source of waste and agree on a small change.",
+      "Try it on the next few items and update the shared routine if it holds up."
+    ],
+    "check": "Check for fewer repeat touches and ask the requester and designer what work changed for each of them.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "Toyota describes how it organizes production around detecting abnormalities and synchronizing work. Its application describes Toyota’s operating context.",
+      "source": {
+        "label": "Toyota · Toyota Production System",
+        "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/"
+      }
+    }
+  },
+  "gc_method_kanban": {
+    "example": "A design pair moves three requests into Review. Their limit is two, so both designers stop pulling new work and help review the oldest request. A slot opens when one approved request moves to Done.",
+    "steps": [
+      "Make a card for each open request and place it in the stage where it actually sits, including waits.",
+      "Set a visible limit for one crowded stage and agree who helps when that stage is full.",
+      "Pull the next ready card as space opens and mark blocked cards with a reason and date."
+    ],
+    "check": "Review how long the oldest active card has been open and how many requests finish. If waiting builds before the board, count that queue too.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The guide defines workflow, work in progress, and the measures used to examine flow.",
+      "source": {
+        "label": "The Kanban Guide",
+        "url": "https://kanbanguides.org/the-kanban-guide/2025.5/"
+      }
+    }
+  },
+  "gc_method_getting-things-done-gtd": {
+    "example": "Nia captures ‘spring workshop’ from her inbox. She creates a project for the launch, adds ‘ask Sal for two room options’ as the next action, and adds Sal’s reply to Waiting For after she sends the message. At her weekly review she sees the unanswered request and follows up.",
+    "steps": [
+      "Put open commitments into one inbox as they occur.",
+      "Decide what each item means. Give actionable items a visible next action and multi-step outcomes a project.",
+      "Assign each reminder a place such as Next Actions, Waiting For, or the calendar, and review those lists weekly."
+    ],
+    "check": "Pick any active project from the list. It should have a current next action or a named wait with a follow-up date.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "David Allen’s organization describes the workflow and how to decide the next action on a captured item.",
+      "source": {
+        "label": "Getting Things Done · What is GTD?",
+        "url": "https://gettingthingsdone.com/what-is-gtd/"
+      }
+    }
+  },
+  "gc_method_para-second-brain": {
+    "example": "A venue’s current booking terms go in the Spring Workshop project, while a reusable venue comparison goes in Resources. When the workshop closes, the team archives the project. Six months later a coordinator can find both the original booking decision and the reusable comparison.",
+    "steps": [
+      "Name the outcome and finish condition for one active project, then give it a single home.",
+      "Move the files the project needs into that home or link to the authoritative copies. Mark which decision or action uses them.",
+      "Keep ongoing responsibilities in Areas, reusable material in Resources, and finished project folders in Archives."
+    ],
+    "check": "Ask a teammate to find the latest decision, its evidence, and the next action from the project folder. Move or relabel the items they miss.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "Tiago Forte explains how to group material by its use in projects, areas, resources, and archives.",
+      "source": {
+        "label": "Tiago Forte · The PARA Method",
+        "url": "https://fortelabs.com/blog/para/"
+      }
+    }
+  },
+  "gc_method_zettelkasten": {
+    "example": "While researching community calendars, Ren writes one note about why vague cutoff dates create repeat questions. He links it to an earlier note about confirmation messages and records the connection. Together the notes become a paragraph outlining how to design a better notice.",
+    "steps": [
+      "Write one durable claim in your own words and keep enough provenance to find its source.",
+      "Link to an existing note that supports, qualifies, or contradicts the claim. Say how they are connected.",
+      "Draft a short argument from two or three connected notes and record any gap the draft exposes."
+    ],
+    "check": "Check whether the note is intelligible when reopened on its own and whether the links help you write or revise something.",
+    "evidence": {
+      "type": "practice-account",
+      "note": "Niklas Luhmann describes his own slip-box and how cross-references helped him develop new lines of thought.",
+      "source": {
+        "label": "Niklas Luhmann · Kommunikation mit Zettelkästen",
+        "url": "https://ckrybus.com/static/papers/luhmann1981.pdf"
+      }
+    }
+  },
+  "gc_method_deep-work": {
+    "example": "An analyst reserves an hour to turn interview highlights into an outline. She arranges urgent coverage with a teammate, closes routine channels, and ends the block with a three-part structure and two unresolved questions.",
+    "steps": [
+      "Name the artifact you want by the end of a protected block and have its inputs ready.",
+      "Agree on an urgent contact path and close routine channels until the block ends.",
+      "Make a brief note of unrelated requests as they occur and leave yourself a restart cue when the block ends."
+    ],
+    "check": "Review what moved in the artifact and which interruptions needed a reply. Shorten the block or renegotiate coverage if the agreement repeatedly breaks.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "Cal Newport introduces his practice of setting aside time for sustained attention on cognitively demanding tasks.",
+      "source": {
+        "label": "Cal Newport · Deep Work",
+        "url": "https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/"
+      }
+    }
+  },
+  "gc_method_cognitive-load-theory": {
+    "example": "New volunteers at a library keep asking which fields belong on an event listing. The coordinator adds one annotated listing beside the form, then has volunteers enter a second event on their own. The missing fields reveal which prompts still need clarification.",
+    "steps": [
+      "Observe a novice doing a real task and note what they must remember or look up elsewhere.",
+      "Place a worked example and relevant rules next to the step where they are needed.",
+      "Have the novice try a comparable task independently and fade the scaffolding as they gain skill."
+    ],
+    "check": "Compare specific omissions or lookup trips on a second attempt and verify the finished work still contains all required information.",
+    "evidence": {
+      "type": "research-paper",
+      "note": "Chandler and Sweller compared instruction formats that presented related material together or separately in the tasks they studied.",
+      "source": {
+        "label": "Paul Chandler and John Sweller · Cognitive Load Theory and the Format of Instruction",
+        "url": "https://mrbartonmaths.com/resourcesnew/8.%20Research/Explicit%20Instruction/Cognitive%20Load%20Theory%20and%20the%20Format%20of%20Instruction.pdf"
+      }
+    }
+  },
+  "gc_method_pomodoro-technique": {
+    "example": "Mari has avoided cleaning a folder of scanned receipts. She spends one 20-minute interval naming files for a single month, takes a short break, then writes down the next month to start. One named folder gives her a concrete restart point.",
+    "steps": [
+      "Choose a first chunk that you can describe and start in one sentence.",
+      "Set a short work interval followed by a defined break. Jot down unrelated tasks to handle later.",
+      "Stop to note what changed and the next action, then decide whether another interval fits."
+    ],
+    "check": "Look for started and completed chunks. Change the interval if the timer repeatedly cuts off the reasoning the task needs.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The technique’s creator describes timed work periods and using breaks to structure the next session.",
+      "source": {
+        "label": "Francesco Cirillo · The Pomodoro Technique Book",
+        "url": "https://www.pomodorotechnique.com/book/"
+      }
+    }
+  },
+  "gc_method_time-blocking": {
+    "example": "An editor reserves 9 to 10 for a draft, 10 to 10:15 for replies, and the next fifteen minutes as a buffer. A meeting lands at 9:30, so she reschedules the remaining draft time and keeps the reply window visible. The revised calendar makes commitments clear before the day advances.",
+    "steps": [
+      "Mark fixed commitments and identify which deliverable needs the best remaining block.",
+      "Assign a purpose to that block and make separate room for replies, transitions, and overruns.",
+      "Redraw the remaining calendar when a commitment changes and tell anyone whose delivery time moves."
+    ],
+    "check": "Compare completed focus blocks and overdue replies after a few days. Revise durations using the overruns you observe.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "Cal Newport illustrates planning a workday in blocks and revising it when interruptions or estimates change.",
+      "source": {
+        "label": "Cal Newport · The Importance of Planning Every Minute of Your Work Day",
+        "url": "https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/"
+      }
+    }
+  },
+  "gc_method_eisenhower-matrix": {
+    "example": "A coordinator has a venue form due today, an accessibility review due next month, a routine invoice reminder, and an optional duplicate report. She files the venue form, books review time, assigns the reminder to its current owner, and removes the duplicate after confirming nobody uses it.",
+    "steps": [
+      "For each item, write what worsens if it waits and whose outcome it affects.",
+      "Handle consequences that are both time-sensitive and important, then reserve time for high-impact work without a close deadline.",
+      "Clarify who owns routine work and confirm what can be removed before dropping it."
+    ],
+    "check": "Look at the calendar and confirm the important work gained actual protected time. Reclassify an item if the deadline or consequence changes.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "FranklinCovey describes a version of the urgency and importance matrix and applies it to scheduling and delegation.",
+      "source": {
+        "label": "FranklinCovey · Habit 3 and the Time Matrix",
+        "url": "https://www.franklincovey.com/courses/the-7-habits/habit-3/"
+      }
+    }
+  },
+  "gc_method_okrs": {
+    "example": "A library team wants to make online signup easier. From a baseline of 62 completed registrations per 100 starts, it sets a target of 75 by quarter end and reviews the signup funnel each Friday. The first review shows many people leaving at date selection, so that becomes the next experiment.",
+    "steps": [
+      "Write one objective that describes a meaningful change for a person or service.",
+      "Choose one to three results with a baseline, target, deadline, owner, and data source.",
+      "Review the results at a regular interval and adjust initiatives when the numbers or user feedback warrant it."
+    ],
+    "check": "Ask what improvement the measure represents and what could make it rise while the user’s experience worsens. Review an appropriate guardrail alongside it.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "What Matters explains how to write key results that can be checked against an objective.",
+      "source": {
+        "label": "What Matters · What is a Key Result?",
+        "url": "https://www.whatmatters.com/okrs-explained/what-is-a-key-result"
+      }
+    }
+  },
+  "gc_method_smart-goals": {
+    "example": "A coordinator replaces ‘improve the volunteer guide’ with ‘publish a one-page opening checklist by May 16 and confirm two new volunteers can use it during a practice shift.’ The practice uncovers a missing supply location, which she fixes before publication.",
+    "steps": [
+      "Name the outcome, the person responsible, and what evidence will count as completion.",
+      "Check the time and access required against current commitments.",
+      "Attach a review date and decide what to do when a dependency or assumption changes."
+    ],
+    "check": "Ask another person to decide whether the goal was met using the written measure. If they cannot, clarify the measure or the target.",
+    "evidence": {
+      "type": "framework-source",
+      "note": "George Doran’s original article proposes five characteristics of a written management objective. Later versions can use different terms.",
+      "source": {
+        "label": "George T. Doran · A S.M.A.R.T. way to write management’s goals and objectives",
+        "url": "https://www.decisionskills.com/uploads/5/1/6/0/5160560/doran_1981_s.m.a.r.t-way-management-review.pdf#page=2"
+      }
+    }
+  },
+  "gc_method_implementation-intentions": {
+    "example": "Luis repeatedly reads meeting requests and forgets to name a decision. He writes, ‘If I draft an agenda, I’ll put the decision we need in the first line.’ His next agenda opens with a deadline decision that participants can prepare for.",
+    "steps": [
+      "Choose a cue you will see in the real setting.",
+      "Write a small action you can complete at that cue in an if–then statement.",
+      "Place the prompt close to the cue and rehearse it on the next occurrence."
+    ],
+    "check": "After several opportunities, count when you noticed the cue and acted. Make the cue more visible or the action smaller if the plan rarely fires.",
+    "evidence": {
+      "type": "research-paper",
+      "note": "Peter Gollwitzer reviews behavioral studies of plans that connect a situation to a specific response.",
+      "source": {
+        "label": "Peter Gollwitzer · Implementation intentions",
+        "url": "https://socmot.uni-konstanz.de/publications/implementation-intentions-strong-effects-simple-plans.html"
+      }
+    }
+  },
+  "gc_method_woop-mental-contrasting": {
+    "example": "Jules wants to finish a one-page proposal so a teammate can review it. She notices she tends to reopen research whenever a paragraph feels uncertain. Her plan is to mark the gap with a question and continue to a complete first draft before returning to research.",
+    "steps": [
+      "Choose a feasible wish within a clear time frame, and picture what becomes possible when you finish it.",
+      "Name the recurring obstacle that is within your influence.",
+      "Write the smallest response you can make the moment you notice the obstacle."
+    ],
+    "check": "Notice whether the obstacle occurred, whether the response was available, and whether it advanced the wish. Rework the plan if the obstacle keeps changing.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The WOOP guide walks through a wish, an outcome, an obstacle, and a plan for responding to it.",
+      "source": {
+        "label": "WOOP my life · Practice",
+        "url": "https://woopmylife.org/en/practice"
+      }
+    }
+  },
+  "gc_method_pdca-pdsa": {
+    "example": "A workshop team predicts clearer room directions will cut late arrivals. It tests the revised confirmation message in one session and records late arrivals out of all attendees alongside the weather delay that day. The team keeps the wording for a second pilot before deciding whether to standardize it.",
+    "steps": [
+      "Write what you expect to improve, what comparison you will use, and what result would surprise you.",
+      "Try one bounded change on a small set of real items and record what happened and any deviations.",
+      "Compare the result with the prediction and choose whether to adopt, adapt, or abandon the change for the next cycle."
+    ],
+    "check": "Check the counts and context behind any rate. Collect subsequent observations before expanding a test after one good day.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The Institute for Healthcare Improvement shows how to plan a small test, study the result, and use it to decide the next step.",
+      "source": {
+        "label": "Institute for Healthcare Improvement · Testing Changes",
+        "url": "https://www.ihi.org/library/model-for-improvement/testing-changes"
+      }
+    }
+  },
+  "gc_method_dmaic-six-sigma": {
+    "example": "A label team defines a defect as a parcel label that needs reprinting. Over several batches it records the reprint reason and printer used, finds repeated wrong-template errors at one station, and changes that station’s template selection. The station owner reviews weekly reprint counts after the change.",
+    "steps": [
+      "Define the defect, eligible units, process boundaries, and a repeatable way to count defects.",
+      "Gather a baseline, break it down by likely causes, and verify the leading cause at the relevant step.",
+      "Pilot the correction and assign an owner, measure, and response rule for the ongoing process."
+    ],
+    "check": "Compare defect rates with their denominators across enough batches. Review whether the change introduced another defect category.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "ASQ outlines the five DMAIC phases for analyzing and improving an existing process.",
+      "source": {
+        "label": "ASQ · DMAIC Process",
+        "url": "https://asq.org/quality-resources/dmaic"
+      }
+    }
+  },
+  "gc_method_cynefin-framework": {
+    "example": "A gallery team uses its existing checklist to correct a misspelled label, asks a technician to investigate repeated display outages, and tests two low-cost entrance signs to learn how visitors choose a route. Each decision gets a different kind of response.",
+    "steps": [
+      "State the specific decision and which cause-and-effect links you can observe or verify.",
+      "Use an established procedure for stable work, expert analysis when the cause can be investigated, and small reversible tests when effects emerge through use.",
+      "If operations are currently unstable, contain the immediate disruption and reassess once you can observe the situation."
+    ],
+    "check": "Review what you learned after the first response. Change approach if evidence for the original classification disappears.",
+    "evidence": {
+      "type": "framework-source",
+      "note": "Kurtz and Snowden describe the Cynefin domains and explain how to learn through probes in complex situations.",
+      "source": {
+        "label": "Cynthia F. Kurtz and David J. Snowden · The New Dynamics of Strategy",
+        "url": "https://thecynefin.co/wp-content/uploads/2026/02/Sense-making-in-a-complex-and-complicated-world.pdf#page=7"
+      }
+    }
+  },
+  "gc_method_ooda-loop": {
+    "example": "Rain moves a market indoors. The coordinator checks which doors are open, works out that the old entry sign would send people to a closed gate, moves one sign, and watches the next five groups. Their route tells her whether an additional sign is needed.",
+    "steps": [
+      "Record the newest relevant observation and when it was made.",
+      "Explain what may have changed and name the assumption with the greatest effect on the decision.",
+      "Make a bounded move, name what you expect to see next, and observe again before escalating it."
+    ],
+    "check": "Check whether new observations actually changed your interpretation or only increased the pace of actions.",
+    "evidence": {
+      "type": "framework-source",
+      "note": "Boyd’s diagram shows how orientation, decisions, and actions are shaped by continuing observation and feedback.",
+      "source": {
+        "label": "John R. Boyd · The Essence of Winning and Losing",
+        "url": "https://ooda.de/media/john_boyd_-_the_essence_of_winning_and_losing.pdf#page=4"
+      }
+    }
+  },
+  "gc_method_high-reliability-organization-hro-practices": {
+    "example": "A mailroom assistant notices a second near mix-up between two similar campaign bins. The team pauses the next pickup long enough to confirm the bin labels, asks the packers where the confusion starts, and assigns someone to improve the identifiers before the next shift.",
+    "steps": [
+      "Collect near misses from the people closest to the work and include what made each one hard to notice.",
+      "Agree who can pause a routine, who can clarify an exception, and what evidence allows work to resume.",
+      "Return to the team with the action taken and the person responsible for checking it."
+    ],
+    "check": "Ask someone on the next shift to explain who can pause the process and how someone would verify the restart condition.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "AHRQ’s healthcare primer explains attention to near misses, frontline expertise, and recovery as features of high-reliability organizations.",
+      "source": {
+        "label": "AHRQ Patient Safety Network · High Reliability",
+        "url": "https://psnet.ahrq.gov/primer/high-reliability"
+      }
+    }
+  },
+  "gc_method_crew-resource-management-crm": {
+    "example": "Just before a community talk, a volunteer hears that the audience should use the side entrance but sees a greeter opening the main doors. She calls out the discrepancy, the coordinator repeats the intended entrance, and the greeter confirms the direction before redirecting people.",
+    "steps": [
+      "Agree on a short callout for new discrepancies and brief the team on who coordinates the response.",
+      "Address a specific person, state the observed mismatch, and ask that person to repeat the action back.",
+      "Confirm or correct the read-back and state when everyone can continue."
+    ],
+    "check": "Run a routine rehearsal. Check whether the volunteer can flag a mismatch and whether all participants give the same next step afterward.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The FAA describes training crews to coordinate, share information, and handle changing workloads in aviation.",
+      "source": {
+        "label": "Federal Aviation Administration · Crew Resource Management Training",
+        "url": "https://www.faa.gov/documentlibrary/media/advisory_circular/ac_120-51e.pdf#page=11"
+      }
+    }
+  },
+  "gc_method_checklists-sops": {
+    "example": "A newsletter editor once attached last month’s flyer. The release checklist now includes opening the final attachment and matching its month and title to the approved brief. In the next dry run, a seeded old attachment stops the send.",
+    "steps": [
+      "Find omissions that matter and write each as an observable action at the point of work.",
+      "Name who owns the check, where to record the result, and what to do when a check fails.",
+      "Try the checklist during a normal rehearsal and revise ambiguous steps before making it routine."
+    ],
+    "check": "Confirm the check catches a deliberately planted routine error during rehearsal and is short enough to use at the intended point.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The WHO implementation manual shows how a specific clinical team confirms key steps at designated points in a workflow.",
+      "source": {
+        "label": "World Health Organization · Surgical Safety Checklist implementation manual",
+        "url": "https://www.who.int/publications/i/item/9789241598590"
+      }
+    }
+  },
+  "gc_method_pre-mortem": {
+    "example": "A team imagines its neighborhood fair failed because the rain location was announced too late. It names who decides the move, asks for a decision by noon, and schedules a message that can be sent immediately after the call.",
+    "steps": [
+      "Give everyone a few minutes to write why the launch might have failed, assuming it already happened.",
+      "Group the reasons, then pick those with serious consequences or weak early warning.",
+      "Assign an owner and a preventive action for each priority and make the trigger for a contingency explicit."
+    ],
+    "check": "Before launch, ask whether each owner can spot the warning and act in time. Close or revise any action that still has no trigger.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "Gary Klein describes how imagining a failed project helps a team surface overlooked risks before work starts.",
+      "source": {
+        "label": "Gary Klein · Performing a Project Premortem",
+        "url": "https://hbr.org/2007/09/performing-a-project-premortem"
+      }
+    }
+  },
+  "gc_method_after-action-review-aar": {
+    "example": "A workshop dry run was meant to open signup in five minutes, but the team spent fifteen finding the latest link. A timeline shows that each person checked a different shared folder. The team names one published location and asks the next rehearsal lead to measure time to find the link.",
+    "steps": [
+      "State what was expected and build a short timeline from the perspectives of the people who did the work.",
+      "Separate observations from possible causes and identify which practice helped or hindered the result.",
+      "Capture one change to test, its owner, and the next opportunity to check it."
+    ],
+    "check": "At the next run, verify the owner actually tried the change and compare the same outcome with the original timeline.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The guide walks a team through intended outcomes, actual events, and changes to carry into the next activity.",
+      "source": {
+        "label": "Salem-Schatz, Ordin and Mittman · Guide to the After Action Review (PDF)",
+        "url": "https://tobaccoeval.ucdavis.edu/sites/g/files/dgvnsk5301/files/inline-files/CEBMAGuide-to-the-after_action_review_CEBMA.ORG_.pdf"
+      }
+    }
+  },
+  "gc_method_raci-daci-rapid": {
+    "example": "A product team keeps waiting for consensus on a signup layout. Using DACI for the decision, the project lead collects input from support and accessibility, sends the brief to the designated design lead, and informs the delivery team of the recorded call.",
+    "steps": [
+      "Phrase the exact decision or deliverable and choose one role model to apply consistently.",
+      "Ask the people named in the model to accept their roles and confirm who has authority for the actual decision.",
+      "Write the deadline, consultation route, and what happens if the owner is unavailable or the scope changes."
+    ],
+    "check": "Walk a real request through the roles and confirm the named owner can make the call. Record unresolved authority as an open decision.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "This guide documents DACI, one of the role models in this entry. It explains who drives the decision, who approves it, and who contributes or stays informed.",
+      "source": {
+        "label": "Atlassian Team Playbook · DACI decision-making framework",
+        "url": "https://www.atlassian.com/team-playbook/plays/daci"
+      }
+    }
+  },
+  "gc_method_scrum": {
+    "example": "A team sets a sprint goal of letting visitors join a workshop waitlist. It demonstrates one usable signup path at the review and hears that users need a confirmation message. The Product Owner uses that feedback to reorder the next items.",
+    "steps": [
+      "Agree on one Sprint Goal and choose work that can create a usable increment inside the sprint.",
+      "Use the Daily Scrum to inspect progress toward that goal and adjust the team's plan as new information arrives.",
+      "Inspect the increment with stakeholders and pick a practical working change in the retrospective."
+    ],
+    "check": "Check whether the increment met the Definition of Done, what the review changed in the backlog, and whether the team tried its retrospective action.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The framework’s authors specify Scrum accountabilities, events, artifacts, and opportunities to inspect and adapt the work.",
+      "source": {
+        "label": "Ken Schwaber and Jeff Sutherland · The Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html"
+      }
+    }
+  },
+  "gc_method_hoshin-kanri": {
+    "example": "A library network proposes quicker access to requested books. Branch leads explain that the draft pickup target depends on a shared transport route. Leadership and branches revise the target and agree to test a second weekly pickup before committing to a broader change.",
+    "steps": [
+      "Turn one strategic priority into a draft annual outcome with a measure and an accountable group.",
+      "Exchange the proposal with the teams responsible for carrying it out and ask what constraints or local changes they see.",
+      "Reconcile targets and commitments, then document the agreed plan and review dates."
+    ],
+    "check": "Point to a change that came from the two-way discussion and make the response to off-target results explicit at the next review.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The Swiss Association for Quality explains how teams and leaders revise plans together and review progress against strategic goals.",
+      "source": {
+        "label": "Swiss Association for Quality · Hoshin Kanri (Policy Deployment)",
+        "url": "https://www.saq.ch/en/toolbox/h/hoshin-kanri-policy-deployment"
+      }
+    }
+  },
+  "gc_method_value-stream-mapping": {
+    "example": "A design request takes seven days from arrival to delivery, including one hour of work and four days waiting for missing copy. The team traces where information was lost and tests moving copy confirmation to intake.",
+    "steps": [
+      "Choose one family of work and mark the point where the request starts and where the customer receives the result.",
+      "Trace several actual items and draw work time, wait time, ownership changes, information requests, and rework loops separately.",
+      "Sketch one change to a large source of delay and test it on the same family of work."
+    ],
+    "check": "Compare end-to-end lead time and waiting at the changed handoff. Check whether any new queue appeared upstream or downstream.",
+    "evidence": {
+      "type": "practice-guide",
+      "note": "The Lean Enterprise Institute shows how a map tracks information and work together, then compares current and proposed workflows.",
+      "source": {
+        "label": "Lean Enterprise Institute · Value Stream Mapping",
+        "url": "https://www.lean.org/lexicon-terms/value-stream-mapping/"
+      }
+    }
+  },
+  "gc_method_viable-system-model-vsm": {
+    "example": "A library network can run busy branches but struggles to respond to changing demand. Its governance map assigns branch leads to operations, a shared scheduler to coordination, a regional lead to resource decisions, an analyst to emerging demand, and a board to policy choices. The team can see who should handle a request that crosses branch boundaries.",
+    "steps": [
+      "Choose one system boundary and name the teams that deliver its work.",
+      "Map who coordinates across teams, allocates resources, watches the future, and resolves policy conflicts.",
+      "Trace an exception from the frontline through the appropriate roles and back to the people who first saw it."
+    ],
+    "check": "Use a recent cross-team request to identify a missing decision right or feedback path, then test the revised path on the next request.",
+    "evidence": {
+      "type": "framework-source",
+      "note": "Stafford Beer describes the model’s development and how he applies its organizing concepts to candidate systems.",
+      "source": {
+        "label": "Stafford Beer · The Viable System Model",
+        "url": "https://library.uniteddiversity.coop/Systems_and_Networks/Viable_Systems_Model/The%20Viable%20System%20Model.pdf#page=1"
+      }
+    }
+  },
+  "gc_method_physiological-regulation-state-matching": {
+    "example": "A designer is struggling to compare two complicated layouts at the end of the day. She completes the clearly defined file exports, writes down the unresolved design question, and agrees with a teammate to revisit it in a quieter morning block.",
+    "steps": [
+      "List the tasks that need sustained judgment and the ones with clear routine steps.",
+      "Estimate how much demanding time is realistic in the current block and choose work that fits it.",
+      "Save a restart note and renegotiate timing or scope with anyone affected by the change."
+    ],
+    "check": "Check whether the deferred work actually resumes at the agreed time and whether the change protected the quality of the deliverable.",
+    "evidence": {
+      "type": "atlas-synthesis",
+      "note": "The Atlas combines task scheduling and personal observation into a planning heuristic. The focus minutes in its worked case are illustrative inputs."
+    }
+  }
+}

@@ -7,6 +7,15 @@
   "severity": "Medium",
   "looks_like": "Clear measurable goals that do not matter.",
   "replacement": "Constraint scan + outcome validation + SMART only after relevance is proven.",
+  "domain": "Strategy",
+  "tags": [
+    "SMART goals",
+    "target selection",
+    "relevance"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_smart-goals-without-strategy"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Constraint scan + outcome validation + SMART only after relevance is proven.
 ## Severity
 
 Medium
+
+## Tags
+
+SMART goals, target selection, relevance
 
 ## Record posture
 

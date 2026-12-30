@@ -1,0 +1,87 @@
+  <section id="cases" class="section case-library" aria-labelledby="cases-heading" hidden>
+    <div class="section-heading case-library-heading">
+      <h2 id="cases-heading">Worked cases</h2>
+      <p>See how a team applies a method, what it records, and what changes when you try a different choice.</p>
+    </div>
+    <div class="case-library-tools">
+      <div class="field">
+        <label for="case-topic">Filter by topic</label>
+        <select id="case-topic" class="select"><option value="">All topics</option></select>
+      </div>
+      <div class="field">
+        <label for="case-format">Filter by format</label>
+        <select id="case-format" class="select">
+          <option value="">All formats</option>
+          <option value="playground">Playgrounds</option>
+          <option value="visual">Visuals</option>
+          <option value="record">Sample records</option>
+        </select>
+      </div>
+      <p id="case-count" class="result-count" role="status"></p>
+    </div>
+    <div class="empty-state case-filter-empty" id="case-filter-empty" hidden>
+      <p>No cases match both filters.</p>
+      <button class="btn" type="button" id="case-filter-reset">Clear filters</button>
+    </div>
+    <nav class="case-index" id="case-index" aria-label="Choose a worked case" hidden></nav>
+    <div id="case-list" class="case-list"></div>
+    <template id="atlas-case-template">
+      <article class="case-article" data-case-article tabindex="-1">
+        <header class="case-header">
+          <div class="case-intro">
+            <a class="case-return" href="#cases">All worked cases</a>
+            <h3 data-case-title></h3>
+            <p data-case-summary></p>
+            <nav class="case-methods" data-case-methods aria-label="Related methods" hidden></nav>
+          </div>
+          <div class="case-actions">
+            <a class="btn btn-primary" data-playground-link>Try the playground</a>
+            <a class="btn btn-outline" data-visual-link>View annotated visual</a>
+            <a class="btn btn-outline" data-record-link>View sample record</a>
+          </div>
+        </header>
+
+        <section class="case-example" data-case-example>
+          <h4>Worked example</h4>
+          <div class="case-context">
+            <p data-case-setting></p>
+            <p data-case-decision></p>
+          </div>
+          <section data-case-visual tabindex="-1"></section>
+          <ol class="case-steps" data-case-steps></ol>
+          <p class="callout case-result" data-case-result></p>
+        </section>
+
+        <section class="case-artifact" data-case-artifact tabindex="-1">
+          <h4 data-case-artifact-title></h4>
+          <dl data-case-artifact-fields></dl>
+        </section>
+
+        <section class="case-board" data-case-board>
+          <h4>Annotated workflow board</h4>
+          <figure class="case-board-figure">
+            <figcaption data-case-snapshot></figcaption>
+            <ol class="case-board-lanes" data-case-lanes role="list"></ol>
+            <p class="mini case-board-note">Drafted today and Awaiting review both count toward the active work limit.</p>
+          </figure>
+        </section>
+
+        <section data-case-playground tabindex="-1"></section>
+
+        <section class="case-evidence">
+          <h4>Sources and limits</h4>
+          <p data-case-limits></p>
+          <ul data-case-sources></ul>
+        </section>
+
+        <section class="case-failure-references" data-case-failure-references>
+          <h4>Related failure patterns</h4>
+          <nav class="case-methods" data-case-failures aria-label="Related failure patterns"></nav>
+        </section>
+
+        <footer class="case-footer">
+          <a href="#chooser">Open the Decision Guide</a>
+        </footer>
+      </article>
+    </template>
+  </section>

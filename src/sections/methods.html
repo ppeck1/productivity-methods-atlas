@@ -1,0 +1,31 @@
+  <section id="methods" class="section" aria-labelledby="methods-heading">
+    <div data-reference-index>
+      <div class="section-heading">
+        <h2 id="methods-heading">Method catalog</h2>
+        <p>Compare methods by where they fit. Open a reference for an example, steps to try, and a check on the result.</p>
+      </div>
+      <div class="field catalog-search">
+        <label for="search">Search methods</label>
+        <input id="search" class="search" type="search" placeholder="Try Kanban, capacity, or feedback">
+      </div>
+      <details class="catalog-filters" open>
+        <summary><span data-catalog-filter-label>Filters</span></summary>
+        <div class="catalog-filter-content">
+          <div id="method-topics" class="catalog-topics" role="group" aria-label="Method topics"></div>
+          <div class="catalog-tools">
+            <div class="field">
+              <label for="domainFilter">Domain</label>
+              <select id="domainFilter" class="select"><option value="all">All domains</option></select>
+            </div>
+            <div class="catalog-actions" aria-label="Method card details" role="group">
+              <button class="btn" type="button" data-details-target="methodGrid" data-details-open="true">Expand all</button>
+              <button class="btn" type="button" data-details-target="methodGrid" data-details-open="false">Collapse all</button>
+            </div>
+          </div>
+        </div>
+      </details>
+      <p id="method-count" class="result-count" role="status"></p>
+      <div id="methodGrid" class="catalog-groups"></div>
+    </div>
+    <article class="card catalog-reference" data-reference-detail tabindex="-1" hidden></article>
+  </section>

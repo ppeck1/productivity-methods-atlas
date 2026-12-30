@@ -7,6 +7,15 @@
   "severity": "Medium",
   "looks_like": "Email cleanup becomes the day’s achievement.",
   "replacement": "Inbox triage windows + next-action extraction + delete/defer rules.",
+  "domain": "Execution",
+  "tags": [
+    "email",
+    "inbox triage",
+    "next actions"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_inbox-zero-as-identity"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Inbox triage windows + next-action extraction + delete/defer rules.
 ## Severity
 
 Medium
+
+## Tags
+
+email, inbox triage, next actions
 
 ## Record posture
 

@@ -7,6 +7,16 @@
   "severity": "Medium",
   "looks_like": "Every task forced into 25-minute intervals.",
   "replacement": "Use short timers for activation; use longer protected blocks once engaged.",
+  "domain": "Time",
+  "tags": [
+    "timer",
+    "focus",
+    "interruptions",
+    "deep work"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_pomodoro-absolutism"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +59,10 @@ Use short timers for activation; use longer protected blocks once engaged.
 ## Severity
 
 Medium
+
+## Tags
+
+timer, focus, interruptions, deep work
 
 ## Record posture
 

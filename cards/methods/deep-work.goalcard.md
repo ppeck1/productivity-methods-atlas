@@ -22,6 +22,9 @@
     "context switching",
     "residue"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_deep-work"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

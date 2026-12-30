@@ -1,0 +1,61 @@
+.value-stream-controls .field { flex: 1 1 15rem; max-width: 31rem; }
+
+.value-stream-controls input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--pine);
+}
+
+.value-stream-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .6rem;
+}
+
+.value-stream-run[data-value-stream-run="proposed"] { border-color: var(--pine); }
+
+.value-stream-lead {
+  margin-top: .35rem;
+  color: var(--pine-dark);
+  font: 700 clamp(1.25rem, 3vw, 1.85rem)/1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.value-stream-bar {
+  display: flex;
+  height: .7rem;
+  margin: .55rem 0 .4rem;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface-soft);
+}
+
+.value-stream-work { background: var(--pine); }
+.value-stream-wait { background: repeating-linear-gradient(135deg, var(--ochre) 0 2px, #eddbb9 2px 5px); }
+
+.value-stream-stages { margin: .8rem 0 0; }
+
+.value-stream-stages > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .1rem .6rem;
+  padding: .32rem 0;
+  border-top: 1px solid var(--line);
+  font-size: .84rem;
+}
+
+.value-stream-stages dd { margin: 0; font-weight: 550; }
+.value-stream-takeaway { margin: 0; }
+
+@media (max-width: 440px) {
+  .value-stream-controls .field { flex-basis: 100%; }
+}
+
+@media print {
+  .value-stream-bar { print-color-adjust: exact; }
+}

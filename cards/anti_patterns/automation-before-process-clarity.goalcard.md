@@ -7,6 +7,15 @@
   "severity": "High",
   "looks_like": "Scripts, agents, integrations, and dashboards built around unclear work.",
   "replacement": "Value stream map first; automate only stable, understood, low-ambiguity transitions.",
+  "domain": "Flow",
+  "tags": [
+    "automation",
+    "value stream",
+    "handoffs"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_automation-before-process-clarity"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Value stream map first; automate only stable, understood, low-ambiguity transiti
 ## Severity
 
 High
+
+## Tags
+
+automation, value stream, handoffs
 
 ## Record posture
 

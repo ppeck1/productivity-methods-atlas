@@ -23,6 +23,9 @@
     "germane",
     "scaffolding"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_cognitive-load-theory"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

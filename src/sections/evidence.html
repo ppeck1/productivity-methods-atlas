@@ -1,0 +1,26 @@
+  <section id="boh-evidence" class="section" aria-labelledby="boh-heading" hidden>
+    <div class="section-heading">
+      <h2 id="boh-heading">Find guidance in your sources</h2>
+      <p id="boh-policy">Ask about a method, then read the cited guidance and cautions. Use project notes as advisory material.</p>
+    </div>
+    <div class="card evidence-card">
+      <form id="boh-form" class="boh-form">
+        <div class="field">
+          <label for="boh-question">Your question</label>
+          <textarea id="boh-question" class="search" maxlength="500" required aria-describedby="boh-policy">When should I use Kanban, and what should I avoid?</textarea>
+        </div>
+        <div class="evidence-actions">
+          <div class="field">
+            <label for="boh-mode">Evidence mode</label>
+            <select id="boh-mode" class="select">
+              <option value="exploration">Explore project notes</option>
+              <option value="strict_answer">Reviewed evidence only</option>
+            </select>
+          </div>
+          <button id="boh-submit" class="btn btn-primary" type="submit" disabled>Find evidence</button>
+        </div>
+      </form>
+      <p id="boh-status" class="result-count" role="status">Evidence lookup is available in the connected local Atlas view.</p>
+      <div id="boh-results"></div>
+    </div>
+  </section>

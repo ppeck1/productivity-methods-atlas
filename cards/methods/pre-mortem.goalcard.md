@@ -22,6 +22,9 @@
     "mitigation",
     "tripwire"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_pre-mortem"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

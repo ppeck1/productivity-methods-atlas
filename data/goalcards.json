@@ -22,6 +22,9 @@
       "subordination",
       "drum-buffer-rope"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_theory-of-constraints-toc"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -68,6 +71,9 @@
       "jidoka",
       "gemba",
       "standard work"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_lean-toyota-production-system"
     ],
     "capability": {
       "discovered": true,
@@ -116,6 +122,9 @@
       "blocked",
       "cycle time"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_kanban"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -162,6 +171,9 @@
       "organize",
       "reflect",
       "engage"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_getting-things-done-gtd"
     ],
     "capability": {
       "discovered": true,
@@ -210,6 +222,9 @@
       "archives",
       "retrieval"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_para-second-brain"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -256,6 +271,9 @@
       "emergence",
       "synthesis"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_zettelkasten"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -301,6 +319,9 @@
       "focus",
       "context switching",
       "residue"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_deep-work"
     ],
     "capability": {
       "discovered": true,
@@ -349,6 +370,9 @@
       "germane",
       "scaffolding"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_cognitive-load-theory"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -394,6 +418,9 @@
       "breaks",
       "initiation",
       "sprint"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_pomodoro-technique"
     ],
     "capability": {
       "discovered": true,
@@ -441,6 +468,9 @@
       "buffer",
       "schedule"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_time-blocking"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -487,6 +517,9 @@
       "delegate",
       "delete"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_eisenhower-matrix"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -532,6 +565,9 @@
       "outcomes",
       "metrics",
       "strategy"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_okrs"
     ],
     "capability": {
       "discovered": true,
@@ -580,6 +616,9 @@
       "relevant",
       "time-bound"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_smart-goals"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -625,6 +664,9 @@
       "cue",
       "habit",
       "behavior"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_implementation-intentions"
     ],
     "capability": {
       "discovered": true,
@@ -672,6 +714,9 @@
       "plan",
       "motivation"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_woop-mental-contrasting"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -717,6 +762,9 @@
       "cycle",
       "learning",
       "kaizen"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_pdca-pdsa"
     ],
     "capability": {
       "discovered": true,
@@ -764,6 +812,9 @@
       "measure",
       "control"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_dmaic-six-sigma"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -809,6 +860,9 @@
       "sensemaking",
       "probe",
       "respond"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_cynefin-framework"
     ],
     "capability": {
       "discovered": true,
@@ -857,6 +911,9 @@
       "act",
       "tempo"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_ooda-loop"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -902,6 +959,9 @@
       "near miss",
       "expertise",
       "resilience"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_high-reliability-organization-hro-practices"
     ],
     "capability": {
       "discovered": true,
@@ -949,6 +1009,9 @@
       "authority gradient",
       "readback"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_crew-resource-management-crm"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -994,6 +1057,9 @@
       "memory aid",
       "gate",
       "verification"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_checklists-sops"
     ],
     "capability": {
       "discovered": true,
@@ -1041,6 +1107,9 @@
       "mitigation",
       "tripwire"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_pre-mortem"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1086,6 +1155,9 @@
       "learning",
       "doctrine",
       "gap"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_after-action-review-aar"
     ],
     "capability": {
       "discovered": true,
@@ -1133,6 +1205,9 @@
       "approval",
       "decision rights"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_raci-daci-rapid"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1178,6 +1253,9 @@
       "increment",
       "empiricism",
       "adaptation"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_scrum"
     ],
     "capability": {
       "discovered": true,
@@ -1225,6 +1303,9 @@
       "catchball",
       "deployment"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_hoshin-kanri"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1270,6 +1351,9 @@
       "handoff",
       "delay",
       "current state"
+    ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_value-stream-mapping"
     ],
     "capability": {
       "discovered": true,
@@ -1317,6 +1401,9 @@
       "intelligence",
       "control"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_viable-system-model-vsm"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1363,6 +1450,9 @@
       "recovery",
       "load"
     ],
+    "source_refs": [
+      "data/method_references.json#/gc_method_physiological-regulation-state-matching"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1394,6 +1484,16 @@
     "severity": "High",
     "looks_like": "Many tabs, many projects open, constant switching, feeling busy.",
     "replacement": "Kanban WIP limits + deep/shallow batching + explicit interruption capture.",
+    "domain": "Cognition",
+    "tags": [
+      "context switching",
+      "unfinished work",
+      "interruptions",
+      "WIP"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_multitasking-as-productivity"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1425,6 +1525,16 @@
     "severity": "High",
     "looks_like": "More hours, less recovery, no constraint analysis, output through exhaustion.",
     "replacement": "TOC + workload realism + state-matching + recovery as a system requirement.",
+    "domain": "Physiology",
+    "tags": [
+      "workload",
+      "recovery",
+      "overtime",
+      "capacity"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_hustle-culture"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1456,6 +1566,15 @@
     "severity": "Medium",
     "looks_like": "Email cleanup becomes the day’s achievement.",
     "replacement": "Inbox triage windows + next-action extraction + delete/defer rules.",
+    "domain": "Execution",
+    "tags": [
+      "email",
+      "inbox triage",
+      "next actions"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_inbox-zero-as-identity"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1487,6 +1606,16 @@
     "severity": "Medium",
     "looks_like": "Every task forced into 25-minute intervals.",
     "replacement": "Use short timers for activation; use longer protected blocks once engaged.",
+    "domain": "Time",
+    "tags": [
+      "timer",
+      "focus",
+      "interruptions",
+      "deep work"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_pomodoro-absolutism"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1518,6 +1647,15 @@
     "severity": "Medium",
     "looks_like": "Beautiful dashboards, notebooks, boards, templates, and color systems with little completed output.",
     "replacement": "One-board execution surface + weekly output review + archive unused views.",
+    "domain": "Execution",
+    "tags": [
+      "planning",
+      "dashboards",
+      "throughput"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_aesthetic-planning"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1549,6 +1687,15 @@
     "severity": "Medium",
     "looks_like": "Clear measurable goals that do not matter.",
     "replacement": "Constraint scan + outcome validation + SMART only after relevance is proven.",
+    "domain": "Strategy",
+    "tags": [
+      "SMART goals",
+      "target selection",
+      "relevance"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_smart-goals-without-strategy"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1580,6 +1727,15 @@
     "severity": "High",
     "looks_like": "Metrics move, strategy does not; teams report green while value stagnates.",
     "replacement": "Key results that would force a change in plan if off track.",
+    "domain": "Strategy",
+    "tags": [
+      "OKRs",
+      "vanity metrics",
+      "outcomes"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_okr-vanity-metrics"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1611,6 +1767,16 @@
     "severity": "High",
     "looks_like": "Standups, sprints, retros, and velocity with no real adaptation authority.",
     "replacement": "Scrum only where teams can inspect and adapt; otherwise Kanban/service-flow may fit better.",
+    "domain": "Delivery",
+    "tags": [
+      "Scrum",
+      "retrospectives",
+      "adaptation",
+      "decision rights"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_scrum-theater"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1642,6 +1808,15 @@
     "severity": "Low",
     "looks_like": "Meetings moved elsewhere; dependencies pile up; urgent pings increase.",
     "replacement": "Meeting taxonomy: decide, coordinate, inform, review; delete or redesign each class.",
+    "domain": "Time",
+    "tags": [
+      "meetings",
+      "coordination",
+      "dependencies"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_no-meeting-day-as-blanket-fix"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1673,6 +1848,15 @@
     "severity": "Medium",
     "looks_like": "Tracking sleep, steps, mood, calories, focus, and time without changing behavior.",
     "replacement": "For each metric, define a threshold, decision, and review cadence.",
+    "domain": "Feedback",
+    "tags": [
+      "self-tracking",
+      "thresholds",
+      "decisions"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_quantified-self-without-decisions"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1704,6 +1888,15 @@
     "severity": "High",
     "looks_like": "Status reporting to a manager, little blocker removal.",
     "replacement": "Blocker-centered flow review: what is stuck, what decision is needed, who can remove it?",
+    "domain": "Governance",
+    "tags": [
+      "standup",
+      "status reporting",
+      "blockers"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_daily-standup-as-surveillance"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1735,6 +1928,15 @@
     "severity": "Medium",
     "looks_like": "Switching apps whenever motivation drops.",
     "replacement": "Freeze toolchain for 30 days; improve policies before switching platforms.",
+    "domain": "Execution",
+    "tags": [
+      "apps",
+      "tool switching",
+      "project clarity"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_tool-hopping"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1766,6 +1968,16 @@
     "severity": "High",
     "looks_like": "Everything is ranked, but nothing is removed.",
     "replacement": "Priority + WIP cap + explicit kill/defer list.",
+    "domain": "Prioritization",
+    "tags": [
+      "workload",
+      "capacity",
+      "WIP",
+      "defer"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_priority-lists-without-capacity"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1797,6 +2009,15 @@
     "severity": "High",
     "looks_like": "Scripts, agents, integrations, and dashboards built around unclear work.",
     "replacement": "Value stream map first; automate only stable, understood, low-ambiguity transitions.",
+    "domain": "Flow",
+    "tags": [
+      "automation",
+      "value stream",
+      "handoffs"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_automation-before-process-clarity"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,
@@ -1828,6 +2049,16 @@
     "severity": "High",
     "looks_like": "The individual is blamed for delays caused by workload, authority, staffing, or missing information.",
     "replacement": "Map authority, demand, capacity, and handoffs before prescribing habits.",
+    "domain": "Constraint",
+    "tags": [
+      "workload",
+      "staffing",
+      "authority",
+      "handoffs"
+    ],
+    "source_refs": [
+      "data/failure_references.json#/gc_antipattern_personal-discipline-framing-for-structural-failure"
+    ],
     "capability": {
       "discovered": true,
       "preservable": true,

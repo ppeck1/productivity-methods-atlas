@@ -22,6 +22,9 @@
     "metrics",
     "strategy"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_okrs"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

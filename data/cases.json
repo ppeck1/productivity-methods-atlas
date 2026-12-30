@@ -1,0 +1,1426 @@
+[
+  {
+    "id": "kanban-constraints",
+    "title": "When review is the bottleneck",
+    "summary": "Use Kanban and the Theory of Constraints to find out why a design team starts more work than it finishes.",
+    "model": "kanban-flow",
+    "methodIds": ["gc_method_kanban", "gc_method_theory-of-constraints-toc"],
+    "searchTerms": ["tasks never finish", "work keeps piling up", "review bottleneck", "work in progress", "WIP limit", "queue and throughput"],
+    "example": {
+      "setting": "A fictional design team receives two requests a day for six workdays. It can start up to three drafts a day. One review slot a day is available for drafts started on earlier days. By the end of day six, five older drafts are waiting for review.",
+      "decision": "Would limiting starts improve delivery, or should the team protect and increase review capacity?",
+      "steps": [
+        "Map the work from Ready through Drafting and Review to Done. Count both Drafting and Review as work in progress.",
+        "Identify review as the likely constraint. Keep the existing review slot available by bringing a complete draft and removing avoidable interruptions.",
+        "Keep one review slot per day and compare active-work limits of eight and three. Check the number finished, both time measures, and the queue waiting to start.",
+        "Keep the limit at three and try a second review slot. Check completions and the full queue again before deciding where to intervene next."
+      ],
+      "result": "In the 10-day model, reducing the active-work limit from eight to three cuts median start-to-finish time from three days to two. Both runs finish nine requests, and median arrival-to-finish time stays at three days. The second review slot at limit three lets all twelve requests finish inside the window. Test review capacity next, and watch upstream waiting.",
+      "limits": "The model uses fixed arrivals, equal-sized requests, first-in-first-out queues, and no interruptions or rework. New drafts use open slots before reviews free capacity that day. The results describe this fictional workflow and observation window."
+    },
+    "board": {
+      "day": 6,
+      "annotations": {
+        "waiting": "Arrived and waiting for an open slot. These requests are outside the work-in-progress limit.",
+        "drafting": "Started today. These requests occupy active slots and are eligible for review tomorrow.",
+        "review": "Started earlier and still need review. They occupy active slots, and the baseline can finish one per day.",
+        "finished": "Reviewed and finished by the end of this day. These requests have freed their active slots."
+      }
+    },
+    "fixture": {"days": 10, "arrivalDays": 6, "arrivalsPerDay": 2, "draftCapacity": 3},
+    "baseline": {"wipLimit": 8, "reviewCapacity": 1},
+    "preset": {"wipLimit": 3, "reviewCapacity": 1},
+    "controls": {
+      "wipLimit": {"label": "Active-work limit", "min": 1, "max": 8},
+      "reviewCapacity": {"label": "Daily review capacity", "min": 1, "max": 2}
+    },
+    "sources": [
+      {
+        "label": "The Kanban Guide · Flow Metrics",
+        "url": "https://kanbanguides.org/the-kanban-guide/2025.5/#flow-metrics",
+        "note": "Defines work in progress, throughput, and cycle time. The case also measures elapsed time from receipt to completion."
+      },
+      {
+        "label": "TOCICO · Introduction to the Theory of Constraints",
+        "url": "https://learningcenter.tocico.org/courses/Introduction-to-the-Theory-of-Constraints",
+        "note": "Explains the Five Focusing Steps behind identifying and protecting review, testing added capacity, and checking for the next constraint."
+      }
+    ]
+  },
+  {
+    "id": "time-blocking",
+    "title": "When every reply breaks focus",
+    "summary": "Use time blocking to compare replying as messages arrive with setting aside reply windows.",
+    "model": "time-blocking",
+    "methodIds": ["gc_method_time-blocking", "gc_method_deep-work"],
+    "searchTerms": ["batch replies", "batch messages", "notification interruptions", "focus time and response delays", "reply windows"],
+    "example": {
+      "setting": "You have two hours to draft a brief. Six routine messages arrive during that block, and each reply takes two minutes. You want time to write while keeping routine replies within 30 minutes.",
+      "decision": "Should you reply as each message comes in, or schedule reply windows that leave enough time for focused work?",
+      "steps": [
+        "Compare both plans on the same timeline, with the same messages and a starting assumption of four minutes to refocus after a reply period.",
+        "In the first plan, reply as soon as you are free. In the second, let routine messages wait for the next reply window, then clear that queue together.",
+        "Read the focus minutes and check that all six messages got replies. Compare the longest time from message arrival to a completed reply with the 30-minute target.",
+        "Try four reply windows, then set refocus time to zero. See which trade-offs come from the schedule and which come from the refocus assumption."
+      ],
+      "result": "At four minutes to refocus, replying right away leaves 84 minutes for the brief, with a median reply delay of 2 minutes. Two reply windows leave 100 focus minutes, with a median delay of 25 minutes and a longest delay of 36 minutes. Four windows keep all replies within 30 minutes and leave 92 focus minutes in this scenario.",
+      "limits": "The model uses fictional arrivals, equal reply durations, first-in-first-out replies, and a fixed refocus assumption you can change. It measures time available for the brief. Work quality, urgent messages, and outside interruptions are beyond this example."
+    },
+    "fixture": {
+      "minutes": 120,
+      "arrivals": [12, 24, 37, 61, 74, 88],
+      "replyMinutes": 2,
+      "schedules": [
+        {"id": "two", "label": "2 windows", "starts": [45, 95]},
+        {"id": "three", "label": "3 windows", "starts": [30, 60, 95]},
+        {"id": "four", "label": "4 windows", "starts": [25, 50, 75, 100]}
+      ]
+    },
+    "preset": {"resumptionMinutes": 4, "scheduleId": "two"},
+    "controls": {"resumptionMinutes": {"label": "Time to refocus", "min": 0, "max": 8}},
+    "sources": [
+      {
+        "label": "Cal Newport · The Importance of Planning Every Minute of Your Work Day",
+        "url": "https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/",
+        "note": "Describes assigning work to calendar blocks, including blocks set aside for reactive tasks."
+      },
+      {
+        "label": "Rubinstein, Meyer, and Evans · Executive Control of Cognitive Processes in Task Switching",
+        "url": "https://www.apa.org/pubs/journals/releases/xhp274763.pdf",
+        "note": "Reports switching costs in controlled classification and arithmetic tasks. The refocus minutes in the playground are scenario inputs."
+      }
+    ]
+  },
+  {
+    "id": "pdsa-rework",
+    "title": "Was it one good day or a lasting change?",
+    "summary": "Use Plan–Do–Study–Act and a run chart to see whether a review checklist is followed by a sustained drop in rework.",
+    "model": "pdsa-run-chart",
+    "methodIds": ["gc_method_pdca-pdsa", "gc_method_checklists-sops"],
+    "searchTerms": ["one day improvement", "sustained change", "rework rate", "process change", "baseline median"],
+    "example": {
+      "setting": "A fictional design team reviews 20 requests each workday. About four come back for rework. The team pilots a short checklist to catch missing acceptance criteria during the first review.",
+      "decision": "Is the first low-rework day enough to act on, or should the team collect more observations before expanding the checklist trial?",
+      "steps": [
+        "Plan. Predict that the checklist will lower the share of requests sent back. Record both the number sent back and the number reviewed each day.",
+        "Do. Try the checklist on the usual queue. Mark the first pilot day and keep the median from the twelve baseline days fixed.",
+        "Study. Start with one follow-up day, then reveal more. Look for six consecutive observations on the same side of the baseline median, skipping observations that land on it.",
+        "Act. Keep observing after a single good day. If a sustained signal appears, use it to plan the next small test and check review time for added workload."
+      ],
+      "result": "Both patterns start at 5% rework against a 20% baseline median. The one-day pattern returns to rates around the baseline. The sustained pattern reaches six consecutive observations below the median on follow-up day seven, with the point on the median on day four skipped.",
+      "limits": "All observations are simulated. This chart applies one run-chart rule to the follow-up period. In an actual pilot, check other changes, work mix, and review time before expanding the trial."
+    },
+    "fixture": {
+      "baseline": [
+        {"reviewed": 20, "reworked": 4}, {"reviewed": 20, "reworked": 5}, {"reviewed": 20, "reworked": 3},
+        {"reviewed": 20, "reworked": 4}, {"reviewed": 20, "reworked": 5}, {"reviewed": 20, "reworked": 4},
+        {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 5}, {"reviewed": 20, "reworked": 4},
+        {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 5}, {"reviewed": 20, "reworked": 4}
+      ],
+      "scenarios": [
+        {
+          "id": "one-day",
+          "label": "One-day improvement",
+          "observations": [
+            {"reviewed": 20, "reworked": 1}, {"reviewed": 20, "reworked": 4}, {"reviewed": 20, "reworked": 5},
+            {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 4}, {"reviewed": 20, "reworked": 5},
+            {"reviewed": 20, "reworked": 4}, {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 5},
+            {"reviewed": 20, "reworked": 4}
+          ]
+        },
+        {
+          "id": "sustained-change",
+          "label": "Sustained change",
+          "observations": [
+            {"reviewed": 20, "reworked": 1}, {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 2},
+            {"reviewed": 20, "reworked": 4}, {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 2},
+            {"reviewed": 20, "reworked": 3}, {"reviewed": 20, "reworked": 2}, {"reviewed": 20, "reworked": 3},
+            {"reviewed": 20, "reworked": 2}
+          ]
+        }
+      ],
+      "shiftLength": 6
+    },
+    "preset": {"followUpDays": 10},
+    "controls": {"followUpDays": {"label": "Follow-up days shown", "min": 1, "max": 10}},
+    "sources": [
+      {
+        "label": "Institute for Healthcare Improvement · Testing Changes",
+        "url": "https://www.ihi.org/library/model-for-improvement/testing-changes",
+        "note": "Describes small-scale Plan–Do–Study–Act tests and using the results to plan the next cycle."
+      },
+      {
+        "label": "Perla, Provost, and Murray · The run chart",
+        "url": "https://qi.elft.nhs.uk/wp-content/uploads/2025/09/perla_provost_murray-run-charts-analytical-tool.pdf#page=3",
+        "note": "Describes freezing the baseline median and testing for six or more consecutive observations on one side, with points on the median skipped."
+      }
+    ]
+  },
+  {
+    "id": "state-capacity",
+    "title": "When the afternoon plan no longer fits",
+    "summary": "Compare keeping the original plan with choosing a smaller deliverable that fits the time you have for demanding work.",
+    "model": "state-capacity",
+    "methodIds": ["gc_method_physiological-regulation-state-matching", "gc_method_time-blocking"],
+    "searchTerms": ["state matching", "energy keeps dropping", "low energy afternoon", "limited focus time", "focus capacity", "adjust work plan", "smaller deliverable"],
+    "example": {
+      "setting": "You have a two-hour afternoon work block. The full brief needs 75 minutes of demanding work, and the routine queue needs 60 minutes. That afternoon you estimate you have 45 minutes for demanding work. The team has agreed that a 30-minute decision summary will serve for today’s check-in, with the full brief to follow.",
+      "decision": "Keep working on the full brief, use the agreed summary, or defer the demanding work and give the team a revised plan?",
+      "steps": [
+        "Estimate how much time you can use for demanding work in the two-hour block. Keep it separate from the time available for routine work.",
+        "Check the work that must be finished. The full brief needs 75 minutes. A partial draft still leaves the team without an item it agreed to use at the check-in.",
+        "Use the decision summary when it fits and its scope has been agreed. If neither deliverable fits, tell the team what will move and agree on the next check-in.",
+        "Put routine work into the remaining block. Use the playground to compare the two plans at 45 minutes, at 75 minutes, and below 30 minutes."
+      ],
+      "result": "At 45 demanding minutes, the original plan leaves the full brief unfinished. The adjusted plan delivers the agreed decision summary in 30 minutes. Both fit the 60-minute routine queue. At 75 demanding minutes both plans can deliver the full brief, with 15 routine minutes still queued.",
+      "limits": "The available minutes and task durations are assumptions for planning this fictional afternoon. They do not estimate anyone’s health or predict work quality. A smaller deliverable depends on an agreed change in scope."
+    },
+    "fixture": {"workMinutes": 120, "fullMinutes": 75, "briefMinutes": 30, "routineMinutes": 60},
+    "preset": {"focusMinutes": 45},
+    "controls": {"focusMinutes": {"label": "Available time for demanding work", "min": 0, "max": 120, "step": 15}},
+    "sources": [
+      {
+        "label": "Cal Newport · The Importance of Planning Every Minute of Your Work Day",
+        "url": "https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/",
+        "note": "Explains assigning work to time blocks and revising those blocks as the day changes. The case uses its own planning assumptions."
+      }
+    ]
+  },
+  {
+    "id": "knowledge-handoff",
+    "title": "Recover the why behind a decision",
+    "summary": "Rebuild a decision from scattered notes and give the next person enough context to act.",
+    "methodIds": [
+      "gc_method_para-second-brain",
+      "gc_method_getting-things-done-gtd"
+    ],
+    "searchTerms": [
+      "knowledge",
+      "decision log",
+      "lost context",
+      "handoff",
+      "project notes",
+      "next action",
+      "PARA",
+      "GTD",
+      "lost decision context"
+    ],
+    "example": {
+      "setting": "A fictional library team is preparing a workshop signup page. When the project lead goes on leave, Jordan finds two drafts and a chat message that says “go with option B.” The drafts disagree about when the waitlist opens.",
+      "decision": "What does Jordan need to confirm before finishing the signup page?",
+      "steps": [
+        "Follow the April 8 approval thread to the planning notes it references. Check the version dates and confirm with the program coordinator that option B became the approved plan.",
+        "Record the approved rule in the active workshop project. Cap registration at 24 and open a waitlist when the 24th spot is taken. Capture the reason, the approval source, and the condition that would reopen the decision.",
+        "Put the next action on the work board and link back to the decision record. Jordan will test the 24th and 25th signups in the preview and post both results before Thursday’s review.",
+        "Ask the reviewer to find the rule and explain it from the project folder alone. Update the record if the reviewer has to ask where the rule came from."
+      ],
+      "result": "The 24th preview signup gets the last seat. The 25th sees the waitlist. The reviewer can verify the behavior against the recorded decision, and the project lead has a trail to follow when returning.",
+      "limits": "This fictional handoff uses an approval the team can confirm. If the approval trail is incomplete, mark the rule as pending and assign someone to confirm it before launch."
+    },
+    "artifact": {
+      "title": "Workshop signup decision record",
+      "fields": [
+        {
+          "label": "Decision",
+          "value": "Allow 24 registrations. Offer the waitlist after all 24 seats are taken."
+        },
+        {
+          "label": "Reason",
+          "value": "The current workshop layout fits 24 participants."
+        },
+        {
+          "label": "Approval",
+          "value": "Program coordinator, April 8 approval thread and linked planning notes."
+        },
+        {
+          "label": "Revisit when",
+          "value": "The coordinator confirms a different room layout or a second session."
+        },
+        {
+          "label": "Next action",
+          "value": "Jordan tests preview signups 24 and 25 and posts both results before Thursday’s review."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Tiago Forte’s PARA Method",
+        "url": "https://fortelabs.com/blog/para/",
+        "note": "The active project holds the decision and its supporting material where the next person looks for it."
+      },
+      {
+        "label": "Getting Things Done fundamentals",
+        "url": "https://gettingthingsdone.com/what-is-gtd/",
+        "note": "The clarify step turns an open item into a concrete next action."
+      }
+    ]
+  },
+  {
+    "id": "authority-routing",
+    "title": "When nobody knows who can approve",
+    "summary": "Use explicit decision roles to route a routine change, a scope increase, or a request whose approver is missing.",
+    "model": "authority-routing",
+    "methodIds": ["gc_method_raci-daci-rapid"],
+    "searchTerms": ["decision authority", "decisions stall", "who can approve", "approver unavailable", "decision rights", "approval chain", "DACI playground", "delegated backup"],
+    "example": {
+      "setting": "The delivery team is waiting for a change request. The project lead gathers input and keeps the request moving. In this team, the design lead owns routine layout decisions and has a delegated deputy. Scope increases belong to the project sponsor, with no deputy named in the current agreement.",
+      "decision": "Who can make the decision, and where should the project lead take it when nobody currently has authority to decide?",
+      "steps": [
+        "Write the precise decision before naming a role. A layout adjustment stays within the current scope. More deliverables or a larger budget move it to the sponsor’s decision route.",
+        "Name one approver and record any delegated backup. The driver gathers input from people with relevant expertise and gives the designated approver the decision brief.",
+        "If the approver is unavailable, use an authorized backup. When the route has no available authorized approver, put the decision on hold and ask the program owner to confirm who can decide.",
+        "Record the call, its owner, and the reason once it is made. Share it with the delivery team so they know what work can proceed."
+      ],
+      "result": "With the design lead away, the deputy can decide a routine layout change. With the sponsor away, a scope increase stays on hold while the program owner confirms a decision route. A request with no named approver also stays on hold.",
+      "limits": "The decision roles and delegation rules belong to this fictional team. Use the authority your own team has actually documented. Escalation asks for a route to a decision."
+    },
+    "fixture": {
+      "driver": "Project lead",
+      "escalation": "Program owner",
+      "informed": "Delivery team",
+      "decisionTypes": [
+        {"id": "routine", "label": "Routine layout change", "approver": "Design lead", "backup": "Deputy design lead"},
+        {"id": "scope", "label": "Scope increase", "approver": "Project sponsor", "backup": null},
+        {"id": "unassigned", "label": "Request with no named approver", "approver": null, "backup": null}
+      ]
+    },
+    "preset": {"decisionType": "routine", "approverAvailable": true},
+    "controls": {"decisionType": {"label": "Decision type"}, "approverAvailable": {"label": "Is the named approver available?"}},
+    "sources": [
+      {
+        "label": "Atlassian Team Playbook · DACI decision-making framework",
+        "url": "https://www.atlassian.com/team-playbook/plays/daci",
+        "note": "Explains the driver, single approver, contributors, and informed roles. Backup and escalation rules are specific to the case."
+      }
+    ]
+  },
+  {
+    "id": "safety-stop-check",
+    "title": "Stop the batch when the proof disagrees",
+    "summary": "Pause a routine handoff, verify the correction independently, and capture what nearly went wrong.",
+    "methodIds": [
+      "gc_method_high-reliability-organization-hro-practices",
+      "gc_method_crew-resource-management-crm",
+      "gc_method_checklists-sops"
+    ],
+    "searchTerms": [
+      "safety",
+      "stop the line",
+      "stop work",
+      "near miss",
+      "independent check",
+      "resume criteria",
+      "print proof",
+      "checklist",
+      "wrong date on a proof"
+    ],
+    "example": {
+      "setting": "A fictional print team is preparing 300 postcards for a community book fair. Asha checks the first proof and sees that it says Sunday. The approved event brief says Saturday. The batch is queued.",
+      "decision": "Who can pause the job, and what evidence does the team need before it releases the batch?",
+      "steps": [
+        "Asha marks the job on hold and tells the print lead that the proof says Sunday while the approved event brief says Saturday. The print lead repeats the discrepancy and confirms the hold. Any team member can pause a job when they see a mismatch.",
+        "The designer replaces the outdated file and produces a fresh proof. A reviewer who did not make the edit independently opens the approved brief and compares the date, time, and venue with the fresh proof.",
+        "The print lead releases the batch once the reviewer records all three fields as matching and the print queue points to the checked file. Any remaining mismatch keeps the hold in place.",
+        "Asha records the near miss. The team adds the approved proof revision to the job ticket so the next operator can tell which file the queue should use."
+      ],
+      "result": "The mismatch reaches one proof. The team catches it before any of the 300 postcards are printed or dispatched and adds a revision check to future releases.",
+      "limits": "The job size and outcome are fictional. This case illustrates a short release check for routine work."
+    },
+    "artifact": {
+      "title": "Print job near-miss record",
+      "fields": [
+        {
+          "label": "Observed mismatch",
+          "value": "Proof v2 said Sunday. The approved book fair brief said Saturday."
+        },
+        {
+          "label": "Immediate action",
+          "value": "Asha placed the job on hold. The print lead confirmed the hold."
+        },
+        {
+          "label": "Release evidence",
+          "value": "An independent reviewer matched the date, time, and venue against the approved brief. The print lead verified the queue pointed to proof v3."
+        },
+        {
+          "label": "Outcome",
+          "value": "One incorrect proof. Zero batch postcards printed before the hold."
+        },
+        {
+          "label": "Follow-up",
+          "value": "The print lead adds the approved proof revision to the job ticket before the next release."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Toyota Production System",
+        "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/",
+        "note": "Toyota’s explanation of jidoka shows how the person who sees a problem can halt work before it spreads."
+      },
+      {
+        "label": "AHRQ TeamSTEPPS check-back",
+        "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html",
+        "note": "The repeat-back example informs how the print lead confirms the discrepancy and the hold."
+      }
+    ]
+  },
+  {
+    "id": "value-stream-lean",
+    "title": "Where exhibit labels spend the day waiting",
+    "summary": "Trace a museum label from request to delivery and test whether smaller review batches shorten the wait.",
+    "methodIds": [
+      "gc_method_value-stream-mapping",
+      "gc_method_lean-toyota-production-system"
+    ],
+    "searchTerms": [
+      "value stream map",
+      "value stream mapping",
+      "VSM",
+      "lead time",
+      "touch time",
+      "waiting time",
+      "map a handoff",
+      "review queue",
+      "lean workflow"
+    ],
+    "example": {
+      "setting": "A fictional museum takes most of a staffed workday to send a print-ready exhibit label. Editors suspect the wording takes too long. The production lead traces single-label jobs from ticket receipt to delivery, including time spent waiting for missing text and approval.",
+      "decision": "Should the team shorten editing or change how requests reach review?",
+      "steps": [
+        "Follow six ordinary single-label requests. Record the staffed minutes for intake, editing, review, and sending. Separately record how long each request waits between those steps and how the next person knows it is ready.",
+        "Draw the current value stream. Editing takes 20 of the 40 hands-on minutes. The review queue takes 180 of the 260 waiting minutes, and ticket clarification accounts for another 60.",
+        "Sketch the future stream with the editors and reviewers. Use a shared ready-for-review list, require a source and exhibit owner on each ticket, and replace the two large review batches with shorter, staggered review windows. Keep the same proof check.",
+        "Try the changes on the next six comparable requests. Use the same start and end points and record reissued labels alongside the time breakdown."
+      ],
+      "result": "Mean lead time fell from 300 to 120 staffed minutes. Mean hands-on time held at 40 minutes, while mean waiting fell from 260 to 80. One label in each group needed reissuing. The team kept the new handoff for another week and monitored whether the smaller review windows interrupted reviewers’ other work.",
+      "limits": "These timings describe a fictional pilot with two small groups of requests. The team changed ticket intake and review cadence together, so the comparison cannot isolate the effect of either change. It applies to ordinary single-label requests during staffed hours."
+    },
+    "artifact": {
+      "title": "Value stream for single-label requests",
+      "fields": [
+        {
+          "label": "Scope",
+          "value": "Ticket received → intake → edit → review → send print-ready label."
+        },
+        {
+          "label": "Hands-on time",
+          "value": "Intake 5 + edit 20 + review 10 + send 5 = 40 mean staffed minutes in both groups."
+        },
+        {
+          "label": "Current state",
+          "value": "Clarification 60 + review queue 180 + send queue 20 = 260 waiting minutes. Total lead time 300 minutes."
+        },
+        {
+          "label": "Future-state trial",
+          "value": "Clarification 20 + review queue 40 + send queue 20 = 80 waiting minutes. Total lead time 120 minutes."
+        },
+        {
+          "label": "Quality check",
+          "value": "One reissued label out of six requests in each group. Track reviewer interruptions in the next trial."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Lean Enterprise Institute · Value Stream Mapping",
+        "url": "https://www.lean.org/lexicon-terms/value-stream-mapping/",
+        "note": "Explains mapping actual and target process and information flows, and defines end-to-end lead time."
+      },
+      {
+        "label": "Toyota · Toyota Production System",
+        "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/",
+        "note": "Describes reducing waste and lead time while making abnormalities visible."
+      }
+    ],
+    "model": "value-stream",
+    "fixture": {
+      "adjustableStage": "review",
+      "stages": [
+        {
+          "id": "intake",
+          "label": "Intake",
+          "touchMinutes": 5,
+          "currentWaitMinutes": 0,
+          "proposedWaitMinutes": 0
+        },
+        {
+          "id": "edit",
+          "label": "Edit",
+          "waitLabel": "clarification wait",
+          "touchMinutes": 20,
+          "currentWaitMinutes": 60,
+          "proposedWaitMinutes": 20
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "touchMinutes": 10,
+          "currentWaitMinutes": 180,
+          "proposedWaitMinutes": 40
+        },
+        {
+          "id": "send",
+          "label": "Send",
+          "touchMinutes": 5,
+          "currentWaitMinutes": 20,
+          "proposedWaitMinutes": 20
+        }
+      ]
+    },
+    "preset": {
+      "waitMinutes": 40
+    },
+    "controls": {
+      "waitMinutes": {
+        "label": "Proposed wait before review",
+        "min": 0,
+        "max": 260,
+        "step": 10
+      }
+    }
+  },
+  {
+    "id": "scrum-feedback",
+    "title": "When a sprint review changes the next sprint",
+    "summary": "Watch members use an equipment booking increment, then adjust the backlog and use the Daily Scrum to clear a blocker.",
+    "methodIds": [
+      "gc_method_scrum"
+    ],
+    "searchTerms": [
+      "scrum sprint review",
+      "sprint retrospective",
+      "daily standup",
+      "daily scrum blocker",
+      "scrum theater",
+      "product backlog order",
+      "inspect and adapt"
+    ],
+    "example": {
+      "setting": "A fictional equipment co-op wants members to start a reservation without calling the desk. A two-week Sprint delivers a tested flow for choosing an open pickup window and submitting a request. The planned next item is a visual refresh of the confirmation screen.",
+      "decision": "What should the team change after members use the booking flow, and what is actually blocking the change?",
+      "steps": [
+        "At the Sprint Review, watch five members use the working increment and ask them what they think happens next. All five submit a request. Only two can explain that the desk still needs to approve it.",
+        "Use the observation to reorder the Product Backlog. The Product Owner puts a clear pending status and next step ahead of the visual refresh. At the Retrospective, the team also agrees to bring realistic approval states into test sessions before the Review.",
+        "In the next Sprint, replace a Daily Scrum round of individual status reports with an inspection of progress toward the Sprint Goal. When a missing sample message stalls the copy, the Developers agree to pair with the desk coordinator that morning and update their plan for the day.",
+        "At the next Sprint Review, ask five different members to submit a request and explain the next step unprompted."
+      ],
+      "result": "Four of the five new participants recognize that the request is pending and say the desk will confirm it. The Product Owner keeps the clearer status and records the remaining misunderstanding for the next round of feedback.",
+      "limits": "The participant counts are illustrative. These short sessions help the team choose what to inspect next and do not establish a population-wide completion rate."
+    },
+    "artifact": {
+      "title": "Sprint inspection and adaptation record",
+      "fields": [
+        {
+          "label": "Product Goal",
+          "value": "Members can start an equipment reservation without calling the desk."
+        },
+        {
+          "label": "Sprint Review observation",
+          "value": "5 of 5 submitted. 2 of 5 understood that desk approval was pending."
+        },
+        {
+          "label": "Adaptations",
+          "value": "Move status clarity above visual polish. Bring real approval states into tests and use the Daily Scrum to coordinate clearing blockers."
+        },
+        {
+          "label": "Next Review",
+          "value": "4 of 5 new participants described the pending status and next step without prompting."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Ken Schwaber and Jeff Sutherland · The Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html",
+        "note": "Defines the distinct purposes of the Sprint Review, Sprint Retrospective, and Daily Scrum, including inspecting progress and adapting the work."
+      }
+    ]
+  },
+  {
+    "id": "eisenhower-smart",
+    "title": "When ten new help articles would miss the problem",
+    "summary": "Choose which requests deserve today’s time, then turn a mobile signup problem into a goal with a testable outcome.",
+    "methodIds": [
+      "gc_method_eisenhower-matrix",
+      "gc_method_smart-goals"
+    ],
+    "searchTerms": [
+      "eisenhower matrix",
+      "urgent vs important",
+      "SMART goal",
+      "smart goals without strategy",
+      "change a vanity target",
+      "prioritize requests",
+      "defer low priority work"
+    ],
+    "example": {
+      "setting": "A fictional volunteer center plans to publish ten help articles by Friday after a drop in orientation signups. In a mobile walkthrough, five of ten trial users reach confirmation unaided. The other five get stuck when the date picker covers Continue. The coordinator also has a delivery confirmation and a banner refresh on the list.",
+      "decision": "Which requests use the two hours available today, and what outcome should guide the rest of the week?",
+      "steps": [
+        "Set the priority before rewriting the goal. Review the failed signups with staff and use getting applicants through the form as the outcome. Drop the ten-article target because the observed obstacle is in the form.",
+        "Sort the requests by urgency and contribution to that outcome. Publish a temporary staffed signup route today before invitations go out. Book Wednesday’s two-hour development block for the date-picker fix. With their agreement, delegate the afternoon delivery confirmation to the volunteer coordinator. Drop the banner refresh.",
+        "Write the replacement goal with an owner, a Friday deadline, and a test the team can run. The web lead will make it possible for at least nine of ten new mobile trial users to reach confirmation unaided across two common viewports.",
+        "Run the same task with new trial users and record the failed attempt so the next decision has a concrete starting point."
+      ],
+      "result": "The team publishes the temporary route on time. After the fix, nine of ten new trial users complete signup unaided. One person misses the confirmation message, so the team records that behavior as its next test and retains the staffed option.",
+      "limits": "The goal measures successful completion in a small fictional trial. The team would need to follow real completed signups and accessibility feedback before judging the effect on orientation attendance."
+    },
+    "artifact": {
+      "title": "Priority decisions and revised signup goal",
+      "fields": [
+        {
+          "label": "Do today",
+          "value": "Publish a staffed signup option before invitations go out."
+        },
+        {
+          "label": "Schedule",
+          "value": "Reserve Wednesday’s two-hour development block to fix the mobile date picker."
+        },
+        {
+          "label": "Delegate and drop",
+          "value": "Volunteer coordinator confirms the delivery. Remove the banner refresh from this week’s plan."
+        },
+        {
+          "label": "Revised SMART goal",
+          "value": "Web lead owns a Friday target of 9 of 10 unaided confirmations among new trial users on two common mobile viewports. Baseline 5 of 10. Trial 9 of 10."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "FranklinCovey · Habit 3 and the Time Matrix",
+        "url": "https://www.franklincovey.com/courses/the-7-habits/habit-3/",
+        "note": "Explains sorting work by urgency and importance and protecting time for important work."
+      },
+      {
+        "label": "George T. Doran · There’s a S.M.A.R.T. way to write management’s goals and objectives",
+        "url": "https://www.decisionskills.com/uploads/5/1/6/0/5160560/doran_1981_s.m.a.r.t-way-management-review.pdf#page=2",
+        "note": "The original article describes writing a specific, measurable, assignable, realistic, time-related objective."
+      }
+    ],
+    "model": "eisenhower-smart",
+    "fixture": {
+      "capacityMinutes": 120,
+      "tasks": [
+        {
+          "id": "staffed",
+          "label": "Publish a staffed signup option",
+          "context": "Invitations go out this afternoon. A staffed route gives mobile applicants a way to register today.",
+          "todayMinutes": 75,
+          "expected": "do",
+          "reason": "Publish the temporary route before the invitations. It gives applicants a way to register while the form is being fixed."
+        },
+        {
+          "id": "date-picker",
+          "label": "Fix the mobile date picker",
+          "context": "The picker covers Continue on some phones. The web lead has a separate development block on Wednesday.",
+          "todayMinutes": 120,
+          "expected": "schedule",
+          "reason": "Book Wednesday’s two-hour development block with the web lead. Today’s staffed route gives the team time to address the problem in the form."
+        },
+        {
+          "id": "delivery",
+          "label": "Confirm the delivery",
+          "context": "The supplier needs an answer this afternoon. The volunteer coordinator is available if they agree to take it.",
+          "todayMinutes": 30,
+          "expected": "delegate",
+          "reason": "Confirm the handoff and deadline with the volunteer coordinator so the supplier still gets an answer today."
+        },
+        {
+          "id": "banner",
+          "label": "Refresh the banner",
+          "context": "The current banner is accurate. Updating it leaves the signup steps unchanged.",
+          "todayMinutes": 45,
+          "expected": "drop",
+          "reason": "Take this off the week’s list. The problem that stopped trial users is in the form."
+        }
+      ],
+      "goals": [
+        {
+          "id": "articles",
+          "label": "Ten new help articles published by Friday",
+          "reason": "An article count tells the team what it published. It leaves open whether someone can get past the date picker and finish signup."
+        },
+        {
+          "id": "unaided",
+          "label": "Nine of ten new mobile trial users complete signup unaided by Friday",
+          "reason": "The web lead can run the same signup task on two common mobile viewports and check whether applicants reach confirmation without help."
+        }
+      ],
+      "expectedGoal": "unaided",
+      "baseline": {
+        "completed": 5,
+        "total": 10
+      },
+      "trial": {
+        "completed": 9,
+        "total": 10
+      }
+    }
+  },
+  {
+    "id": "hoshin-okrs",
+    "title": "Turn a rehearsal goal into a plan the venues can run",
+    "summary": "Use catchball to negotiate scope and staffing, then use key results to decide when the notification plan needs to change.",
+    "methodIds": [
+      "gc_method_hoshin-kanri",
+      "gc_method_okrs"
+    ],
+    "searchTerms": [
+      "hoshin kanri",
+      "catchball",
+      "strategy deployment",
+      "OKR key results",
+      "outcome vs output metrics",
+      "cross team alignment",
+      "make a goal measurable"
+    ],
+    "example": {
+      "setting": "A fictional community theatre group wants fewer performers to arrive at the wrong venue after a room change. Leadership proposes confirming every change two hours before rehearsal. Venue leads explain that some room changes are only known an hour ahead. Stage managers can cover two venues with a shared duty shift and a small text-message budget.",
+      "decision": "What pilot can the teams and leadership jointly commit to, and what evidence would justify changing it?",
+      "steps": [
+        "Start catchball with a direction the teams share. Venue leads bring recent change records, stage managers propose a duty rota and alternate contact channel, and leadership agrees to fund an eight-week pilot at two venues. Write down which commitments each group owns.",
+        "Set an objective to get cast members to the correct room on change days. Among the next 20 rehearsals with last-minute room changes at those venues, aim for at least 17 where nine in ten cast acknowledge before start, and at most two with any wrong-venue arrival. The previous 20 had results of 12 and six, respectively.",
+        "Agree on a review after the first ten eligible rehearsals. If fewer than eight reach the acknowledgment threshold, activate the agreed text-message backup for cast members who have opted in and have not acknowledged through the first channel.",
+        "At the review, seven of ten meet the acknowledgment threshold. Use the backup channel for the rest of the pilot. Review both key results and what the duty rota costs before deciding whether to expand."
+      ],
+      "result": "Across the full pilot, 17 of 20 rehearsals meet the acknowledgment threshold and two have a wrong-venue arrival. Leadership and venue leads keep the arrangement at the pilot venues for another cycle and ask the other venues to propose feasible coverage before expanding.",
+      "limits": "The fictional counts cover rehearsals with room changes, so the review uses the same population for both measures. The small comparison guides the next trial and does not isolate the effect of the backup channel."
+    },
+    "artifact": {
+      "title": "Negotiated pilot and outcome checks",
+      "fields": [
+        {
+          "label": "Direction",
+          "value": "Prevent avoidable wrong-venue arrivals on room-change days."
+        },
+        {
+          "label": "Catchball agreement",
+          "value": "Two venues for eight weeks. Venue leads own alerts, stage managers cover the duty shift, and leadership funds backup messaging."
+        },
+        {
+          "label": "Key results",
+          "value": "Acknowledgment threshold at 12 of 20 before, target 17 of 20, observed 17 of 20. Any wrong-venue arrival at 6 of 20 before, target at most 2 of 20, observed 2 of 20."
+        },
+        {
+          "label": "Decision rule",
+          "value": "Fewer than 8 of the first 10 at the acknowledgment threshold triggers the backup. At 7 of 10, the team used it."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Swiss Association for Quality · Hoshin Kanri (Policy Deployment)",
+        "url": "https://www.saq.ch/en/toolbox/h/hoshin-kanri-policy-deployment",
+        "note": "Describes catchball as back-and-forth dialogue between leadership and teams in strategy deployment."
+      },
+      {
+        "label": "What Matters · What is a Key Result?",
+        "url": "https://www.whatmatters.com/okrs-explained/what-is-a-key-result",
+        "note": "Explains measurable key results as evidence of progress toward an objective and uses them to choose priorities."
+      }
+    ]
+  },
+  {
+    "id": "pomodoro-if-then",
+    "title": "Get the first draft moving",
+    "summary": "Turn a predictable morning cue into a short work session with a visible finish line.",
+    "methodIds": [
+      "gc_method_pomodoro-technique",
+      "gc_method_implementation-intentions"
+    ],
+    "searchTerms": [
+      "I keep putting off a draft",
+      "trouble getting started",
+      "starting ritual",
+      "focus timer",
+      "Pomodoro",
+      "if-then plan",
+      "implementation intention",
+      "procrastination"
+    ],
+    "example": {
+      "setting": "Elena owes the exhibits team a handoff draft. On Monday and Tuesday she finished the morning check-in, opened routine messages, and did not begin the draft until after lunch. She has half an hour free after Wednesday’s check-in and already has the notes she needs.",
+      "decision": "What should Elena do when the check-in ends, and what output will tell her the session helped?",
+      "steps": [
+        "Set a small finish line before the check-in. Write the first three handoff steps and give each a named owner. Leave polish and formatting for later.",
+        "Make the start cue specific. When the morning check-in ends, open the handoff draft and type the first step before opening routine messages.",
+        "Start a 25-minute timer once the draft opens. Capture unrelated ideas on a note and return to the draft. Keep the team’s agreed urgent contact channel available.",
+        "At the bell, check the draft against the finish line. If a step is missing an owner, leave a restart note. Take a five-minute break and decide whether the rest needs another session."
+      ],
+      "result": "Elena starts at 9:07, two minutes after the check-in. At 9:32 the draft has three steps with named owners and a note about one date she still needs to confirm. She sends it for review after the break.",
+      "limits": "This is one fictional session. Check the time from the cue to the first edit and the output at the bell across a few comparable sessions. If urgent requests repeatedly interrupt the interval, agree on coverage or pick a different time."
+    },
+    "artifact": {
+      "title": "First-session record",
+      "fields": [
+        {
+          "label": "Cue and response",
+          "value": "When check-in ends, open the handoff draft and type its first step."
+        },
+        {
+          "label": "Time box",
+          "value": "9:07–9:32 work session, then five minutes away from the draft."
+        },
+        {
+          "label": "Definition of done",
+          "value": "Three handoff steps, each with a named owner."
+        },
+        {
+          "label": "Observed outcome",
+          "value": "First edit two minutes after check-in. Three named steps ready for review at the bell."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Francesco Cirillo · The Pomodoro Technique Book",
+        "url": "https://www.pomodorotechnique.com/book/",
+        "note": "Describes using timed work intervals and breaks, tracking distractions, and reviewing what happened."
+      },
+      {
+        "label": "Peter Gollwitzer · Implementation intentions",
+        "url": "https://socmot.uni-konstanz.de/publications/implementation-intentions-strong-effects-simple-plans.html",
+        "note": "Explains linking a specific situational cue to a chosen action in advance."
+      }
+    ]
+  },
+  {
+    "id": "woop-follow-through",
+    "title": "Ask for feedback while there is time to act",
+    "summary": "Use Wish, Outcome, Obstacle, and Plan to act when the urge to polish a draft gets in the way.",
+    "methodIds": [
+      "gc_method_woop-mental-contrasting"
+    ],
+    "searchTerms": [
+      "ask for feedback earlier",
+      "keep polishing before asking",
+      "waiting until it feels ready",
+      "WOOP",
+      "mental contrasting",
+      "inner obstacle",
+      "perfectionism",
+      "follow through"
+    ],
+    "example": {
+      "setting": "Marcus has a workable staffing proposal for a community workshop. He needs a facilitator’s view on the room setup before booking closes on Friday. He often delays sharing drafts because he worries that an unfinished page will make him look unprepared.",
+      "decision": "Can Marcus get a useful review in time by planning for the moment he feels tempted to polish the draft again?",
+      "steps": [
+        "Choose a wish Marcus can act on. Ask the facilitator by Wednesday noon whether either room layout needs a second person on the floor.",
+        "Picture the best outcome. A clear answer arrives before booking closes, so Marcus can reserve the layout the team can actually staff.",
+        "Mentally rehearse the obstacle. His hand goes to the formatting menu and he thinks the proposal looks too rough to share. Focus on the urge to polish before asking.",
+        "Pair that moment with a response. If he starts polishing again before asking, send the current version marked ‘working draft’ with the staffing question and Thursday noon reply deadline."
+      ],
+      "result": "On Wednesday morning Marcus catches himself reformatting the table and sends the marked draft at 10:40. The facilitator replies Thursday that the two-room layout needs another person. Marcus records the answer and reserves the single-room layout before the cutoff.",
+      "limits": "The send time and reply are fictional. The plan covers the request Marcus controls. If the facilitator cannot reply in time, use the existing booking decision process."
+    },
+    "artifact": {
+      "title": "WOOP card for an early review",
+      "fields": [
+        {
+          "label": "Wish",
+          "value": "Ask for staffing feedback by Wednesday noon."
+        },
+        {
+          "label": "Outcome",
+          "value": "Choose a room layout the team can support before Friday’s booking cutoff."
+        },
+        {
+          "label": "Obstacle",
+          "value": "I worry an unfinished draft will make me look unprepared, so I polish it again."
+        },
+        {
+          "label": "Plan",
+          "value": "If I start polishing before making the request, send the marked working draft with one staffing question and a reply deadline."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "WOOP my life · Practice",
+        "url": "https://woopmylife.org/en/practice",
+        "note": "Guides the four steps and explains identifying an inner obstacle before forming a plan."
+      }
+    ]
+  },
+  {
+    "id": "zettelkasten-synthesis",
+    "title": "Turn scattered observations into a recommendation",
+    "summary": "Connect evidence notes, keep an exception in view, and produce a decision brief another person can check.",
+    "methodIds": [
+      "gc_method_zettelkasten"
+    ],
+    "searchTerms": [
+      "turn notes into writing",
+      "too many notes",
+      "linked notes",
+      "Zettelkasten",
+      "slip box",
+      "synthesis",
+      "decision brief",
+      "trace a claim"
+    ],
+    "example": {
+      "setting": "A public market plans to rewrite its vendor renewal guide. Priya has interview notes, a support log, and an old guide. The team can pilot one change and needs a recommendation with enough evidence to see where it applies.",
+      "decision": "Should the first pilot simplify the whole guide or put renewal deadlines and fee exceptions closer to the renewal step?",
+      "steps": [
+        "Make one note per claim in your own words. Note V-12 records that seven of ten recent support tickets ask where to find the renewal deadline. Attach the ticket IDs and review dates.",
+        "Write note V-16 for the observed layout. In the old guide, the renewal instruction and exact deadline sit on different pages. Link V-12 to V-16 and name the relationship as a possible explanation.",
+        "Keep a different need in view. Note V-19 records that seasonal vendors also need the fee exception stated. Link it to the draft recommendation as a condition the redesign must preserve.",
+        "Write one short recommendation with links back to V-12, V-16, and V-19. Ask a colleague to verify the ticket count, the old layout, and the exception before the team approves a pilot."
+      ],
+      "result": "The colleague verifies the seven deadline questions, locates the scattered instructions, and confirms that the seasonal exception has supporting interview notes. The team pilots a revised renewal step that includes the deadline and points to the fee exception. They record deadline questions per renewal as the next check.",
+      "limits": "The notes and counts are fictional. Support tickets show what people asked about and provide a reason to test the change. Recheck the volume and mix of renewals during the pilot before expanding the redesign."
+    },
+    "artifact": {
+      "title": "Traceable synthesis",
+      "fields": [
+        {
+          "label": "V-12 · Support log",
+          "value": "Seven of ten recent tickets ask where to find the deadline. The note lists the ticket IDs and review dates."
+        },
+        {
+          "label": "V-16 · Guide review",
+          "value": "The action and deadline sit on separate pages. Explains a possible source of the questions in V-12."
+        },
+        {
+          "label": "V-19 · Interview note",
+          "value": "Seasonal vendors need a fee exception. Qualifies how the renewal section can be shortened."
+        },
+        {
+          "label": "Decision brief",
+          "value": "Pilot the deadline beside the renewal step and preserve a clear pointer to the fee exception. Check deadline questions per renewal."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Niklas Luhmann · Kommunikation mit Zettelkästen",
+        "url": "https://ckrybus.com/static/papers/luhmann1981.pdf",
+        "note": "Luhmann’s essay describes references between slip-box entries and how those links can surface new combinations of ideas."
+      }
+    ],
+    "visual": {
+      "type": "evidence-map",
+      "title": "Trace the recommendation to its notes",
+      "notes": [
+        {
+          "id": "V-12",
+          "label": "Support log",
+          "role": "Symptom",
+          "text": "Seven of ten recent support tickets ask where to find the renewal deadline."
+        },
+        {
+          "id": "V-16",
+          "label": "Guide review",
+          "role": "Possible explanation",
+          "text": "The renewal step and its exact deadline appear on different pages."
+        },
+        {
+          "id": "V-19",
+          "label": "Vendor interview",
+          "role": "Exception to preserve",
+          "text": "Seasonal vendors need to know when the fee exception applies."
+        }
+      ],
+      "recommendation": "Put the deadline beside the renewal step and keep a clear link to the seasonal fee exception.",
+      "check": "Track deadline questions per renewal and recheck the mix of renewals during the pilot.",
+      "caption": "Each note gives a colleague a specific claim to verify before the team tests the revised guide."
+    }
+  },
+  {
+    "id": "cognitive-load-redesign",
+    "title": "Put the instructions where the mistake happens",
+    "summary": "Redesign a first-shift training guide around an annotated example and check how beginners handle a fresh task.",
+    "methodIds": [
+      "gc_method_cognitive-load-theory"
+    ],
+    "searchTerms": [
+      "instructions are hard to follow",
+      "training new volunteers",
+      "people miss a form field",
+      "cognitive load",
+      "split attention",
+      "job aid",
+      "onboarding instructions",
+      "reduce mental load"
+    ],
+    "example": {
+      "setting": "New volunteers at an arts center enter equipment loans in a practice ledger. The desk guide puts the sample form on one page and the loan rules on another. Two of four volunteers enter both the correct return date and the confirmation code without prompting. The other two miss one of those fields while switching between pages.",
+      "decision": "Can a one-page worked example reduce the need to remember a rule while looking for the field where it applies?",
+      "steps": [
+        "Watch one practice entry from start to finish. Mark each point where a volunteer must keep a rule in mind while hunting for the matching input.",
+        "Place the return-date rule next to the due-date field and an annotated sample code next to the confirmation field. Keep the exception for overnight loans at the same point of use.",
+        "Demonstrate one complete entry with a practice loan. Ask the same volunteers to enter a different, equally structured loan with the redesigned guide available and no coaching.",
+        "Check both fields using the same scoring rule as before. Record the sequence, task versions, and any follow-up questions so the next trial can account for practice."
+      ],
+      "result": "All four volunteers enter both fields independently on the second practice loan, up from two of four on the first. The trainer keeps the one-page version for the next test and plans to alternate guide versions across new volunteers.",
+      "limits": "These counts illustrate a training check. The same four people saw the older guide first, so practice could explain some or all of the change. Accuracy also leaves open how much mental effort the task required."
+    },
+    "artifact": {
+      "title": "Loan-entry redesign check",
+      "fields": [
+        {
+          "label": "Before",
+          "value": "Blank form and separate rules page. Two of four volunteers entered both required fields correctly without prompting."
+        },
+        {
+          "label": "After",
+          "value": "Annotated form with due date, confirmation code, and overnight exception beside the fields. Four of four completed both correctly."
+        },
+        {
+          "label": "Scoring rule",
+          "value": "Count an entry only if both fields match the expected values for the practice loan and the trainer gives no prompts."
+        },
+        {
+          "label": "Next check",
+          "value": "Alternate guide versions for new volunteers. Use the same task difficulty and scoring rule."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Paul Chandler and John Sweller · Cognitive Load Theory and the Format of Instruction",
+        "url": "https://doi.org/10.1207/s1532690xci0804_2",
+        "note": "Reports experiments comparing materials that require readers to combine separate sources with materials that integrate related information."
+      },
+      {
+        "label": "Mark Ward and John Sweller · Structuring Effective Worked Examples",
+        "url": "https://doi.org/10.1207/s1532690xci0701_1",
+        "note": "Tests how the placement of related information within worked examples affects learning under particular conditions."
+      }
+    ],
+    "visual": {
+      "type": "form-comparison",
+      "title": "Compare the two practice guides",
+      "scenario": "A volunteer logs an approved overnight loan for a light stand. The loan starts Wednesday 15 July, the desk next opens Thursday 16 July, and the ticket is 047.",
+      "fields": [
+        {
+          "label": "Return date",
+          "example": "Thu 16 July",
+          "guidance": "Use the loan date for a same-day return. For an approved overnight loan, use the next day the desk is staffed."
+        },
+        {
+          "label": "Confirmation code",
+          "example": "LN-047",
+          "guidance": "Use LN- followed by the three-digit ticket number. Ticket 047 becomes LN-047."
+        }
+      ],
+      "scores": {
+        "before": 2,
+        "after": 4,
+        "total": 4
+      },
+      "caption": "In the fictional training check, the same four volunteers used the old guide first. Practice may explain some or all of the change. Both fields had to be correct without prompting."
+    }
+  },
+  {
+    "id": "premortem-after-action",
+    "title": "A workshop handout people can actually find",
+    "summary": "Anticipate a failed handoff, then review what participants actually experienced and revise the next session.",
+    "methodIds": [
+      "gc_method_pre-mortem",
+      "gc_method_after-action-review-aar"
+    ],
+    "searchTerms": [
+      "project premortem",
+      "imagine the plan failed",
+      "post event review",
+      "team debrief",
+      "what went wrong",
+      "lessons learned",
+      "workshop materials",
+      "pre-mortem and after action review",
+      "AAR"
+    ],
+    "example": {
+      "setting": "A library is running a 20-person workshop on writing a family history. The team expects everyone to find the blank story template within two minutes of arrival. The plan relies on a QR code projected during the introduction.",
+      "decision": "What should the team change before the workshop, and what should it keep or revise after seeing how people find the template?",
+      "steps": [
+        "Before the workshop, run a pre-mortem. Ask each volunteer to imagine that several people spent the first exercise looking for the template and write down a plausible cause. Compare notes before picking mitigations.",
+        "Volunteers flag unreliable Wi-Fi and the brief window when the QR code is visible. Print a stack of templates and assign a greeter to watch for anyone who needs one. Ask the greeter to tally whether each arrival finds a template within two minutes.",
+        "Run an after action review that afternoon. Compare the target with the tally, hear what the greeter and participants saw, and note what helped. The print copies covered access problems, but the volunteers had put them on the presenter’s desk, out of view of the entrance.",
+        "Keep the print option. Have the workshop lead move the stack and a sign to the entrance before the next session. Repeat the timing check and review early and late arrivals separately."
+      ],
+      "result": "All 20 participants eventually found a template. Sixteen found it within two minutes. All 15 early arrivals met the target, compared with 1 of 5 who arrived after the introduction. The team kept the paper fallback and assigned a specific change to the point where the delay occurred.",
+      "limits": "One fictional session shows how to use a prediction and an observation together. The timing differences suggest where to look. The next session is the first check of the new placement."
+    },
+    "artifact": {
+      "title": "Workshop handoff review",
+      "fields": [
+        {
+          "label": "Intended",
+          "value": "20 of 20 participants find a story template within two minutes of arrival."
+        },
+        {
+          "label": "Predicted",
+          "value": "Wi-Fi trouble or a missed QR slide. Bring print copies and assign a greeter."
+        },
+        {
+          "label": "Observed",
+          "value": "16 of 20 met the target. Four late arrivals took longer. The paper copies were near the presenter."
+        },
+        {
+          "label": "Next action",
+          "value": "The workshop lead places templates and a sign by the entrance before the next session. The greeter repeats the tally by arrival group."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Gary Klein · Performing a Project Premortem",
+        "url": "https://hbr.org/2007/09/performing-a-project-premortem",
+        "note": "Introduces assuming a project has already failed and working backward to surface plausible causes."
+      },
+      {
+        "label": "Salem-Schatz, Ordin and Mittman · Guide to the After Action Review (PDF)",
+        "url": "https://tobaccoeval.ucdavis.edu/sites/g/files/dgvnsk5301/files/inline-files/CEBMAGuide-to-the-after_action_review_CEBMA.ORG_.pdf",
+        "note": "Explains how to compare the plan with what happened and identify changes for the next project."
+      }
+    ]
+  },
+  {
+    "id": "dmaic-rework",
+    "title": "Where wrong details enter an event listing",
+    "summary": "Trace repeated corrections to their source, test a change, and give the process owner a rule for watching it.",
+    "methodIds": [
+      "gc_method_dmaic-six-sigma"
+    ],
+    "searchTerms": [
+      "DMAIC",
+      "six sigma",
+      "repeat corrections",
+      "root cause analysis",
+      "defect rate",
+      "old template keeps coming back",
+      "control plan",
+      "stratify defects",
+      "process rework"
+    ],
+    "example": {
+      "setting": "A community arts office publishes event listings from two intake routes. Reviewers keep returning drafts with old dates and room numbers. The lead is considering a second review pass, which would add work to every listing.",
+      "decision": "Where do the avoidable errors enter the process, and what change can the team maintain?",
+      "steps": [
+        "Define the defect as a listing returned at first review for any required correction. Count one defective listing even when several details are wrong. Measure 60 consecutive listings and record the intake route for each.",
+        "Analyze the two groups. Reviewers returned 18 of 30 drafts created from a copied archive listing and 3 of 30 drafts from the current brief. Trace 16 of the 18 archive-route returns to old dates or room numbers. Replay one example and watch the stale fields carry into the draft.",
+        "Improve the intake route by removing the archive shortcut and adding a blank date and room section to the current brief. Pilot the change on the next 60 listings. Count first-review returns using the same definition and compare median review time.",
+        "Create a control plan. The publishing lead checks each batch of 30 listings. If more than three are returned on first review, inspect the briefs and classify the defects by source before changing review staffing."
+      ],
+      "result": "First-review returns fell from 21 of 60 listings (35%) to 5 of 60 (8.3%). Median review time fell from 10 to 9 minutes. The team kept the new intake route for another month and assigned someone to act if returns rose again.",
+      "limits": "The counts and times are fictional. Consecutive batches can differ in difficulty and workload. Treat the change as a pilot observation and collect further batches before assessing process capability."
+    },
+    "artifact": {
+      "title": "Event listing control plan",
+      "fields": [
+        {
+          "label": "Defect definition",
+          "value": "A listing returned at first review for a required correction. Count it once."
+        },
+        {
+          "label": "Baseline by route",
+          "value": "Copied archive listing 18 of 30. Current brief 3 of 30. Overall 21 of 60."
+        },
+        {
+          "label": "Pilot",
+          "value": "Current brief only, with blank date and room fields. Five first-review returns in 60 listings. Median review time 9 minutes."
+        },
+        {
+          "label": "Response rule",
+          "value": "Publishing lead checks each batch of 30. More than three returns triggers an inspection of the briefing inputs and defect causes."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "ASQ · DMAIC Process",
+        "url": "https://asq.org/quality-resources/dmaic",
+        "note": "Describes the five phases for improving an existing process, including measurement, root-cause analysis, and a control plan."
+      }
+    ],
+    "visual": {
+      "type": "intake-breakdown",
+      "title": "Follow the returns back to intake",
+      "routes": [
+        {
+          "label": "Copied archive listing",
+          "returns": 18,
+          "total": 30
+        },
+        {
+          "label": "Current event brief",
+          "returns": 3,
+          "total": 30
+        }
+      ],
+      "staleReturns": 16,
+      "pilot": {
+        "label": "Pilot with current brief only",
+        "returns": 5,
+        "total": 60
+      },
+      "threshold": {
+        "returns": 3,
+        "total": 30
+      },
+      "caption": "All counts are fictional. Each listing returned for a required first-review correction is counted once. Both periods include 60 listings, and the pilot used a single intake route."
+    }
+  },
+  {
+    "id": "cynefin-ooda",
+    "title": "Test what draws people to a repair demonstration",
+    "summary": "Separate routine publishing from uncertain audience response, run two small probes, and use the feedback to choose the next one.",
+    "methodIds": [
+      "gc_method_cynefin-framework",
+      "gc_method_ooda-loop"
+    ],
+    "searchTerms": [
+      "Cynefin complexity",
+      "OODA loop",
+      "probe sense respond",
+      "safe to fail",
+      "plan falls apart",
+      "adapt to feedback",
+      "what actually interests people",
+      "small reversible test"
+    ],
+    "example": {
+      "setting": "Two library branches are promoting a volunteer repair demonstration. Staff can verify the date, room, and seating from their standard event checklist. Past invitations drew different responses at each branch, and staff are unsure whether people want to watch repairs or bring questions about their own objects.",
+      "decision": "Should the branches commit to one program description now, or try small invitations and adapt once they see how people interpret them?",
+      "steps": [
+        "Use Cynefin to separate the repeatable task from the uncertain one. Publish verified logistics using the existing checklist. Treat audience response as complex for now because local interests, wording, and assumptions about the event interact.",
+        "Run two reversible probes at the information desk. Offer one card about watching a repair and another about bringing a question. Alternate cards across 40 desk conversations, 20 per invitation. Note requests for event details and questions that reveal confusion. Stop after the 40 conversations, or earlier if anyone leaves an item for repair.",
+        "Use OODA to decide what to do next. Observe the tallies and desk notes. Orient by asking what readers thought each invitation meant. Decide to revise the question-led invitation so the demonstration format is explicit, then act by replacing the cards for the next set of conversations.",
+        "Keep observing after the change. If readers still expect a repair service, withdraw the question-led card and ask two volunteers to show people a short demonstration at the information desk instead."
+      ],
+      "result": "Four of 20 people asked for event details after seeing the watch-a-repair card, compared with 9 of 20 for the bring-a-question card. Three of those nine asked whether they could leave an object for repair, and staff clarified the format. The team kept the question-led idea for one more probe and made the demonstration format explicit before using it more widely.",
+      "limits": "These fictional desk counts describe interest and misunderstandings in a small convenience sample. Requests for information may never become attendance. The revised invitation needs its own check."
+    },
+    "artifact": {
+      "title": "Invitation probe log",
+      "fields": [
+        {
+          "label": "Context",
+          "value": "Routine logistics use the checklist. Audience response calls for small probes."
+        },
+        {
+          "label": "Boundary",
+          "value": "Two alternating invitations, 20 desk conversations per invitation. Keep room capacity and program format fixed. Stop early if anyone leaves an item for repair."
+        },
+        {
+          "label": "Signals",
+          "value": "Watch a repair drew 4 requests for details in 20 conversations. Bring a question drew 9 in 20, including three questions about leaving items for repair."
+        },
+        {
+          "label": "Next observation",
+          "value": "Test the revised question-led card. Watch whether it still attracts questions and whether anyone still expects to drop off an item."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Cynthia F. Kurtz and David J. Snowden · The New Dynamics of Strategy",
+        "url": "https://thecynefin.co/wp-content/uploads/2026/02/Sense-making-in-a-complex-and-complicated-world.pdf#page=7",
+        "note": "Distinguishes repeatable contexts from complex contexts and describes probing before settling on a response."
+      },
+      {
+        "label": "John R. Boyd · The Essence of Winning and Losing",
+        "url": "https://ooda.de/media/john_boyd_-_the_essence_of_winning_and_losing.pdf#page=4",
+        "note": "Boyd’s diagram connects observation, orientation, decisions, and actions through feedback. This case applies that loop to a civilian publishing choice."
+      }
+    ],
+    "model": "cynefin-ooda",
+    "fixture": {
+      "conversationsPerInvitation": 20,
+      "watchRequests": 4,
+      "questionRequests": 9,
+      "questionDropOffQuestions": 3
+    }
+  },
+  {
+    "id": "viable-system-escalation",
+    "title": "Keep equipment bookings local and resolve shared conflicts",
+    "summary": "Use the Viable System Model to separate local decisions, shared coordination, network-wide resource choices, planning, and policy.",
+    "methodIds": [
+      "gc_method_viable-system-model-vsm"
+    ],
+    "searchTerms": [
+      "viable system model",
+      "local autonomy",
+      "shared resource conflict",
+      "too much central approval",
+      "escalation boundaries",
+      "coordination versus control",
+      "systems one through five",
+      "Stafford Beer"
+    ],
+    "example": {
+      "setting": "Three library branches run their own public programs and occasionally share two portable projectors. The branches keep separate calendars, so overlapping requests surface late. The network coordinator starts approving every booking, including local requests the branches already know how to handle.",
+      "decision": "Which equipment decisions can return to the branches, and which functions still need to operate across the network?",
+      "steps": [
+        "Choose the library network as the system in focus. Treat the branch program teams as its operating units, or System 1. Keep routine scheduling and in-branch bookings with the teams closest to their programs.",
+        "Create a shared calendar and a same-day swap rule for coordination, or System 2. Give the network coordinator the resource decision, or System 3, when a swap fails by noon on the day before the booking. At that point the coordinator can assign the spare or arrange a rental.",
+        "Separate future planning and policy. The program lead looks ahead for renovation and seasonal booking spikes, which covers System 4. The network director sets the access criteria for competing programs and limits for rentals, which covers System 5.",
+        "Run the arrangement for the next 12 equipment requests. Record which the branches resolve, which take a shared resource decision, and how many have unresolved overlaps at the noon cutoff. Use the same cutoff to tally the previous 12 requests from the booking records. Revisit the coordination rule before bringing routine approvals back to the center."
+      ],
+      "result": "Under the old arrangement, 4 of 12 requests had unresolved overlaps at the cutoff. In the trial, 9 of 12 requests were resolved locally, 3 needed the network coordinator, and 1 remained unresolved at the cutoff. The coordinator arranged a rental for that one. The team retained local scheduling and asked the program lead to look ahead at the spring calendar.",
+      "limits": "This sketches five functions at one level of a fictional library network. In a fuller diagnosis, the branch teams would also examine their own operating and management functions. Comparable definitions make the two short tallies useful for discussion, and another cycle is needed to assess how well the arrangement holds."
+    },
+    "artifact": {
+      "title": "Library network function map",
+      "fields": [
+        {
+          "label": "System 1 · Local operations",
+          "value": "Each branch schedules its programs and books the equipment already at that branch."
+        },
+        {
+          "label": "System 2 · Coordination",
+          "value": "One shared calendar with visible holds and a swap rule for overlapping requests."
+        },
+        {
+          "label": "System 3 · Current resources",
+          "value": "If a swap fails by noon the day before a booking, the network coordinator assigns a spare or arranges a rental."
+        },
+        {
+          "label": "Systems 4 and 5 · Foresight and policy",
+          "value": "The program lead scans for coming demand and disruptions. The network director sets access criteria and rental limits."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Stafford Beer · The Viable System Model",
+        "url": "https://kybernetik.ch/dwn/Viable_System_Model.pdf",
+        "note": "Beer describes the five functions and how operating units can themselves be examined as viable systems at a nested level."
+      }
+    ]
+  },
+  {
+    "id": "inbox-next-action",
+    "title": "When a clean inbox still hides the work",
+    "summary": "Keep the tools you already have and make the next action visible before closing the inbox.",
+    "methodIds": [
+      "gc_method_getting-things-done-gtd",
+      "gc_method_para-second-brain"
+    ],
+    "searchTerms": [
+      "inbox zero",
+      "inbox clean but work still open",
+      "lost email tasks",
+      "switching productivity apps",
+      "open commitments",
+      "tool hopping"
+    ],
+    "example": {
+      "setting": "A neighborhood fair team has moved between two task apps in two months. The coordinator clears the shared inbox each afternoon, but a venue request for a revised floor plan is archived with no assigned action. Both lists have a task called “floor plan” and neither names the current file.",
+      "decision": "Move the work to another app, or make one existing list and project folder reliable enough for the next handoff?",
+      "steps": [
+        "Open both lists for a one-time reconciliation. Find the latest venue email and use it to identify the current floor plan and deadline.",
+        "Clarify the commitment as “Mara adds two access aisles to floor plan v3 and sends it to the venue by Thursday at noon.” Put it in the active work list before archiving the email.",
+        "Put the plan and venue request in the active fair project. Mark the older task list read-only and point it to the active list.",
+        "After sending, move the commitment to Waiting For with a named reviewer and follow-up time. Ask a teammate to locate the action, file, and due date from the project folder."
+      ],
+      "result": "The teammate finds the correct plan and submission deadline without opening the inbox or the old app. Mara sends the plan and records who will respond. The unresolved approval stays visible after the email is archived.",
+      "limits": "This fictional week tests one handoff. The shared list works for the team’s current permissions. If the venue request contains restricted material, use an approved workspace and store only the action where the team can see it."
+    },
+    "artifact": {
+      "title": "Floor plan commitment record",
+      "fields": [
+        {
+          "label": "Next action",
+          "value": "Add two access aisles to floor plan v3 and send it to the venue."
+        },
+        {
+          "label": "Owner and due",
+          "value": "Mara, Thursday at noon."
+        },
+        {
+          "label": "Working files",
+          "value": "Neighborhood Fair / Venue / Floor plan v3 and the latest venue request."
+        },
+        {
+          "label": "After sending",
+          "value": "Waiting for venue review. Follow up Friday at noon if the venue has not replied."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Getting Things Done · Five steps",
+        "url": "https://gettingthingsdone.com/what-is-gtd/",
+        "note": "Describes clarifying captured items and organizing the reminders needed to act on them."
+      },
+      {
+        "label": "Tiago Forte · The PARA Method",
+        "url": "https://fortelabs.com/blog/para/",
+        "note": "Explains using the active project as the home for material needed to finish the work."
+      }
+    ]
+  },
+  {
+    "id": "meeting-reset",
+    "title": "When a no-meeting day stalls approvals",
+    "summary": "Protect a work block and keep a clear route for a decision that cannot wait until tomorrow.",
+    "methodIds": [
+      "gc_method_time-blocking",
+      "gc_method_raci-daci-rapid"
+    ],
+    "searchTerms": [
+      "no meeting day",
+      "meeting free day blocks approval",
+      "async status updates",
+      "calendar full of meetings",
+      "protected focus time",
+      "approval window"
+    ],
+    "example": {
+      "setting": "A four-person museum shop team cancels all Wednesday meetings. The freed time lets staff prepare product listings, but a pricing choice misses its 1 p.m. publishing deadline because the buyer and approver had no agreed way to make the decision.",
+      "decision": "Which coordination needs a protected time slot, and which can move to a written update?",
+      "steps": [
+        "Look at the canceled meetings and name their outputs. Move the 30-minute round of status updates to the team’s project note.",
+        "Keep 9 to 11 a.m. for listing work. Set a 15-minute decision window at 11:30 a.m. for choices that must be made that day and have a short decision brief.",
+        "Name the buyer as driver and the shop lead as approver. The buyer supplies the options by 11:15 a.m. and records the decision and affected listings for the team.",
+        "Run the plan for one Wednesday. Check whether the focus block held and whether approvals were recorded by their publishing deadlines."
+      ],
+      "result": "The team reviews two pricing choices in a 12-minute window, records both before the deadline, and keeps the two-hour work block. The written update covers routine status, and the remaining three late-afternoon questions wait for the next day.",
+      "limits": "This fictional test covers one team and one day. The 15-minute window assumes the choices are ready to decide. If a decision needs more input, give the driver a deadline and route for deciding whether to delay publication."
+    },
+    "artifact": {
+      "title": "Wednesday coordination agreement",
+      "fields": [
+        {
+          "label": "Protected work",
+          "value": "9 to 11 a.m. for listing preparation."
+        },
+        {
+          "label": "Written status",
+          "value": "Owners post one short update in the project note before the end of the day."
+        },
+        {
+          "label": "Decisions due today",
+          "value": "Buyer prepares options by 11:15 a.m. Shop lead decides in the 11:30 to 11:45 a.m. window."
+        },
+        {
+          "label": "Publishing check",
+          "value": "The buyer records the decision and alerts affected owners before 1 p.m."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Atlassian Team Playbook · Think Before You Sync",
+        "url": "https://www.atlassian.com/team-playbook/plays/think-before-you-sync",
+        "note": "Distinguishes routine information sharing from decisions and urgent coordination when deciding whether to meet."
+      },
+      {
+        "label": "Atlassian Team Playbook · DACI",
+        "url": "https://www.atlassian.com/team-playbook/plays/daci",
+        "note": "Defines the roles that prepare, make, and communicate a decision."
+      },
+      {
+        "label": "Cal Newport · Planning Every Minute of Your Work Day",
+        "url": "https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/",
+        "note": "Explains planning work in blocks and revising the plan as work changes."
+      }
+    ]
+  }
+]

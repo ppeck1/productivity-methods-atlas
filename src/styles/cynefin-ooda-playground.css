@@ -1,0 +1,142 @@
+.cynefin-playground [hidden] {
+  display: none;
+}
+
+.cynefin-stage,
+.cynefin-choice-form {
+  display: grid;
+  gap: .75rem;
+}
+
+.cynefin-stage h5 {
+  width: fit-content;
+}
+
+.cynefin-stage .btn,
+.cynefin-reset {
+  min-height: 44px;
+  justify-self: start;
+}
+
+.cynefin-choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cynefin-choices legend {
+  margin-bottom: .45rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+.cynefin-option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem;
+}
+
+.cynefin-option {
+  display: flex;
+  min-height: 44px;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.cynefin-option:has(:checked) {
+  border-color: var(--pine);
+  background: var(--pine-mist);
+}
+
+.cynefin-option:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cynefin-choices:disabled .cynefin-option {
+  cursor: default;
+}
+
+.cynefin-option input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--pine-dark);
+}
+
+.cynefin-option-copy {
+  display: grid;
+  gap: .16rem;
+}
+
+.cynefin-option-copy span {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.cynefin-tally {
+  display: grid;
+  gap: .18rem;
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+
+.cynefin-tally > p:last-of-type {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.cynefin-tally-number {
+  color: var(--pine-dark);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cynefin-tally-bar {
+  height: .48rem;
+  margin-top: .25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.cynefin-tally-bar span {
+  display: block;
+  height: 100%;
+  background: var(--pine);
+}
+
+.cynefin-desk-note,
+.cynefin-team-outcome {
+  padding: .7rem .8rem;
+  border-inline-start: 3px solid var(--ochre);
+  background: var(--surface-soft);
+}
+
+.cynefin-team-outcome {
+  display: grid;
+  gap: .3rem;
+  border-inline-start-color: var(--pine);
+  background: var(--pine-mist);
+}
+
+.cynefin-choice-result {
+  color: var(--pine-dark);
+  font-weight: 750;
+}
+
+@media print {
+  .cynefin-playground {
+    display: none;
+  }
+}

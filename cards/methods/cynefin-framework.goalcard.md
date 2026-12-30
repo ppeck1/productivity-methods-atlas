@@ -22,6 +22,9 @@
     "probe",
     "respond"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_cynefin-framework"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

@@ -22,6 +22,9 @@
     "emergence",
     "synthesis"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_zettelkasten"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

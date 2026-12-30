@@ -1,0 +1,276 @@
+.case-visual {
+  container-type: inline-size;
+  display: grid;
+  min-width: 0;
+  gap: .8rem;
+  padding: clamp(.85rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  scroll-margin-top: .75rem;
+}
+
+.case-visual-title {
+  margin: 0;
+  color: var(--pine-dark);
+  font: 700 clamp(1.1rem, 2.4vw, 1.45rem)/1.18 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.case-visual h6 {
+  margin: 0;
+  color: var(--pine-dark);
+  font-size: .93rem;
+  line-height: 1.35;
+}
+
+.case-visual-figure {
+  display: grid;
+  gap: .8rem;
+  margin: 0;
+}
+
+.case-visual-caption,
+.case-visual-scenario {
+  max-width: 74ch;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.case-visual-caption { padding-top: .65rem; border-top: 1px solid var(--line); }
+
+.case-visual-loan-comparison,
+.case-visual-intake-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: .65rem;
+}
+
+.case-visual-loan-guide {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .65rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.case-visual-loan-guide[data-visual-version="after"] {
+  border-color: var(--pine);
+  background: var(--pine-mist);
+}
+
+.case-visual-guide-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem .5rem;
+}
+
+.case-visual-guide-score { color: var(--pine-dark); font-size: .82rem; }
+.case-visual-guide-score strong { font-size: .96rem; font-variant-numeric: tabular-nums; }
+
+.case-visual-loan-sheet {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.case-visual-rules-sheet { border-style: dashed; }
+
+.case-visual-sheet-heading,
+.case-visual-rate-label {
+  color: var(--pine-dark);
+  font-size: .84rem;
+  font-weight: 740;
+}
+
+.case-visual-fields,
+.case-visual-rules { display: grid; gap: .65rem; margin: .55rem 0 0; }
+.case-visual-fields dt,
+.case-visual-rules dt { color: var(--pine-dark); font-size: .81rem; font-weight: 650; }
+.case-visual-fields dd,
+.case-visual-rules dd { margin: 0; }
+.case-visual-rules dd { color: var(--muted); font-size: .82rem; }
+
+.case-visual-mock-input {
+  display: block;
+  margin-top: .2rem;
+  padding: .35rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-visual-loan-guide[data-visual-version="after"] .case-visual-mock-input {
+  border-color: var(--pine);
+  color: var(--pine-dark);
+  font-weight: 650;
+}
+
+.case-visual-field-note {
+  display: block;
+  margin-top: .3rem;
+  padding: .35rem .45rem;
+  border-left: 2px solid var(--pine);
+  background: var(--pine-mist);
+  font-size: .82rem;
+}
+
+.case-visual-intake-breakdown,
+.case-visual-intake-trial { display: grid; gap: .5rem; }
+
+.case-visual-rate {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .28rem;
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.case-visual-rate[data-visual-rate="pooled"] { background: var(--surface-soft); }
+.case-visual-rate[data-visual-rate="archive"] { border-color: var(--ochre); }
+.case-visual-rate-value { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.case-visual-rate-value strong { font-size: 1.03rem; }
+
+.case-visual-rate-meter {
+  height: .55rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface-soft);
+}
+
+.case-visual-rate-meter > span { display: block; height: 100%; background: var(--pine); }
+.case-visual-rate[data-visual-rate="archive"] .case-visual-rate-meter > span { background: var(--ochre); }
+
+.case-visual-intake-finding,
+.case-visual-intake-change { margin-top: .25rem; color: var(--muted); font-size: .82rem; }
+.case-visual-intake-finding { padding-left: .5rem; border-left: 2px solid var(--ochre); }
+
+.case-visual-intake-control {
+  padding: .7rem .8rem;
+  border-left: 2px solid var(--pine);
+  border-radius: 4px 9px 9px 4px;
+  background: var(--pine-mist);
+  font-size: .83rem;
+}
+
+.case-visual-evidence-notes {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-visual-evidence-notes li { display: flex; min-width: 0; flex-direction: column; }
+
+.case-visual-evidence-note {
+  flex: 1;
+  min-width: 0;
+  padding: .72rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .84rem;
+}
+
+.case-visual-note-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .38rem;
+  margin-bottom: .32rem;
+  color: var(--pine-dark);
+}
+
+.case-visual-note-id {
+  padding: .08rem .28rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-soft);
+  font-size: .74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-visual-evidence-role {
+  width: fit-content;
+  margin-left: .55rem;
+  padding: .22rem .46rem;
+  border-left: 2px solid var(--pine);
+  color: var(--pine-dark);
+  font-size: .79rem;
+  font-weight: 680;
+}
+
+.case-visual-evidence-decision {
+  padding: .75rem .85rem;
+  border: 1px solid var(--pine);
+  border-radius: 9px;
+  background: var(--pine-mist);
+  font-size: .87rem;
+}
+
+.case-visual-evidence-decision h6 { margin-bottom: .22rem; }
+.case-visual-evidence-check { margin-top: .4rem; padding-top: .38rem; border-top: 1px solid var(--line); }
+.case-visual-evidence-check strong { display: block; }
+
+@container (min-width: 34rem) {
+  .case-visual-intake-trial { grid-template-columns: 1fr 1fr; }
+  .case-visual-intake-trial h6 { grid-column: 1 / -1; }
+
+  .case-visual-evidence-notes {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .case-visual-evidence-notes::after {
+    position: absolute;
+    right: 15.85%;
+    bottom: 0;
+    left: 15.85%;
+    border-bottom: 1px solid var(--pine);
+    content: "";
+  }
+
+  .case-visual-evidence-role {
+    position: relative;
+    width: auto;
+    margin: 0;
+    padding: .25rem .15rem .67rem;
+    border: 0;
+    text-align: center;
+  }
+
+  .case-visual-evidence-role::after,
+  .case-visual-evidence-decision::before {
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: .55rem;
+    background: var(--pine);
+    content: "";
+  }
+
+  .case-visual-evidence-role::after { bottom: 0; }
+  .case-visual-evidence-decision { position: relative; }
+  .case-visual-evidence-decision::before { bottom: 100%; height: .85rem; }
+}
+
+@media print {
+  .case-visual-loan-guide,
+  .case-visual-rate,
+  .case-visual-evidence-note { break-inside: avoid; }
+}

@@ -22,6 +22,9 @@
     "empiricism",
     "adaptation"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_scrum"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

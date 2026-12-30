@@ -1,0 +1,107 @@
+{
+  "gc_antipattern_multitasking-as-productivity": {
+    "example": "A designer alternates between a proposal, ticket replies, and three mockups. At the daily handoff, every file has changed and none is ready for review.",
+    "steps": ["Write down every item already started and mark the one needed by the next handoff.", "Protect a work block for that item. Capture interruptions in one list and agree which requests merit breaking the block.", "Move the item to review before pulling another from the queue."],
+    "check": "At the next handoff, count items ready to review and note which interruptions required an immediate reply.",
+    "methodIds": ["gc_method_kanban", "gc_method_time-blocking"],
+    "caseIds": ["time-blocking", "pomodoro-if-then"]
+  },
+  "gc_antipattern_hustle-culture": {
+    "example": "A studio adds evening hours to clear a delivery backlog. Every extra draft joins the same queue for one reviewer, so the number of packages that leave the studio stays flat.",
+    "steps": ["Track where completed work waits and who can move it forward.", "Stop adding work to the overloaded stage and agree which deliveries can move to a later date.", "Arrange a sustainable review schedule that the people doing the work can actually maintain."],
+    "check": "Compare deliveries and late hours together. A plan that needs recurring overtime still exceeds the agreed capacity.",
+    "methodIds": ["gc_method_theory-of-constraints-toc", "gc_method_physiological-regulation-state-matching"],
+    "caseIds": ["kanban-constraints", "state-capacity"]
+  },
+  "gc_antipattern_inbox-zero-as-identity": {
+    "example": "An event coordinator clears all 45 messages before lunch, but the venue still needs a signed layout. The required action disappeared into an archived email.",
+    "steps": ["Choose a triage window and set aside an exception channel for urgent messages.", "Turn each commitment into a verb, owner, and due date. Put it on the work list before archiving the email.", "Reserve a separate work block for the commitment that has the nearest consequence."],
+    "check": "Pick one recently archived commitment and find its owner and next action without reopening the inbox.",
+    "methodIds": ["gc_method_getting-things-done-gtd", "gc_method_time-blocking"],
+    "caseIds": ["inbox-next-action", "knowledge-handoff", "time-blocking"]
+  },
+  "gc_antipattern_pomodoro-absolutism": {
+    "example": "An editor starts a difficult chapter with a short timer. The buzzer later interrupts a coherent revision halfway through a paragraph, and restarting takes another reread.",
+    "steps": ["Use the first timer to open the chapter and identify the passage to revise.", "Schedule a protected work period and choose a natural stopping point, such as finishing the section.", "Leave a one-sentence restart note and take the planned break at that point."],
+    "check": "After two sessions, compare how readily you started and how often you had to reconstruct an interrupted line of thought.",
+    "methodIds": ["gc_method_pomodoro-technique", "gc_method_deep-work"],
+    "caseIds": ["pomodoro-if-then", "time-blocking"]
+  },
+  "gc_antipattern_aesthetic-planning": {
+    "example": "A team spends Monday redesigning its dashboard while two overdue event approvals stay buried. A one-page board later makes the blocked approvals and their owners visible.",
+    "steps": ["Choose one deliverable and write the next handoff it needs to pass.", "Retain only the view that shows status, ownership, and the active blocker for that handoff.", "Review completed work at the end of the week and archive any views the team did not use to make a decision."],
+    "check": "Ask another teammate to identify the next blocked handoff from the board alone.",
+    "methodIds": ["gc_method_kanban", "gc_method_value-stream-mapping"],
+    "caseIds": ["kanban-constraints", "value-stream-lean"]
+  },
+  "gc_antipattern_smart-goals-without-strategy": {
+    "example": "A help desk sets a target to publish ten articles by Friday. The most common support request still comes from a broken link in the signup email.",
+    "steps": ["Define the user outcome the goal should improve, such as completing signup without support.", "Review recent failures and name the obstacle most likely to affect that outcome.", "Set a measurable target for the obstacle and record which recent observation justified choosing it."],
+    "check": "If the target is reached, verify that the user outcome moves in the intended direction before expanding the effort.",
+    "methodIds": ["gc_method_smart-goals", "gc_method_theory-of-constraints-toc"],
+    "caseIds": ["eisenhower-smart"]
+  },
+  "gc_antipattern_okr-vanity-metrics": {
+    "example": "A community program reports that eight reminder emails went out. Attendance stays flat because the messages leave out the room number.",
+    "steps": ["Name a result participants actually experience, such as arriving at the right room on time.", "Choose a measure of that result and note what it misses. Define an observation that would trigger a different approach.", "Use the next review to decide whether to run the corrected message again or test a different change."],
+    "check": "Ask what action a missed key result triggers. If the team cannot name one, rewrite the key result before adding a dashboard.",
+    "methodIds": ["gc_method_okrs", "gc_method_pdca-pdsa"],
+    "caseIds": ["hoshin-okrs", "pdsa-rework"]
+  },
+  "gc_antipattern_scrum-theater": {
+    "example": "A product team holds every sprint event, but external managers insert work daily and a recurring approval delay remains untouched. The same item returns at each retrospective.",
+    "steps": ["Pick one repeated issue from the retrospective and identify who can authorize a change.", "Give the team authority to test a response within an explicit boundary, or choose a queue-based workflow for incoming service work.", "Record the agreed change and give the next review a date and observable outcome."],
+    "check": "At the next review, point to the changed policy and what happened after it took effect.",
+    "methodIds": ["gc_method_scrum", "gc_method_kanban", "gc_method_raci-daci-rapid"],
+    "caseIds": ["scrum-feedback", "authority-routing"]
+  },
+  "gc_antipattern_no-meeting-day-as-blanket-fix": {
+    "example": "A team clears its Wednesday calendar. Simple status updates can wait, while a launch approval stalls until Thursday with everyone waiting for the same answer.",
+    "steps": ["Sort recurring meetings by their purpose and name the concrete output from each.", "Move updates that need no discussion to a shared note. For decisions, name an owner, deadline, and route for a blocking question.", "Leave a protected focus block and an agreed exception for decisions that cannot wait."],
+    "check": "Review focus time and unresolved dependencies together after a week so the calendar improvement reflects how work moved.",
+    "methodIds": ["gc_method_time-blocking", "gc_method_raci-daci-rapid"],
+    "caseIds": ["meeting-reset", "time-blocking", "authority-routing"]
+  },
+  "gc_antipattern_quantified-self-without-decisions": {
+    "example": "A writer records the number of interruptions each afternoon and never uses the count. They choose one test: if two avoidable interruptions break the first work block, the next day starts with notifications paused.",
+    "steps": ["Choose one question about a change you can safely make to your work routine.", "Write an if–then rule and a review date before collecting more observations.", "After review, keep the measure only if it helps decide what to do next."],
+    "check": "At the review, name the action your observations supported and whether you will repeat it.",
+    "methodIds": ["gc_method_implementation-intentions", "gc_method_pdca-pdsa"],
+    "caseIds": ["pdsa-rework"]
+  },
+  "gc_antipattern_daily-standup-as-surveillance": {
+    "example": "Everyone reports yesterday’s activity, and a copy approval stays blocked for three days. The people in the meeting can describe the delay but have never named the person who can clear it.",
+    "steps": ["Walk the work board from closest to completion back toward incoming work.", "For each blocked item, ask what decision is missing and assign someone to get it.", "Move detailed status reporting to the board so the meeting can focus on the work that needs coordination."],
+    "check": "At the next standup, compare the oldest blockers and confirm each still has an owner and next action.",
+    "methodIds": ["gc_method_kanban", "gc_method_raci-daci-rapid"],
+    "caseIds": ["scrum-feedback", "authority-routing"]
+  },
+  "gc_antipattern_tool-hopping": {
+    "example": "A volunteer group migrates its tasks again, but suppliers still receive duplicate requests. Two volunteers have been using different lists as the current plan.",
+    "steps": ["Pick one repeated problem and replay the last time it happened in the current tool.", "Agree on a single place for the current commitment and a rule for making changes visible.", "Try that rule through the next handoff before comparing software on the actual unmet requirement."],
+    "check": "Ask two teammates separately where to find the current plan. Their answers should point to the same version.",
+    "methodIds": ["gc_method_para-second-brain", "gc_method_after-action-review-aar"],
+    "caseIds": ["inbox-next-action", "knowledge-handoff"]
+  },
+  "gc_antipattern_priority-lists-without-capacity": {
+    "example": "A coordinator calls eight requests urgent and starts all of them. Both reviewers can take only two before Friday, so even the most time-sensitive request waits.",
+    "steps": ["Count the review slots available before the next deadline.", "Choose which requests fit those slots. Explicitly defer or decline the rest and tell their requesters.", "Set a cap on active work and name who can approve an exception and which request that exception displaces."],
+    "check": "Before starting anything new, verify that it has a review slot or a named tradeoff.",
+    "methodIds": ["gc_method_kanban", "gc_method_eisenhower-matrix"],
+    "caseIds": ["eisenhower-smart", "kanban-constraints"]
+  },
+  "gc_antipattern_automation-before-process-clarity": {
+    "example": "A routing rule sends every form submission to the same reviewer. Requests with missing fields now move faster into a correction queue.",
+    "steps": ["Trace a normal request and a common exception from arrival to completion.", "Write down what qualifies as ready, where exceptions go, and who can resolve them.", "Try one stable step with a person checking a sample of normal and exception cases."],
+    "check": "Compare correction work before and after the trial. Keep a clear route for exceptions before expanding the rule.",
+    "methodIds": ["gc_method_value-stream-mapping", "gc_method_pdca-pdsa"],
+    "caseIds": ["value-stream-lean", "pdsa-rework", "safety-stop-check"]
+  },
+  "gc_antipattern_personal-discipline-framing-for-structural-failure": {
+    "example": "A coordinator is asked to reply faster, but the policy requires a sponsor approval and the sponsor checks the queue once a week. Extra reminders change neither the wait nor the approval rule.",
+    "steps": ["Separate hands-on work from wait time on two recent requests.", "Find the decision owner and ask what prevents a timely review.", "Test an approval window or authorized backup with the people who own the rule."],
+    "check": "Compare approval wait and rework across the trial. Treat a faster answer that creates more corrections as a tradeoff to review.",
+    "methodIds": ["gc_method_theory-of-constraints-toc", "gc_method_raci-daci-rapid"],
+    "caseIds": ["authority-routing", "viable-system-escalation"]
+  }
+}

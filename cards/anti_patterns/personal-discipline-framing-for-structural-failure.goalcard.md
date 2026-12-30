@@ -7,6 +7,16 @@
   "severity": "High",
   "looks_like": "The individual is blamed for delays caused by workload, authority, staffing, or missing information.",
   "replacement": "Map authority, demand, capacity, and handoffs before prescribing habits.",
+  "domain": "Constraint",
+  "tags": [
+    "workload",
+    "staffing",
+    "authority",
+    "handoffs"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_personal-discipline-framing-for-structural-failure"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +59,10 @@ Map authority, demand, capacity, and handoffs before prescribing habits.
 ## Severity
 
 High
+
+## Tags
+
+workload, staffing, authority, handoffs
 
 ## Record posture
 

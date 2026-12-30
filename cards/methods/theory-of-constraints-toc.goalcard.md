@@ -22,6 +22,9 @@
     "subordination",
     "drum-buffer-rope"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_theory-of-constraints-toc"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

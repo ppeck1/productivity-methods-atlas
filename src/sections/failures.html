@@ -1,0 +1,31 @@
+  <section id="failures" class="section" aria-labelledby="failures-heading">
+    <div data-reference-index>
+      <div class="section-heading">
+        <h2 id="failures-heading">Failure patterns</h2>
+        <p>Find a pattern you recognize. Open its reference for an example, recovery steps, and a way to check whether they helped.</p>
+      </div>
+      <div class="field catalog-search">
+        <label for="antiSearch">Search failure patterns</label>
+        <input id="antiSearch" class="search" type="search" placeholder="Try meetings, automation, or goals">
+      </div>
+      <details class="catalog-filters" open>
+        <summary><span data-catalog-filter-label>Filters</span></summary>
+        <div class="catalog-filter-content">
+          <div id="failure-topics" class="catalog-topics" role="group" aria-label="Failure pattern topics"></div>
+          <div class="catalog-tools">
+            <div class="field">
+              <label for="sevFilter">Severity</label>
+              <select id="sevFilter" class="select"><option value="all">All severities</option></select>
+            </div>
+            <div class="catalog-actions" aria-label="Failure pattern details" role="group">
+              <button class="btn" type="button" data-details-target="antiGrid" data-details-open="true">Expand all</button>
+              <button class="btn" type="button" data-details-target="antiGrid" data-details-open="false">Collapse all</button>
+            </div>
+          </div>
+        </div>
+      </details>
+      <p id="anti-count" class="result-count" role="status"></p>
+      <div id="antiGrid" class="catalog-groups"></div>
+    </div>
+    <article class="card catalog-reference" data-reference-detail tabindex="-1" hidden></article>
+  </section>

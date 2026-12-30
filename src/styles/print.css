@@ -1,0 +1,52 @@
+@media print {
+  :root {
+    --paper: #fff;
+    --surface: #fff;
+    --line: #bbb;
+    --gutter: 0px;
+  }
+
+  .skip-link, .catalog-tools, .result-count, .tabs, .site-footer, #boh-evidence {
+    display: none;
+  }
+
+  .section {
+    padding-top: 1.05rem;
+  }
+
+  .section + .section {
+    margin-top: 1.6rem;
+  }
+
+  .section-heading, .card, tr {
+    break-inside: avoid;
+  }
+
+  .panel[hidden] {
+    display: block;
+  }
+
+  .panel + .panel {
+    margin-top: .75rem;
+  }
+
+  .tablewrap {
+    overflow: visible;
+  }
+
+  table, .decision-table table {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: .75rem;
+  }
+
+  th, td {
+    padding: .38rem;
+  }
+
+  thead th {
+    background: var(--surface);
+    color: var(--ink);
+    white-space: normal;
+  }
+}

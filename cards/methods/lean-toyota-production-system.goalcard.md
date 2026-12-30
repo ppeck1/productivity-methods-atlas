@@ -23,6 +23,9 @@
     "gemba",
     "standard work"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_lean-toyota-production-system"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

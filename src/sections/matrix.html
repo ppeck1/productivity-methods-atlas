@@ -1,0 +1,29 @@
+  <section id="matrix" class="section" aria-labelledby="matrix-heading">
+    <div class="section-heading">
+      <h2 id="matrix-heading">Failure matrix</h2>
+      <p>Choose a method to see where it breaks and what to try instead.</p>
+    </div>
+    <div class="reference-matrix-tools">
+      <div class="field">
+        <label for="matrix-method">Filter by method</label>
+        <select id="matrix-method" class="select"><option value="">All methods</option></select>
+      </div>
+      <p id="matrix-count" class="result-count" role="status"></p>
+    </div>
+    <div id="matrix-cards" class="reference-grid"></div>
+    <details class="reference-table">
+      <summary>Compare all methods in a table</summary>
+      <div class="tablewrap" role="region" aria-label="Failure matrix comparison table" tabindex="0">
+        <table id="failTable">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Breaks when</th>
+              <th scope="col">How to adapt</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>

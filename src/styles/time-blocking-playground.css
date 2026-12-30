@@ -1,0 +1,221 @@
+.time-blocking-playground {
+  --time-focus-fill: var(--pine);
+  --time-reply-fill: #c97636;
+  --time-refocus-fill: repeating-linear-gradient(135deg, #f8e5c3 0 3px, #9a7437 3px 5px);
+  --time-arrival-fill: var(--ink);
+}
+
+.time-blocking-controls .field:last-of-type {
+  flex-basis: 19rem;
+}
+
+.time-blocking-comparison {
+  display: grid;
+  min-width: 0;
+  gap: .6rem;
+  margin: 0;
+  padding: clamp(.7rem, 2.3vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface);
+}
+
+.time-blocking-comparison figcaption,
+.time-blocking-policy .mini {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.time-blocking-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 0 0 .3rem;
+  padding: 0;
+  list-style: none;
+  font-size: .82rem;
+}
+
+.time-blocking-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.time-blocking-legend li::before {
+  width: .7rem;
+  height: .7rem;
+  border: 1px solid rgb(0 0 0 / .14);
+  border-radius: 2px;
+  background: var(--time-phase-fill);
+  content: "";
+}
+
+.time-blocking-legend li[data-time-phase="arrival"]::before {
+  width: .47rem;
+  height: .47rem;
+  margin-inline: .12rem;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.time-blocking-playground :is([data-time-segment="focus"], [data-time-phase="focus"]) {
+  --time-phase-fill: var(--time-focus-fill);
+}
+
+.time-blocking-playground :is([data-time-segment="reply"], [data-time-phase="reply"]) {
+  --time-phase-fill: var(--time-reply-fill);
+}
+
+.time-blocking-playground :is([data-time-segment="resumption"], [data-time-phase="resumption"]) {
+  --time-phase-fill: var(--time-refocus-fill);
+}
+
+.time-blocking-legend [data-time-phase="arrival"] {
+  --time-phase-fill: var(--time-arrival-fill);
+}
+
+.time-blocking-axis {
+  position: relative;
+  height: 1.35rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-blocking-axis > span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.time-blocking-axis > [data-tick="first"] {
+  transform: none;
+}
+
+.time-blocking-axis > [data-tick="last"] {
+  transform: translateX(-100%);
+}
+
+.time-blocking-arrivals {
+  position: relative;
+  height: .5rem;
+  margin-bottom: .15rem;
+}
+
+.time-blocking-arrivals > span {
+  position: absolute;
+  top: 0;
+  width: .45rem;
+  height: .45rem;
+  background: var(--time-arrival-fill);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.time-blocking-policy + .time-blocking-policy {
+  margin-top: .25rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+}
+
+.time-blocking-policy-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .8rem;
+  margin-bottom: .45rem;
+}
+
+.time-blocking-track {
+  position: relative;
+  height: 1.35rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-soft);
+}
+
+.time-blocking-track > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--time-phase-fill);
+}
+
+.time-blocking-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .2rem .5rem;
+  margin: .65rem 0 0;
+}
+
+.time-blocking-metrics > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: .16rem;
+}
+
+.time-blocking-metrics dt {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.time-blocking-metrics dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.time-blocking-delays {
+  margin-top: -.35rem;
+}
+
+.time-blocking-delays table {
+  min-width: 0;
+  margin-top: .6rem;
+  table-layout: fixed;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-blocking-delays caption {
+  margin-bottom: .3rem;
+  color: var(--muted);
+  text-align: start;
+  font-size: .8rem;
+}
+
+.time-blocking-delays th,
+.time-blocking-delays td {
+  padding: .5rem .4rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 440px) {
+  .time-blocking-controls .field:last-of-type {
+    flex-basis: 100%;
+  }
+
+  .time-blocking-metrics {
+    column-gap: .3rem;
+  }
+
+  .time-blocking-metrics dd {
+    font-size: .92rem;
+  }
+}
+
+@media print {
+  .time-blocking-comparison {
+    break-inside: avoid;
+  }
+
+  .time-blocking-track,
+  .time-blocking-legend li::before,
+  .time-blocking-arrivals {
+    print-color-adjust: exact;
+  }
+}

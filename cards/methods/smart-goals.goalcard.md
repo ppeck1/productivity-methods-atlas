@@ -23,6 +23,9 @@
     "relevant",
     "time-bound"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_smart-goals"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

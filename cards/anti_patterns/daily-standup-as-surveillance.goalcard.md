@@ -7,6 +7,15 @@
   "severity": "High",
   "looks_like": "Status reporting to a manager, little blocker removal.",
   "replacement": "Blocker-centered flow review: what is stuck, what decision is needed, who can remove it?",
+  "domain": "Governance",
+  "tags": [
+    "standup",
+    "status reporting",
+    "blockers"
+  ],
+  "source_refs": [
+    "data/failure_references.json#/gc_antipattern_daily-standup-as-surveillance"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
@@ -49,6 +58,10 @@ Blocker-centered flow review: what is stuck, what decision is needed, who can re
 ## Severity
 
 High
+
+## Tags
+
+standup, status reporting, blockers
 
 ## Record posture
 

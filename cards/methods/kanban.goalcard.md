@@ -23,6 +23,9 @@
     "blocked",
     "cycle time"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_kanban"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

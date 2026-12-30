@@ -22,6 +22,9 @@
     "delegate",
     "delete"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_eisenhower-matrix"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

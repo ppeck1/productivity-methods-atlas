@@ -22,6 +22,9 @@
     "plan",
     "motivation"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_woop-mental-contrasting"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

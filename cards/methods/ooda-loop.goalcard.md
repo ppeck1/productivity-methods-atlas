@@ -23,6 +23,9 @@
     "act",
     "tempo"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_ooda-loop"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

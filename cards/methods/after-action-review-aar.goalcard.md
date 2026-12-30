@@ -22,6 +22,9 @@
     "doctrine",
     "gap"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_after-action-review-aar"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

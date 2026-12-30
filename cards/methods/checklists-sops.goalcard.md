@@ -22,6 +22,9 @@
     "gate",
     "verification"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_checklists-sops"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

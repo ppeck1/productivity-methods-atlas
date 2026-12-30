@@ -1,0 +1,74 @@
+[
+  {
+    "id": "flow-capacity",
+    "title": "Flow and capacity",
+    "description": "Find the bottleneck, limit work in progress, and improve handoffs.",
+    "entryIds": [
+      "gc_method_theory-of-constraints-toc",
+      "gc_method_kanban",
+      "gc_method_value-stream-mapping",
+      "gc_method_lean-toyota-production-system",
+      "gc_method_scrum"
+    ]
+  },
+  {
+    "id": "focus-follow-through",
+    "title": "Focus and follow-through",
+    "description": "Protect attention, make starting easier, and match work to available energy.",
+    "entryIds": [
+      "gc_method_time-blocking",
+      "gc_method_deep-work",
+      "gc_method_pomodoro-technique",
+      "gc_method_implementation-intentions",
+      "gc_method_woop-mental-contrasting",
+      "gc_method_physiological-regulation-state-matching"
+    ]
+  },
+  {
+    "id": "priorities-direction",
+    "title": "Priorities and direction",
+    "description": "Choose what matters and turn priorities into clear, measurable commitments.",
+    "entryIds": [
+      "gc_method_eisenhower-matrix",
+      "gc_method_smart-goals",
+      "gc_method_okrs",
+      "gc_method_hoshin-kanri"
+    ]
+  },
+  {
+    "id": "knowledge-mental-load",
+    "title": "Knowledge and mental load",
+    "description": "Capture commitments, keep information findable, and reduce avoidable cognitive load.",
+    "entryIds": [
+      "gc_method_getting-things-done-gtd",
+      "gc_method_para-second-brain",
+      "gc_method_zettelkasten",
+      "gc_method_cognitive-load-theory"
+    ]
+  },
+  {
+    "id": "testing-adapting",
+    "title": "Testing and adapting",
+    "description": "Test a change, learn from results, and adjust as conditions change.",
+    "entryIds": [
+      "gc_method_pdca-pdsa",
+      "gc_method_after-action-review-aar",
+      "gc_method_dmaic-six-sigma",
+      "gc_method_cynefin-framework",
+      "gc_method_ooda-loop"
+    ]
+  },
+  {
+    "id": "ownership-safety",
+    "title": "Ownership and safety",
+    "description": "Clarify who decides, surface risks early, and make critical work more reliable.",
+    "entryIds": [
+      "gc_method_raci-daci-rapid",
+      "gc_method_viable-system-model-vsm",
+      "gc_method_pre-mortem",
+      "gc_method_checklists-sops",
+      "gc_method_crew-resource-management-crm",
+      "gc_method_high-reliability-organization-hro-practices"
+    ]
+  }
+]

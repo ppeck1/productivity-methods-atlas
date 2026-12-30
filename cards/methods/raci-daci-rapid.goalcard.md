@@ -22,6 +22,9 @@
     "approval",
     "decision rights"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_raci-daci-rapid"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

@@ -22,6 +22,9 @@
     "measure",
     "control"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_dmaic-six-sigma"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

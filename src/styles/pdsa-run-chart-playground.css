@@ -1,0 +1,214 @@
+.pdsa-playground {
+  --pdsa-baseline: var(--muted);
+  --pdsa-median: var(--ink);
+  --pdsa-dashed: var(--rust);
+  --pdsa-solid: var(--pine);
+}
+
+.pdsa-controls .field {
+  flex-basis: 19rem;
+}
+
+.pdsa-control-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .6rem;
+}
+
+.pdsa-day-count {
+  color: var(--muted);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdsa-controls input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--pine);
+  cursor: pointer;
+}
+
+.pdsa-figure {
+  display: grid;
+  min-width: 0;
+  gap: .6rem;
+  margin: 0;
+  padding: clamp(.7rem, 2.3vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface);
+}
+
+.pdsa-figure figcaption {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.pdsa-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .83rem;
+}
+
+.pdsa-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: .37rem;
+}
+
+.pdsa-legend li::before {
+  width: 1.1rem;
+  border-top: 2px solid var(--pdsa-series-color);
+  content: "";
+}
+
+.pdsa-legend .pdsa-series-dashed::before {
+  border-top-style: dashed;
+}
+
+.pdsa-legend .pdsa-key-median::before {
+  border-top: 2px dotted var(--pdsa-median);
+}
+
+.pdsa-series-baseline {
+  --pdsa-series-color: var(--pdsa-baseline);
+}
+
+.pdsa-series-dashed {
+  --pdsa-series-color: var(--pdsa-dashed);
+}
+
+.pdsa-series-solid {
+  --pdsa-series-color: var(--pdsa-solid);
+}
+
+.pdsa-chart {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdsa-grid line {
+  stroke: var(--line);
+}
+
+.pdsa-grid text {
+  fill: var(--muted);
+}
+
+.pdsa-median {
+  stroke: var(--pdsa-median);
+  stroke-dasharray: 2 4;
+}
+
+.pdsa-intervention {
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+}
+
+.pdsa-annotation {
+  fill: var(--ink);
+  font-weight: 650;
+}
+
+.pdsa-trace {
+  fill: none;
+  stroke: var(--pdsa-series-color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pdsa-series-baseline .pdsa-trace {
+  stroke-width: 1.6;
+}
+
+.pdsa-series-dashed .pdsa-trace {
+  stroke-dasharray: 6 4;
+}
+
+.pdsa-series [data-pdsa-point] {
+  fill: var(--pdsa-series-color);
+}
+
+.pdsa-series-dashed [data-pdsa-point] {
+  fill: var(--surface);
+  stroke: var(--pdsa-series-color);
+  stroke-width: 1.5;
+}
+
+.pdsa-readout {
+  border-top: 3px solid var(--pdsa-series-color);
+}
+
+.pdsa-run-length {
+  margin: .35rem 0 .2rem;
+}
+
+.pdsa-run-length dt {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.pdsa-run-length dd {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.pdsa-shift {
+  font-size: .87rem;
+}
+
+.pdsa-shift[data-pdsa-shift="below"],
+.pdsa-shift[data-pdsa-shift="above"] {
+  font-weight: 700;
+}
+
+.pdsa-observations {
+  margin-top: -.35rem;
+}
+
+.pdsa-observations table {
+  min-width: 0;
+  margin-top: .6rem;
+  table-layout: fixed;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdsa-observations th,
+.pdsa-observations td {
+  padding: .5rem .4rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.pdsa-observations thead th:first-child {
+  width: 17%;
+}
+
+@media (max-width: 440px) {
+  .pdsa-controls .field {
+    flex-basis: 100%;
+  }
+
+  .pdsa-observations table {
+    font-size: .8rem;
+  }
+}
+
+@media print {
+  .pdsa-figure {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

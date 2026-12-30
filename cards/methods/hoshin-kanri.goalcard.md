@@ -22,6 +22,9 @@
     "catchball",
     "deployment"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_hoshin-kanri"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

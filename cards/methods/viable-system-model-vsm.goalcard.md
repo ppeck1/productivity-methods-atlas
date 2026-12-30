@@ -22,6 +22,9 @@
     "intelligence",
     "control"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_viable-system-model-vsm"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

@@ -22,6 +22,9 @@
     "learning",
     "kaizen"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_pdca-pdsa"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,

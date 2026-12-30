@@ -22,6 +22,9 @@
     "delay",
     "current state"
   ],
+  "source_refs": [
+    "data/method_references.json#/gc_method_value-stream-mapping"
+  ],
   "capability": {
     "discovered": true,
     "preservable": true,
