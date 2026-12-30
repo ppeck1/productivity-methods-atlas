@@ -91,10 +91,12 @@ function renderCaseVisual(article, record, hasPlayground) {
   mountAnnotatedCaseVisual(section, record);
 }
 
-function caseLibraryFormat(record) {
-  if (record.model) return "playground";
-  if (record.visual) return "visual";
-  return record.artifact ? "record" : "case";
+function caseLibraryFormats(record) {
+  const formats = [];
+  if (record.model) formats.push("playground");
+  if (record.visual) formats.push("visual");
+  if (record.artifact) formats.push("record");
+  return formats;
 }
 
 function caseLibraryLink(record, target, methodLabels) {
@@ -112,11 +114,15 @@ function caseLibraryLink(record, target, methodLabels) {
   const heading = element("h3", record.title);
   const methods = element("p", record.methodIds.map(id => methodLabels[id]).join(" · "), "case-library-methods");
   const summary = element("p", record.summary);
-  const format = caseLibraryFormat(record);
-  const actionLabel = {playground: "Open playground case", visual: "Open visual case", record: "Read the case", case: "Read the case"};
-  const action = element("span", actionLabel[format], "case-library-action");
-  const type = previews[record.model] ?? (record.visual ? "Annotated visual" :
-    record.artifact ? "Worked example and sample record" : "Worked example");
+  const formats = caseLibraryFormats(record);
+  const actionLabel = {playground: "Open playground case", visual: "Open visual case"};
+  const action = element("span", actionLabel[formats[0]] ?? "Read the case", "case-library-action");
+  const labels = {
+    playground: previews[record.model] ?? "Interactive playground",
+    visual: "Annotated visual",
+    record: "Sample record",
+  };
+  const type = formats.map(format => labels[format]).join(" · ") || "Worked example";
   const description = element("span", type, "case-library-type");
   link.id = `preview-${target}`;
   heading.id = `preview-${record.id}`;
@@ -126,8 +132,8 @@ function caseLibraryLink(record, target, methodLabels) {
   action.id = `${heading.id}-action`;
   link.href = `#${target}`;
   link.setAttribute("aria-labelledby", heading.id);
-  link.setAttribute("aria-describedby", [methods.id, description.id, summary.id, action.id].join(" "));
-  link.append(methods, heading, summary, action, description);
+  link.setAttribute("aria-describedby", [methods.id, summary.id, description.id, action.id].join(" "));
+  link.append(methods, heading, summary, description, action);
   return link;
 }
 
@@ -148,7 +154,7 @@ function mountCaseTopics(methodGroups, cards) {
     let visible = 0;
     for (const [record, link] of cards) {
       const matchesTopic = !methods || record.methodIds.some(id => methods.has(id));
-      const matchesFormat = !format.value || caseLibraryFormat(record) === format.value;
+      const matchesFormat = !format.value || caseLibraryFormats(record).includes(format.value);
       link.hidden = !matchesTopic || !matchesFormat;
       if (!link.hidden) visible += 1;
     }

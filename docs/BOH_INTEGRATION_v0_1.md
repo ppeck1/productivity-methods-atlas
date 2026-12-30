@@ -25,7 +25,10 @@ command arguments, browser storage and saved reports.
 
 Without BOH options, `python scripts/serve_with_boh.py` serves the standalone
 Atlas. The Evidence section appears when the local bridge reports a configured
-library. The standalone catalog also runs directly from the generated HTML file.
+library. At startup the bridge checks the library list for a single visible
+match. The panel shows the selected library's display name. A missing or
+different scope in the search response stops the lookup before any citation
+is opened. The standalone catalog also runs directly from the generated HTML file.
 
 ## Evidence behavior
 
@@ -39,11 +42,21 @@ library. The standalone catalog also runs directly from the generated HTML file.
   initial passages, warnings and completed documents. Unfinished citations
   appear as unavailable. A read already in progress may finish in the
   background. The browser stops waiting after 45 seconds.
-- The panel shows initial passages separately from the current source text.
-  A visible warning explains that the reader cannot verify an exact match
-  with the indexed file.
+- The panel highlights a method action and a failure condition when both are
+  present. Expand the passage list for each citation or open the full text.
+  Counts distinguish returned passages from successfully opened sources.
+- A revision-bound citation opens the retained indexed body in the same
+  library. The reader checks document, revision, artifact and chunk identity
+  and checks the body digest when BOH provides verified metadata. It labels
+  unverified copies and never substitutes the latest file on failure.
+  Older citations without a revision open the current file with a warning
+  that it can differ from the indexed passages.
 - Quoted/identifier lookup coverage applies to the eligible indexed snapshot.
   Complete coverage does not mean a complete answer or continuously fresh files.
+  If a search reaches a limit, the panel reports incomplete coverage, even
+  when zero passages arrive. For a quoted phrase you can remove the quotes,
+  check the wording and submit a new ranked search in the same evidence mode.
+  The panel never retries in another mode on its own.
 - The panel renders source text literally with `textContent`. The bridge keeps
   the retrieval credential out of browser responses.
 
@@ -68,11 +81,12 @@ embeds both in the standalone release.
 ```powershell
 python scripts/build_atlas.py
 python scripts/build_atlas.py --check
-python -m unittest discover -s tests -p test_boh_integration.py
-node --check src/features/evidence.js
+python -m unittest discover -s tests -p "test_boh*.py"
+node --test tests/evidence.test.cjs
 ```
 
 The tests use a simulated local service and synthetic credentials. They cover
 fixed library scope, request validation, unavailable and withheld results,
-slow citation reads, upstream failure and offline operation. They require no
+slow citation reads, retained revision integrity, unavailable revisions,
+incomplete exact lookups, upstream failure and offline operation. They require no
 live BOH account or library.

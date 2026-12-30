@@ -199,8 +199,16 @@
   border-top: 1px solid var(--line);
 }
 
+#boh-scope {
+  color: var(--pine);
+  margin-bottom: .95rem;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
 .boh-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: .9rem;
 }
 
@@ -222,11 +230,44 @@
 
 .boh-source {
   margin-block: .8rem;
+  overflow-wrap: anywhere;
+  border-top: 3px solid var(--pine);
+}
+
+.boh-label {
+  color: var(--ochre);
+  font-weight: 650;
+  font-size: .86rem;
+  margin-bottom: .3rem;
 }
 
 .boh-source h3 {
   margin-bottom: .45rem;
 }
+
+.boh-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .7rem;
+  margin: .9rem 0;
+}
+
+.boh-highlights > div {
+  background: var(--pine-mist);
+  border-radius: .7rem;
+  padding: 1rem;
+}
+
+.boh-highlights .boh-caution { background: #f8e8dc; }
+.boh-highlights h4 { margin: 0 0 .35rem; color: var(--pine); }
+.boh-caution h4 { color: var(--rust); }
+.boh-note { margin: .7rem 0; }
+.boh-heading { margin-top: 1.25rem; font-weight: 650; color: var(--pine); }
+.boh-passage { margin-block: .35rem; white-space: pre-wrap; }
+#boh-results details { border-top: 1px solid var(--line); }
+#boh-results summary { padding-block: .75rem; cursor: pointer; color: var(--pine); font-weight: 650; }
+#boh-results details[open] { padding-bottom: .8rem; }
+#boh-results > .btn { margin-block: .7rem; }
 
 .boh-body {
   max-height: 440px;
@@ -243,6 +284,10 @@
 }
 
 @media (max-width: 540px) {
+  .boh-source { padding: .85rem; }
+  .evidence-actions > * { width: 100%; min-width: 0; }
+  .evidence-actions .select { max-width: 100%; }
+
   .catalog-tools .field {
     min-width: 0;
     flex: 1 1 100%;

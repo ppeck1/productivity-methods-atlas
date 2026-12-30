@@ -9,7 +9,40 @@ from urllib.request import Request,ProxyHandler,build_opener
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from serve_with_boh import AtlasServer
-from boh_consumer import Client
+from boh_consumer import Client, ConsumerError
+
+
+LIBRARY = {'id': 'lib-0123456789ab', 'name': 'Workshop Shelf',
+           'prefix': 'private/folder/', 'count': 3}
+RETRIEVAL = {'filters': {'library_id': LIBRARY['id']}, 'exact_lookup': {'state': 'partial'}}
+
+
+class LibrarySelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.client = Client('http://127.0.0.1:8765', 'synthetic-test')
+
+    def test_bad_id_rejected_before_any_request(self):
+        with patch.object(self.client, '_request') as request:
+            for bad in (None, '', 'all', 'unfiled', 'lib-short', 42):
+                with self.subTest(library_id=bad), self.assertRaises(ValueError):
+                    AtlasServer(0, self.client, bad)
+            request.assert_not_called()
+
+    def test_only_one_visible_named_library_can_start_the_bridge(self):
+        for entries in ([], [dict(LIBRARY, id='lib-111111111111')], [LIBRARY, LIBRARY],
+                        [dict(LIBRARY, hidden=True)], [dict(LIBRARY, hidden='false')],
+                        [dict(LIBRARY, name=' ')], [dict(LIBRARY, name=LIBRARY['id'])],
+                        [dict(LIBRARY, name=self.client.base_url)]):
+            with self.subTest(entries=entries), patch.object(self.client, 'libraries', return_value=entries):
+                with self.assertRaises(ValueError):
+                    AtlasServer(0, self.client, LIBRARY['id'])
+
+    def test_missing_or_malformed_listing_prevents_startup(self):
+        for data in (None, {}, {'libraries': {}}, {'libraries': [None]}):
+            with self.subTest(data=data), patch.object(self.client, '_request', return_value=data):
+                with self.assertRaises(ConsumerError):
+                    AtlasServer(0, self.client, LIBRARY['id'])
+
 
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
@@ -29,19 +62,27 @@ class IntegrationTests(unittest.TestCase):
                     'source_lifecycle':{'current_evidence':True}}]
                 result={'context_packs':packs,'warnings':['do_not_treat_as_canonical'],
                     'excluded_summary':['unreviewed'] if not packs else [],
-                    'retrieval':{'exact_lookup':{'state':'partial'}}}
+                    'retrieval':RETRIEVAL}
                 self.send_response(200);self.end_headers();self.wfile.write(json.dumps(result).encode())
             def do_GET(self):
                 requests.append({'path':self.path,'headers':dict(self.headers)})
                 self.send_response(200);self.end_headers()
+                if self.path == '/api/libraries':
+                    entries = [dict(LIBRARY, id='lib-111111111111', name='Other'), LIBRARY]
+                    self.wfile.write(json.dumps({'libraries': entries}).encode())
+                    return
                 self.wfile.write('Limit work in progress. <img src=x onerror=alert(1)> café'.encode())
         self.upstream=ThreadingHTTPServer(('127.0.0.1',0),Upstream)
         self.client=Client(f'http://127.0.0.1:{self.upstream.server_port}','synthetic-retrieval-only')
-        self.bridge=AtlasServer(0,self.client,'lib-0123456789ab')
         self.threads=[]
-        for server in (self.upstream,self.bridge):
-            thread=threading.Thread(target=server.serve_forever,daemon=True)
+        def start(server):
+            thread=threading.Thread(target=server.serve_forever, args=(0.05,), daemon=True)
             thread.start();self.threads.append(thread)
+        start(self.upstream)
+        self.bridge = AtlasServer(0, self.client, LIBRARY['id'])
+        self.assertEqual([r['path'] for r in self.requests], ['/api/libraries'])
+        self.requests.clear()
+        start(self.bridge)
         self.opener=build_opener(ProxyHandler({}))
     def tearDown(self):
         for server in (self.bridge,self.upstream):server.shutdown();server.server_close()
@@ -70,14 +111,25 @@ class IntegrationTests(unittest.TestCase):
     def test_status_no_credential_or_upstream(self):
         code,body,_=self.request('/boh/status')
         self.assertEqual(code,200)
-        self.assertEqual(json.loads(body),{'configured':True,'scope':'Methods Atlas'})
+        self.assertEqual(json.loads(body),{'configured':True,'scope':LIBRARY['name']})
         self.assertEqual(self.requests,[])
+
+    def test_wrong_or_missing_scope_is_rejected_before_reading(self):
+        for retrieval in (None, {}, {'filters': []}, {'filters': {}},
+                          {'filters': {'library_id': 'lib-111111111111'}}):
+            wire = {'context_packs': [{'doc_id': 'private', 'text': 'unrelated source'}],
+                    'retrieval': retrieval}
+            with self.subTest(retrieval=retrieval), patch.object(self.client, 'retrieve', return_value=wire):
+                code, body, _ = self.request(data={'query': 'Kanban'})
+                self.assertEqual(code, 503)
+                self.assertNotIn(b'unrelated source', body)
+                self.assertEqual(self.requests, [])
 
     def test_slow_citation_preserves_initial_passages_and_completed_documents(self):
         passages = {'context_packs': [
             {'doc_id': name, 'text': 'Passage ' + name}
             for name in ('ready', 'slow', 'later')
-        ], 'warnings': ['advisory']}
+        ], 'warnings': ['advisory'], 'retrieval': RETRIEVAL}
         release = threading.Event()
         calls = []
 
@@ -105,12 +157,12 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn('budget exhausted', unavailable['error'])
 
     def test_retrieval_and_citations_share_a_deadline(self):
-        passages = {'context_packs': [{'doc_id': 'first'}, {'doc_id': 'second'}]}
+        passages = {'context_packs': [{'doc_id': 'first'}, {'doc_id': 'second'}], 'retrieval': RETRIEVAL}
         with patch('boh_consumer.LOOKUP_BUDGET_SECONDS', 40), \
                 patch('boh_consumer.monotonic', side_effect=[0, 0, 29, 41]), \
                 patch.object(self.client, 'retrieve', return_value=passages), \
                 patch.object(self.client, 'read', return_value='First') as read:
-            result = self.client.lookup('Kanban', 'library')
+            result = self.client.lookup('Kanban', LIBRARY['id'])
         read.assert_called_once_with('first')
         self.assertIsNone(result['documents'][1]['body'])
         self.assertEqual(result['retrieval_result'], passages)

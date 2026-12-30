@@ -101,6 +101,8 @@ function mountDiagnosticMap(lenses, methodLabels, cases) {
     if (tab.hash === window.location.hash) return;
     try {
       window.history[historyMethod](window.history.state, "", tab.hash);
+      // History writes skip hashchange. Let the portfolio update its share link too.
+      window.dispatchEvent(new Event("atlas:destination"));
     } catch {
       window.location.hash = tab.hash;
     }

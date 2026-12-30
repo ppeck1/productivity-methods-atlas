@@ -19,12 +19,30 @@ HTML = ROOT/'dist/productivity_methods_interactive_atlas_expanded.html'
 MAX_BODY = 4096
 
 
+def library_name(client, library_id):
+    """Validate the selected library once, before the Atlas starts listening."""
+    if not isinstance(library_id, str) or not re.fullmatch(r'lib-[0-9a-f]{12}', library_id):
+        raise ValueError('an explicit logical library ID is required')
+    libraries = client.libraries()
+    if not isinstance(libraries, list) or not all(isinstance(row, dict) for row in libraries):
+        raise ConsumerError('invalid library listing')
+    matches = [row for row in libraries if row.get('id') == library_id]
+    if len(matches) != 1 or matches[0].get('hidden', False) is not False:
+        raise ValueError('select one visible BOH library')
+    name = matches[0].get('name')
+    if (not isinstance(name, str) or not name.strip() or library_id in name
+            or '://' in name or any(ord(c) < 32 for c in name)):
+        raise ValueError('the selected library needs a display name')
+    return name.strip()
+
+
 class AtlasServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, port=8766, client=None, library_id=None):
-        if client is not None and not re.fullmatch(r'lib-[0-9a-f]{12}', library_id or ''):
-            raise ValueError('an explicit logical library ID is required')
+        if client is None and library_id is not None:
+            raise ValueError('a library requires a connected client')
+        self.scope = library_name(client, library_id) if client is not None else None
         self.client = client
         self.library_id = library_id
         super().__init__(('127.0.0.1', port), Handler)
@@ -63,7 +81,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ('/','/productivity_methods_interactive_atlas_expanded.html'):
             self.reply(200,HTML.read_bytes(),html=True)
         elif self.path == '/boh/status':
-            self.reply(200,{'configured':self.server.client is not None,'scope':'Methods Atlas'})
+            configured = self.server.client is not None
+            self.reply(200, {'configured': configured, 'scope': self.server.scope if configured else None})
         else:
             self.reply(404,{'error':'Not found.'})
 
@@ -116,8 +135,8 @@ def main():
         if bool(args.boh_url) != bool(args.library_id):raise ValueError()
         client = Client(args.boh_url,os.environ.get('BOH_CONSUMER_TOKEN','')) if args.boh_url else None
         server = AtlasServer(args.port,client,args.library_id)
-    except (ValueError,OSError):
-        parser.exit(2,'Invalid local connection configuration or unavailable port.\n')
+    except (ValueError, OSError, ConsumerError):
+        parser.exit(2,'Check the local BOH connection, visible library and Atlas port.\n')
     print('Atlas view: '+server.origin,flush=True)
     try:
         server.serve_forever()

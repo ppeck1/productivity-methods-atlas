@@ -29,7 +29,7 @@
   display: grid;
   position: relative;
   min-width: 0;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto auto;
   gap: .5rem;
   padding: clamp(1rem, 2.4vw, 1.45rem);
   border: 1px solid var(--line);
@@ -47,7 +47,13 @@
 .case-library-link h3 { color: var(--ink); font-family: var(--serif); font-size: 1.4rem; }
 .case-library-link p { color: var(--muted); font-size: .91rem; }
 .case-library-link .case-library-methods { color: var(--pine); font-size: .8rem; font-weight: 700; line-height: 1.4; }
-.case-library-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.case-library-type {
+  border-top: 1px solid var(--line);
+  padding-top: .45rem;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.4;
+}
 .case-library-action { color: var(--pine); font-size: .85rem; font-weight: 730; }
 .case-library-action::after { content: " →" / ""; }
 
@@ -56,6 +62,10 @@
   .case-index .case-library-link { gap: .33rem; padding: .85rem .9rem; }
   .case-library-link h3 { font-size: 1.25rem; }
   .case-library-link p { font-size: .87rem; line-height: 1.42; }
+}
+
+@media (max-width: 26rem) {
+  .case-library-tools { grid-template-columns: minmax(0, 1fr); }
 }
 
 .case-return {
